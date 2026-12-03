@@ -143,7 +143,7 @@ test.describe("UI, Modais Principais, Editor de Mapas & Preview Tático", () => 
     mon.assertClean();
   });
 
-  test("5. Seletor de Mapas: layout desacoplado (pills no topo, encontros na lateral, mapa limpo)", async ({
+  test("5. Seletor de Mapas: submenu de regiões, sem header redundante e layout desacoplado", async ({
     page,
   }) => {
     const mon = attachHealthMonitors(page);
@@ -171,6 +171,14 @@ test.describe("UI, Modais Principais, Editor de Mapas & Preview Tático", () => 
     await page.getByRole("button", { name: /Selecionar Mapa/ }).click();
     const mapModal = page.locator(".modal-card.map-selector-modal");
     await expect(mapModal).toBeVisible();
+    await expect(mapModal.locator(".modal-header")).toBeHidden();
+    await expect(mapModal.locator(".map-regions-view")).toBeVisible();
+    await expect(mapModal.locator(".map-region-card")).toHaveCount(5);
+    await assertImagesLoaded(page, ".map-selector-modal");
+
+    // Entra na região Kanto
+    await mapModal.locator(".map-region-card", { hasText: "Kanto" }).click();
+    await expect(mapModal.locator(".map-selector-layout")).toBeVisible();
     await assertImagesLoaded(page, ".map-selector-modal");
 
     const canvasBox = await mapModal.locator(".map-stage-canvas-box").boundingBox();
@@ -183,7 +191,10 @@ test.describe("UI, Modais Principais, Editor de Mapas & Preview Tático", () => 
     expect(diffRowBox!.y + diffRowBox!.height).toBeLessThanOrEqual(canvasBox!.y + 2);
     expect(encColBox!.x).toBeGreaterThanOrEqual(canvasBox!.x + canvasBox!.width - 2);
 
-    await closeTopModal(page);
+    // Volta para regiões e fecha pelo Voltar inferior
+    await mapModal.getByRole("button", { name: "← Regiões" }).click();
+    await expect(mapModal.locator(".map-regions-view")).toBeVisible();
+    await mapModal.getByRole("button", { name: "Voltar" }).click();
     await expect(mapModal).toBeHidden();
     mon.assertClean();
   });

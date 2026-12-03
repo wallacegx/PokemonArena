@@ -1245,7 +1245,212 @@ body,
 
 .modal-card.modal-card-wide.map-selector-modal {
   width: min(1140px, 96vw);
-  height: min(636px, 92vh);
+  height: min(584px, 92vh);
+  padding: 14px;
+}
+
+.modal-card.modal-card-wide.map-selector-modal .modal-header {
+  display: none;
+}
+
+.map-regions-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.map-regions-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.map-regions-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--gold);
+  text-shadow: 1px 1px 0 #000;
+}
+
+.map-regions-sub {
+  font-size: 12px;
+  color: #b7c3db;
+}
+
+.map-regions-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-content: stretch;
+}
+
+.map-regions-grid > .map-region-card:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.map-region-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #101624;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: inherit;
+  min-height: 92px;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.map-region-card.is-available:hover {
+  border-color: var(--region-accent, var(--gold));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
+}
+
+.map-region-card.is-current {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(245, 194, 33, 0.24);
+}
+
+.map-region-card.is-coming-soon {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.map-region-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.map-region-card.is-coming-soon .map-region-bg {
+  filter: grayscale(0.75);
+  opacity: 0.3;
+}
+
+.map-region-bg-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 15, 25, 0.94) 0%,
+    rgba(11, 15, 25, 0.8) 54%,
+    rgba(11, 15, 25, 0.36) 100%
+  );
+  pointer-events: none;
+}
+
+.map-region-avatar {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  border: 2px solid var(--region-accent, var(--gold));
+  background: rgba(13, 18, 30, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.map-region-meta {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-region-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.map-region-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.map-region-gen-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #dbeafe;
+}
+
+.map-region-current-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #111827;
+}
+
+.map-region-progress {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.map-region-right {
+  position: relative;
+  z-index: 2;
+  font-size: 24px;
+  font-weight: 800;
+  color: #e2e8f0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 6px;
+}
+
+.map-region-lock {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.map-regions-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-top: 2px;
 }
 
 .map-selector-layout {
@@ -1582,21 +1787,29 @@ body,
   text-shadow: 1px 1px 0 #000;
 }
 
-.map-list-title {
-  font-size: 13px;
-  color: #f5c221;
-  font-weight: 800;
-}
-
-.map-gen-filter-row {
+.map-region-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-.map-gen-pill {
-  font-size: 10.5px;
-  padding: 4px 7px;
+.map-back-regions-btn {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.map-region-bar-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .map-list-col {
@@ -2683,6 +2896,57 @@ body,
     height: 96dvh;
   }
 
+  .modal-card.modal-card-wide.map-selector-modal {
+    padding: 8px 10px;
+  }
+
+  .map-regions-view {
+    gap: 6px;
+  }
+
+  .map-regions-title {
+    font-size: 15px;
+  }
+
+  .map-regions-sub {
+    font-size: 10.5px;
+  }
+
+  .map-regions-grid {
+    gap: 7px;
+  }
+
+  .map-region-card {
+    min-height: 68px;
+    padding: 8px 10px;
+    gap: 9px;
+    border-radius: 10px;
+  }
+
+  .map-region-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .map-region-avatar .pmd-portrait {
+    transform: scale(0.84);
+  }
+
+  .map-region-name {
+    font-size: 14px;
+  }
+
+  .map-region-progress {
+    font-size: 10.5px;
+  }
+
+  .map-regions-footer .btn {
+    min-height: 36px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+  }
+
   .map-selector-layout {
     grid-template-columns: minmax(0, 1fr) 196px;
     gap: 8px;
@@ -2712,7 +2976,7 @@ body,
   }
 
   .map-stage-split {
-    grid-template-columns: minmax(0, 1fr) 228px;
+    grid-template-columns: minmax(0, 1fr) 216px;
     gap: 8px;
   }
 
@@ -2751,10 +3015,14 @@ body,
     font-size: 11px;
   }
 
-  .map-gen-pill {
-    min-height: 28px;
-    padding: 3px 7px;
-    font-size: 10px;
+  .map-back-regions-btn {
+    min-height: 32px;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+
+  .map-region-bar-badge {
+    font-size: 11px;
   }
 
   .map-list-col {

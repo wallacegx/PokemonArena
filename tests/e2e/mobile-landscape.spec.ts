@@ -83,6 +83,10 @@ test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
     await page.getByRole("button", { name: /Selecionar Mapa/ }).click();
     const mapModal = page.locator(".modal-card.map-selector-modal");
     await expect(mapModal).toBeVisible();
+    await expect(mapModal.locator(".modal-header")).toBeHidden();
+    await expect(mapModal.locator(".map-regions-view")).toBeVisible();
+    await mapModal.locator(".map-region-card", { hasText: "Kanto" }).click();
+    await expect(mapModal.locator(".map-selector-layout")).toBeVisible();
     const diffPillBox = await mapModal.locator(".map-diff-pill").first().boundingBox();
     const mapCanvasBox = await mapModal.locator(".map-stage-canvas-box").boundingBox();
     const encColBox = await mapModal.locator(".map-encounters-col").boundingBox();

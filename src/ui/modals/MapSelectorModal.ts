@@ -101,10 +101,56 @@ function formatShortDiffLabel(d: StageDifficulty): string {
   return m ? `Dif. ${m[1]}` : `Dif. ${d.difficulty}`;
 }
 
+interface RegionDef {
+  gen: number;
+  name: string;
+  bannerImage: string;
+  mascotDexId: number;
+  accentColor: string;
+}
+
+const REGION_DEFS: RegionDef[] = [
+  {
+    gen: 1,
+    name: "Kanto",
+    bannerImage: "./assets/maps/Viridian_Forest_1.png",
+    mascotDexId: 25,
+    accentColor: "#f5c221",
+  },
+  {
+    gen: 2,
+    name: "Johto",
+    bannerImage: "./assets/region_sources/g2/g2_cherrygrove_city.png",
+    mascotDexId: 250,
+    accentColor: "#38bdf8",
+  },
+  {
+    gen: 3,
+    name: "Hoenn",
+    bannerImage: "./assets/region_sources/g3/g3_hoenn_route_101.png",
+    mascotDexId: 384,
+    accentColor: "#2ebf6b",
+  },
+  {
+    gen: 4,
+    name: "Sinnoh",
+    bannerImage: "./assets/region_sources/g4/g4_floaroma_town.png",
+    mascotDexId: 448,
+    accentColor: "#a78bfa",
+  },
+  {
+    gen: 5,
+    name: "Unova",
+    bannerImage: "./assets/region_sources/g5/g5_entralink_forest.png",
+    mascotDexId: 643,
+    accentColor: "#f472b6",
+  },
+];
+
 export function openMapSelectorModal(
   onSelectStage: (mapId: string, difficulty: number) => void
 ): void {
-  openModalOverlay("Selecionar Mapa de Kanto", (body, close, overlay) => {
+  openModalOverlay("Selecionar Mapa", (body, close, overlay) => {
     const card = overlay.querySelector(".modal-card");
     card?.classList.add("modal-card-wide", "map-selector-modal");
     body.style.overflow = "hidden";
@@ -118,14 +164,14 @@ export function openMapSelectorModal(
       return;
     }
 
-    let filterGen: number | "all" = "all";
-
     let selectedMap: MapStageDef =
       maps.find(
         (m) => m.id === playerData.currentMapId && playerData.isMapUnlocked(m.requirementStageKey)
       ) ??
       [...maps].reverse().find((m) => playerData.isMapUnlocked(m.requirementStageKey)) ??
       maps[0];
+
+    let selectedRegionGen = selectedMap.gen || 1;
 
     const highestInit = getHighestCompletedDiff(selectedMap);
     const currentDiffObj = selectedMap.difficulties.find(
@@ -139,8 +185,47 @@ export function openMapSelectorModal(
         ? currentDiffObj.difficulty
         : getDefaultDifficultyForMap(selectedMap);
 
+    // View 1: Region selector submenu
+    const regionsView = document.createElement("div");
+    regionsView.className = "map-regions-view";
+
+    const regionsHeader = document.createElement("div");
+    regionsHeader.className = "map-regions-header";
+
+    const regionsTitle = document.createElement("div");
+    regionsTitle.className = "map-regions-title";
+    regionsTitle.textContent = "Selecionar Região";
+
+    const regionsSub = document.createElement("div");
+    regionsSub.className = "map-regions-sub";
+    regionsSub.textContent = "Escolha uma região para explorar suas rotas e ginásios";
+
+    regionsHeader.append(regionsTitle, regionsSub);
+
+    const regionsGrid = document.createElement("div");
+    regionsGrid.className = "map-regions-grid";
+
+    const regionsFooter = document.createElement("div");
+    regionsFooter.className = "map-regions-footer";
+
+    const regionsCloseBtn = document.createElement("button");
+    regionsCloseBtn.type = "button";
+    regionsCloseBtn.className = "btn btn-secondary";
+    regionsCloseBtn.textContent = "Voltar";
+    regionsCloseBtn.addEventListener("click", close);
+
+    const regionsContinueBtn = document.createElement("button");
+    regionsContinueBtn.type = "button";
+    regionsContinueBtn.className = "btn btn-primary";
+    regionsContinueBtn.textContent = `Continuar (${selectedMap.name})`;
+
+    regionsFooter.append(regionsCloseBtn, regionsContinueBtn);
+    regionsView.append(regionsHeader, regionsGrid, regionsFooter);
+
+    // View 2: Selected region maps + preview
     const layout = document.createElement("div");
     layout.className = "map-selector-layout";
+    layout.style.display = "none";
 
     // Left main area: header (title + diff pills) + split (unobstructed map | encounters/enemies)
     const previewCol = document.createElement("div");
@@ -161,16 +246,22 @@ export function openMapSelectorModal(
     stageSplit.append(stageViewport, encountersCol);
     previewCol.append(previewHeader, stageSplit);
 
-    // Right column: scrollable map list + Voltar / Confirmar
+    // Right column: compact region bar + scrollable map list + Voltar / Confirmar
     const listCol = document.createElement("div");
     listCol.className = "map-list-col";
 
-    const listHeader = document.createElement("div");
-    listHeader.className = "map-list-title";
-    listHeader.textContent = "Mapas das Regiões";
+    const regionBar = document.createElement("div");
+    regionBar.className = "map-region-bar";
 
-    const genFilterRow = document.createElement("div");
-    genFilterRow.className = "map-gen-filter-row";
+    const backRegionsBtn = document.createElement("button");
+    backRegionsBtn.type = "button";
+    backRegionsBtn.className = "tab-pill map-back-regions-btn";
+    backRegionsBtn.textContent = "← Regiões";
+
+    const regionBarBadge = document.createElement("div");
+    regionBarBadge.className = "map-region-bar-badge";
+
+    regionBar.append(backRegionsBtn, regionBarBadge);
 
     const listScroll = document.createElement("div");
     listScroll.className = "map-list-scroll";
@@ -179,11 +270,13 @@ export function openMapSelectorModal(
     actionsRow.className = "map-list-actions";
 
     const backBtn = document.createElement("button");
+    backBtn.type = "button";
     backBtn.className = "btn btn-secondary";
     backBtn.textContent = "Voltar";
     backBtn.addEventListener("click", close);
 
     const confirmBtn = document.createElement("button");
+    confirmBtn.type = "button";
     confirmBtn.className = "btn btn-primary";
     confirmBtn.textContent = "Confirmar";
     confirmBtn.addEventListener("click", () => {
@@ -193,10 +286,10 @@ export function openMapSelectorModal(
     });
 
     actionsRow.append(backBtn, confirmBtn);
-    listCol.append(listHeader, genFilterRow, listScroll, actionsRow);
+    listCol.append(regionBar, listScroll, actionsRow);
 
     layout.append(previewCol, listCol);
-    body.append(layout);
+    body.append(regionsView, layout);
 
     let activeScrollBtn: HTMLButtonElement | null = null;
     let activeResizeObserver: ResizeObserver | null = null;
@@ -558,38 +651,17 @@ export function openMapSelectorModal(
       }
     };
 
-    const renderGenFilter = () => {
-      genFilterRow.innerHTML = "";
-      const options: Array<{ id: number | "all"; label: string }> = [
-        { id: "all", label: "Todas" },
-        { id: 1, label: "G1" },
-        { id: 2, label: "G2" },
-        { id: 3, label: "G3" },
-        { id: 4, label: "G4" },
-        { id: 5, label: "G5" },
-      ];
-      for (const opt of options) {
-        const count =
-          opt.id === "all" ? maps.length : maps.filter((m) => (m.gen || 1) === opt.id).length;
-        const btn = document.createElement("button");
-        btn.className = `tab-pill map-gen-pill ${filterGen === opt.id ? "active" : ""}`;
-        btn.textContent = opt.id === "all" ? `Todas (${count})` : `${opt.label}${count > 0 ? "" : "·0"}`;
-        btn.disabled = opt.id !== "all" && count === 0;
-        btn.addEventListener("click", () => {
-          filterGen = opt.id;
-          renderGenFilter();
-          renderMapList();
-        });
-        genFilterRow.append(btn);
-      }
-    };
-
     const renderMapList = () => {
       listScroll.innerHTML = "";
       activeScrollBtn = null;
 
+      const regionDef = REGION_DEFS.find((r) => r.gen === selectedRegionGen);
+      regionBarBadge.textContent = regionDef
+        ? `${regionDef.name} · G${regionDef.gen}`
+        : `Região G${selectedRegionGen}`;
+
       for (const map of maps) {
-        if (filterGen !== "all" && (map.gen || 1) !== filterGen) continue;
+        if ((map.gen || 1) !== selectedRegionGen) continue;
         const unlocked = playerData.isMapUnlocked(map.requirementStageKey);
         const clearedCount = map.difficulties.filter((d) =>
           Boolean(playerData.mapCleared[stageKey(map.id, d.difficulty)])
@@ -605,14 +677,14 @@ export function openMapSelectorModal(
               : "#167d7f";
 
         const btn = document.createElement("button");
+        btn.type = "button";
         const isSelected = map.id === selectedMap.id;
         btn.className = `map-list-item${isSelected ? " selected" : ""}`;
         btn.style.background = statusBg;
         if (!unlocked) btn.style.opacity = "0.65";
 
         const nameSpan = document.createElement("span");
-        const genPrefix = map.gen && map.gen > 1 ? `[G${map.gen}] ` : "";
-        nameSpan.textContent = `${genPrefix}${map.isGym ? "[GYM] " : ""}${map.name}`;
+        nameSpan.textContent = `${map.isGym ? "[GYM] " : ""}${map.name}`;
 
         const rightSpan = document.createElement("span");
         rightSpan.style.display = "inline-flex";
@@ -654,18 +726,159 @@ export function openMapSelectorModal(
       }
     };
 
-    renderGenFilter();
-    renderMapList();
-    renderPreview();
+    const showMapsForRegion = (gen: number) => {
+      selectedRegionGen = gen;
+      const regionMaps = maps.filter((m) => (m.gen || 1) === gen);
+      if (regionMaps.length === 0) return;
 
-    requestAnimationFrame(() => {
-      activeScrollBtn?.scrollIntoView({ block: "center" });
-    });
+      if ((selectedMap.gen || 1) !== gen) {
+        selectedMap =
+          [...regionMaps].reverse().find((m) => playerData.isMapUnlocked(m.requirementStageKey)) ??
+          regionMaps[0];
+        selectedDiff = getDefaultDifficultyForMap(selectedMap);
+      }
+
+      regionsView.style.display = "none";
+      layout.style.display = "grid";
+
+      renderMapList();
+      renderPreview();
+
+      requestAnimationFrame(() => {
+        activeScrollBtn?.scrollIntoView({ block: "center" });
+      });
+    };
+
+    const renderRegions = () => {
+      regionsGrid.innerHTML = "";
+      const activeRegionGen = selectedMap.gen || 1;
+
+      for (const region of REGION_DEFS) {
+        const regionMaps = maps.filter((m) => (m.gen || 1) === region.gen);
+        const hasMaps = regionMaps.length > 0;
+        const isCurrentRegion = hasMaps && region.gen === activeRegionGen;
+
+        const totalDiffs = regionMaps.reduce((acc, m) => acc + m.difficulties.length, 0);
+        const clearedDiffs = regionMaps.reduce(
+          (acc, m) =>
+            acc +
+            m.difficulties.filter((d) =>
+              Boolean(playerData.mapCleared[stageKey(m.id, d.difficulty)])
+            ).length,
+          0
+        );
+
+        const cardBtn = document.createElement("button");
+        cardBtn.type = "button";
+        cardBtn.className = [
+          "map-region-card",
+          hasMaps ? "is-available" : "is-coming-soon",
+          isCurrentRegion ? "is-current" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        cardBtn.disabled = !hasMaps;
+        cardBtn.style.setProperty("--region-accent", region.accentColor);
+
+        const bgImg = document.createElement("img");
+        bgImg.className = "map-region-bg";
+        bgImg.src = region.bannerImage;
+        bgImg.alt = region.name;
+
+        const bgFade = document.createElement("div");
+        bgFade.className = "map-region-bg-fade";
+
+        const avatarWrap = document.createElement("div");
+        avatarWrap.className = "map-region-avatar";
+        avatarWrap.style.borderColor = hasMaps ? region.accentColor : "rgba(148, 163, 184, 0.35)";
+        const mascot = createPmdPortrait(region.mascotDexId, false, 42, {
+          trimPadding: true,
+          maxUpscale: 2,
+        });
+        if (!hasMaps) {
+          mascot.style.filter = "grayscale(0.65) opacity(0.8)";
+        }
+        avatarWrap.append(mascot);
+
+        const meta = document.createElement("div");
+        meta.className = "map-region-meta";
+
+        const topLine = document.createElement("div");
+        topLine.className = "map-region-name-row";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "map-region-name";
+        nameEl.textContent = region.name;
+
+        const genTag = document.createElement("span");
+        genTag.className = "map-region-gen-tag";
+        genTag.textContent = `G${region.gen}`;
+
+        topLine.append(nameEl, genTag);
+
+        if (isCurrentRegion) {
+          const curTag = document.createElement("span");
+          curTag.className = "map-region-current-tag";
+          curTag.textContent = "Atual";
+          topLine.append(curTag);
+        }
+
+        const subLine = document.createElement("div");
+        subLine.className = "map-region-progress";
+        subLine.textContent = hasMaps
+          ? `${regionMaps.length} mapas • ${clearedDiffs}/${totalDiffs} fases`
+          : "Em breve";
+
+        meta.append(topLine, subLine);
+
+        const rightEnd = document.createElement("div");
+        rightEnd.className = "map-region-right";
+        if (hasMaps) {
+          rightEnd.textContent = "›";
+        } else {
+          const lock = document.createElement("img");
+          lock.src = "./assets/ui/lock.png";
+          lock.alt = "Bloqueado";
+          lock.className = "map-region-lock";
+          rightEnd.append(lock);
+        }
+
+        cardBtn.append(bgImg, bgFade, avatarWrap, meta, rightEnd);
+
+        if (hasMaps) {
+          cardBtn.addEventListener("click", () => showMapsForRegion(region.gen));
+        }
+
+        regionsGrid.append(cardBtn);
+      }
+    };
+
+    const showRegionsView = () => {
+      activeResizeObserver?.disconnect();
+      activeResizeObserver = null;
+      layout.style.display = "none";
+      regionsView.style.display = "flex";
+      regionsContinueBtn.textContent = `Continuar (${selectedMap.name})`;
+      renderRegions();
+    };
+
+    backRegionsBtn.addEventListener("click", showRegionsView);
+    regionsContinueBtn.addEventListener("click", () => showMapsForRegion(selectedMap.gen || 1));
+
+    showRegionsView();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        close();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
 
     const cleanupObserver = new MutationObserver(() => {
       if (!overlay.isConnected) {
         activeResizeObserver?.disconnect();
         activeResizeObserver = null;
+        window.removeEventListener("keydown", onKeyDown);
         cleanupObserver.disconnect();
       }
     });
