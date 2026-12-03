@@ -1,0 +1,140 @@
+{
+  "sprite_id": "0286",
+  "variant": "shiny",
+  "dex_id": 286,
+  "name": "Breloom",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 480,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 12,
+      "Durations": [
+        8,
+        4,
+        4,
+        4,
+        4,
+        4,
+        8,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 160,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        8,
+        12,
+        8,
+        12
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 80,
+      "SheetWidth": 640,
+      "SheetHeight": 640,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 56,
+      "FrameHeight": 72,
+      "SheetWidth": 112,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 48,
+      "FrameHeight": 56,
+      "SheetWidth": 528,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 11,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 2,
+      "ReturnFrame": 5
+    }
+  }
+}

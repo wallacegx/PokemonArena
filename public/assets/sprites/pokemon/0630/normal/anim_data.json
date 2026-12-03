@@ -1,0 +1,140 @@
+{
+  "sprite_id": "0630",
+  "variant": "normal",
+  "dex_id": 630,
+  "name": "Mandibuzz",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 64,
+      "SheetWidth": 640,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 16,
+      "Durations": [
+        40,
+        2,
+        2,
+        6,
+        1,
+        2,
+        3,
+        6,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 160,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 80,
+      "SheetWidth": 720,
+      "SheetHeight": 640,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 64,
+      "SheetWidth": 80,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "SpAttack-Anim.png",
+      "SourceAnim": "SpAttack",
+      "CopyOf": "SpAttack",
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 280,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        6,
+        8,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 1,
+      "ReturnFrame": 2
+    }
+  }
+}

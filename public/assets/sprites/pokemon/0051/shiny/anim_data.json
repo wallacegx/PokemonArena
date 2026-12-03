@@ -1,0 +1,127 @@
+{
+  "sprite_id": "0051",
+  "variant": "shiny",
+  "dex_id": 51,
+  "name": "Dugtrio",
+  "form": null,
+  "shadow_size": 2,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 64,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        12,
+        16
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "SheetWidth": 168,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 3,
+      "Durations": [
+        8,
+        8,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 80,
+      "FrameHeight": 72,
+      "SheetWidth": 720,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 9,
+      "Durations": [
+        2,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 2,
+      "ReturnFrame": 4
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 40,
+      "SheetWidth": 80,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Charge-Anim.png",
+      "SourceAnim": "Charge",
+      "CopyOf": "Charge",
+      "FrameWidth": 40,
+      "FrameHeight": 32,
+      "SheetWidth": 400,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 5,
+      "ReturnFrame": 9
+    }
+  }
+}

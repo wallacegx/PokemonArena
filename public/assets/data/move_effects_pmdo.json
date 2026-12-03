@@ -1,0 +1,1009 @@
+{
+  "count": 222,
+  "effects": {
+    "karate_chop": {
+      "highCrit": true
+    },
+    "double_slap": {
+      "hits": 4
+    },
+    "comet_punch": {
+      "hits": 4
+    },
+    "fire_punch": {
+      "status": "BURN",
+      "statusChance": 50
+    },
+    "ice_punch": {
+      "status": "FREEZE",
+      "statusChance": 50
+    },
+    "thunder_punch": {
+      "status": "PARALYSIS",
+      "statusChance": 50
+    },
+    "vice_grip": {
+      "status": "IMMOBILIZED",
+      "statusChance": 100
+    },
+    "razor_wind": {
+      "highCrit": true
+    },
+    "stomp": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "double_kick": {
+      "hits": 2
+    },
+    "rolling_kick": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "headbutt": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "horn_attack": {
+      "highCrit": true
+    },
+    "fury_attack": {
+      "hits": 5
+    },
+    "body_slam": {
+      "status": "PARALYSIS",
+      "statusChance": 35
+    },
+    "take_down": {
+      "recoilPct": 25
+    },
+    "thrash": {
+      "selfConfusion": true
+    },
+    "double_edge": {
+      "recoilPct": 33
+    },
+    "poison_sting": {
+      "status": "POISON",
+      "statusChance": 25
+    },
+    "twineedle": {
+      "hits": 2,
+      "status": "POISON",
+      "statusChance": 35
+    },
+    "pin_missile": {
+      "hits": 4
+    },
+    "bite": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "acid": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 35
+    },
+    "ember": {
+      "status": "BURN",
+      "statusChance": 25
+    },
+    "flamethrower": {
+      "status": "BURN",
+      "statusChance": 25
+    },
+    "ice_beam": {
+      "status": "FREEZE",
+      "statusChance": 50
+    },
+    "blizzard": {
+      "status": "FREEZE",
+      "statusChance": 50
+    },
+    "psybeam": {
+      "status": "CONFUSION",
+      "statusChance": 25
+    },
+    "bubble_beam": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 25
+    },
+    "aurora_beam": {
+      "targetStats": {
+        "atk": -1
+      },
+      "statChance": 50
+    },
+    "submission": {
+      "recoilPct": 25
+    },
+    "absorb": {
+      "drainPct": 50
+    },
+    "mega_drain": {
+      "drainPct": 50
+    },
+    "razor_leaf": {
+      "highCrit": true
+    },
+    "petal_dance": {
+      "selfConfusion": true
+    },
+    "thunder_shock": {
+      "status": "PARALYSIS",
+      "statusChance": 35
+    },
+    "thunderbolt": {
+      "status": "PARALYSIS",
+      "statusChance": 25
+    },
+    "thunder": {
+      "status": "PARALYSIS",
+      "statusChance": 35
+    },
+    "confusion": {
+      "status": "CONFUSION",
+      "statusChance": 50
+    },
+    "psychic": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 25
+    },
+    "lick": {
+      "status": "PARALYSIS",
+      "statusChance": 50
+    },
+    "smog": {
+      "status": "POISON",
+      "statusChance": 50
+    },
+    "sludge": {
+      "status": "POISON",
+      "statusChance": 35
+    },
+    "bone_club": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "fire_blast": {
+      "status": "BURN",
+      "statusChance": 50
+    },
+    "waterfall": {
+      "status": "FLINCH",
+      "statusChance": 25
+    },
+    "skull_bash": {
+      "selfStats": {
+        "def": 1
+      },
+      "statChance": 100
+    },
+    "spike_cannon": {
+      "hits": 5
+    },
+    "constrict": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "dream_eater": {
+      "drainPct": 50,
+      "status": "SLEEP",
+      "statusChance": 100
+    },
+    "barrage": {
+      "hits": 5
+    },
+    "leech_life": {
+      "drainPct": 50
+    },
+    "sky_attack": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "bubble": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 35
+    },
+    "dizzy_punch": {
+      "status": "CONFUSION",
+      "statusChance": 50
+    },
+    "crabhammer": {
+      "highCrit": true
+    },
+    "fury_swipes": {
+      "hits": 5
+    },
+    "rock_slide": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "hyper_fang": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "tri_attack": {
+      "status": "TRI_ATTACK",
+      "statusChance": 75
+    },
+    "slash": {
+      "highCrit": true
+    },
+    "triple_kick": {
+      "hits": 3
+    },
+    "flame_wheel": {
+      "status": "BURN",
+      "statusChance": 35
+    },
+    "snore": {
+      "status": "SLEEP",
+      "statusChance": 70
+    },
+    "aeroblast": {
+      "highCrit": true
+    },
+    "powder_snow": {
+      "status": "FREEZE",
+      "statusChance": 25
+    },
+    "sludge_bomb": {
+      "status": "POISON",
+      "statusChance": 25
+    },
+    "mud_slap": {
+      "targetStats": {
+        "acc": -1
+      },
+      "statChance": 100
+    },
+    "octazooka": {
+      "targetStats": {
+        "acc": -1
+      },
+      "statChance": 70
+    },
+    "zap_cannon": {
+      "status": "PARALYSIS",
+      "statusChance": 100
+    },
+    "icy_wind": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "bone_rush": {
+      "hits": 5
+    },
+    "outrage": {
+      "status": "CONFUSION",
+      "statusChance": 100
+    },
+    "giga_drain": {
+      "drainPct": 50
+    },
+    "spark": {
+      "status": "PARALYSIS",
+      "statusChance": 50
+    },
+    "steel_wing": {
+      "selfStats": {
+        "def": 1
+      },
+      "statChance": 25
+    },
+    "sacred_fire": {
+      "status": "BURN",
+      "statusChance": 50
+    },
+    "dynamic_punch": {
+      "status": "CONFUSION",
+      "statusChance": 100
+    },
+    "dragon_breath": {
+      "status": "PARALYSIS",
+      "statusChance": 50
+    },
+    "iron_tail": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 35
+    },
+    "metal_claw": {
+      "selfStats": {
+        "atk": 1
+      },
+      "statChance": 35
+    },
+    "cross_chop": {
+      "highCrit": true
+    },
+    "twister": {
+      "status": "FLINCH",
+      "statusChance": 25
+    },
+    "crunch": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 50
+    },
+    "ancient_power": {
+      "selfStats": {
+        "atk": 1,
+        "def": 1,
+        "spa": 1,
+        "spd": 1,
+        "spe": 1
+      },
+      "statChance": 25
+    },
+    "shadow_ball": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 25
+    },
+    "rock_smash": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 50
+    },
+    "fake_out": {
+      "status": "FLINCH",
+      "statusChance": 100
+    },
+    "uproar": {
+      "status": "SLEEP",
+      "statusChance": 100
+    },
+    "facade": {
+      "doubleIfUserStatus": true
+    },
+    "smelling_salts": {
+      "status": "PARALYSIS",
+      "statusChance": 100
+    },
+    "superpower": {
+      "selfStats": {
+        "atk": -1,
+        "def": -1
+      },
+      "statChance": 100
+    },
+    "secret_power": {
+      "status": "PARALYSIS",
+      "statusChance": 50
+    },
+    "arm_thrust": {
+      "hits": 5
+    },
+    "luster_purge": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 100
+    },
+    "mist_ball": {
+      "targetStats": {
+        "spa": -1
+      },
+      "statChance": 100
+    },
+    "blaze_kick": {
+      "status": "BURN",
+      "statusChance": 25
+    },
+    "needle_arm": {
+      "status": "FLINCH",
+      "statusChance": 70
+    },
+    "poison_fang": {
+      "status": "BAD_POISON",
+      "statusChance": 35
+    },
+    "crush_claw": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 100
+    },
+    "meteor_mash": {
+      "selfStats": {
+        "atk": 1
+      },
+      "statChance": 50
+    },
+    "astonish": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "air_cutter": {
+      "highCrit": true
+    },
+    "overheat": {
+      "selfStats": {
+        "spa": -2
+      },
+      "statChance": 100
+    },
+    "rock_tomb": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "silver_wind": {
+      "selfStats": {
+        "atk": 1,
+        "def": 1,
+        "spa": 1,
+        "spd": 1,
+        "spe": 1
+      },
+      "statChance": 25
+    },
+    "signal_beam": {
+      "status": "CONFUSION",
+      "statusChance": 35
+    },
+    "extrasensory": {
+      "status": "FLINCH",
+      "statusChance": 25
+    },
+    "muddy_water": {
+      "targetStats": {
+        "acc": -1
+      },
+      "statChance": 35
+    },
+    "bullet_seed": {
+      "hits": 5
+    },
+    "icicle_spear": {
+      "hits": 5
+    },
+    "bounce": {
+      "status": "PARALYSIS",
+      "statusChance": 35
+    },
+    "mud_shot": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "poison_tail": {
+      "status": "POISON",
+      "statusChance": 50,
+      "highCrit": true
+    },
+    "volt_tackle": {
+      "recoilPct": 33,
+      "status": "PARALYSIS",
+      "statusChance": 25
+    },
+    "leaf_blade": {
+      "highCrit": true
+    },
+    "rock_blast": {
+      "hits": 5
+    },
+    "water_pulse": {
+      "status": "CONFUSION",
+      "statusChance": 35
+    },
+    "psycho_boost": {
+      "selfStats": {
+        "spa": -2
+      },
+      "statChance": 100
+    },
+    "hammer_arm": {
+      "selfStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "close_combat": {
+      "selfStats": {
+        "def": -1,
+        "spd": -1
+      },
+      "statChance": 100
+    },
+    "flare_blitz": {
+      "recoilPct": 33,
+      "status": "BURN",
+      "statusChance": 25
+    },
+    "force_palm": {
+      "status": "PARALYSIS",
+      "statusChance": 35
+    },
+    "poison_jab": {
+      "status": "POISON",
+      "statusChance": 35
+    },
+    "dark_pulse": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "night_slash": {
+      "highCrit": true
+    },
+    "air_slash": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "bug_buzz": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 25
+    },
+    "dragon_rush": {
+      "status": "FLINCH",
+      "statusChance": 25
+    },
+    "drain_punch": {
+      "drainPct": 50
+    },
+    "focus_blast": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 35
+    },
+    "energy_ball": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 25
+    },
+    "brave_bird": {
+      "recoilPct": 33
+    },
+    "earth_power": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 25
+    },
+    "ice_shard": {
+      "status": "FREEZE",
+      "statusChance": 100
+    },
+    "shadow_claw": {
+      "highCrit": true
+    },
+    "thunder_fang": {
+      "status": "PARALYSIS",
+      "statusChance": 50
+    },
+    "ice_fang": {
+      "status": "FREEZE",
+      "statusChance": 50
+    },
+    "fire_fang": {
+      "status": "BURN",
+      "statusChance": 50
+    },
+    "mud_bomb": {
+      "targetStats": {
+        "acc": -1
+      },
+      "statChance": 25
+    },
+    "psycho_cut": {
+      "highCrit": true
+    },
+    "zen_headbutt": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "mirror_shot": {
+      "targetStats": {
+        "acc": -1
+      },
+      "statChance": 35
+    },
+    "flash_cannon": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 25
+    },
+    "rock_climb": {
+      "status": "CONFUSION",
+      "statusChance": 35
+    },
+    "draco_meteor": {
+      "selfStats": {
+        "spa": -2
+      },
+      "statChance": 100
+    },
+    "discharge": {
+      "status": "PARALYSIS",
+      "statusChance": 35
+    },
+    "lava_plume": {
+      "status": "BURN",
+      "statusChance": 50
+    },
+    "leaf_storm": {
+      "selfStats": {
+        "spa": -2
+      },
+      "statChance": 100
+    },
+    "cross_poison": {
+      "status": "POISON",
+      "statusChance": 25,
+      "highCrit": true
+    },
+    "iron_head": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "stone_edge": {
+      "highCrit": true
+    },
+    "chatter": {
+      "status": "CONFUSION",
+      "statusChance": 100
+    },
+    "charge_beam": {
+      "selfStats": {
+        "spa": 1
+      },
+      "statChance": 65
+    },
+    "wood_hammer": {
+      "recoilPct": 33
+    },
+    "attack_order": {
+      "highCrit": true
+    },
+    "head_smash": {
+      "recoilPct": 50
+    },
+    "double_hit": {
+      "hits": 2
+    },
+    "spacial_rend": {
+      "highCrit": true
+    },
+    "seed_flare": {
+      "targetStats": {
+        "spd": -2
+      },
+      "statChance": 50
+    },
+    "ominous_wind": {
+      "selfStats": {
+        "atk": 1,
+        "def": 1,
+        "spa": 1,
+        "spd": 1,
+        "spe": 1
+      },
+      "statChance": 25
+    },
+    "venoshock": {
+      "status": "POISON",
+      "statusChance": 100,
+      "doubleIfStatus": [
+        "POISON",
+        "BAD_POISON"
+      ]
+    },
+    "sludge_wave": {
+      "status": "POISON",
+      "statusChance": 25
+    },
+    "flame_charge": {
+      "selfStats": {
+        "spe": 1
+      },
+      "statChance": 100
+    },
+    "low_sweep": {
+      "targetStats": {
+        "atk": -1,
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "acid_spray": {
+      "targetStats": {
+        "spd": -2
+      },
+      "statChance": 100
+    },
+    "scald": {
+      "status": "BURN",
+      "statusChance": 35
+    },
+    "hex": {
+      "doubleIfStatus": [
+        "ANY"
+      ]
+    },
+    "incinerate": {
+      "status": "BURN",
+      "statusChance": 100
+    },
+    "inferno": {
+      "status": "BURN",
+      "statusChance": 100
+    },
+    "struggle_bug": {
+      "targetStats": {
+        "spa": -1
+      },
+      "statChance": 100
+    },
+    "bulldoze": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "electroweb": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "wild_charge": {
+      "recoilPct": 25
+    },
+    "drill_run": {
+      "highCrit": true
+    },
+    "dual_chop": {
+      "hits": 2
+    },
+    "heart_stamp": {
+      "status": "FLINCH",
+      "statusChance": 50
+    },
+    "horn_leech": {
+      "drainPct": 50
+    },
+    "razor_shell": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 70
+    },
+    "leaf_tornado": {
+      "targetStats": {
+        "atk": -1,
+        "acc": -1
+      },
+      "statChance": 50
+    },
+    "steamroller": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "night_daze": {
+      "targetStats": {
+        "acc": -1
+      },
+      "statChance": 50
+    },
+    "tail_slap": {
+      "hits": 5
+    },
+    "hurricane": {
+      "status": "CONFUSION",
+      "statusChance": 35
+    },
+    "glaciate": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "fiery_dance": {
+      "selfStats": {
+        "spa": 1
+      },
+      "statChance": 50
+    },
+    "snarl": {
+      "targetStats": {
+        "spa": -1
+      },
+      "statChance": 100
+    },
+    "icicle_crash": {
+      "status": "FLINCH",
+      "statusChance": 25
+    },
+    "draining_kiss": {
+      "drainPct": 75
+    },
+    "play_rough": {
+      "targetStats": {
+        "atk": -1
+      },
+      "statChance": 50
+    },
+    "moonblast": {
+      "targetStats": {
+        "spa": -1
+      },
+      "statChance": 35
+    },
+    "diamond_storm": {
+      "selfStats": {
+        "def": 1
+      },
+      "statChance": 50
+    },
+    "mystical_fire": {
+      "targetStats": {
+        "spa": -1
+      },
+      "statChance": 100
+    },
+    "nuzzle": {
+      "status": "PARALYSIS",
+      "statusChance": 100
+    },
+    "power_up_punch": {
+      "selfStats": {
+        "atk": 1
+      },
+      "statChance": 100
+    },
+    "light_of_ruin": {
+      "recoilPct": 50
+    },
+    "spirit_shackle": {
+      "status": "IMMOBILIZED",
+      "statusChance": 100
+    },
+    "sparkling_aria": {
+      "status": "BURN",
+      "statusChance": 100
+    },
+    "anchor_shot": {
+      "status": "IMMOBILIZED",
+      "statusChance": 100
+    },
+    "lunge": {
+      "targetStats": {
+        "atk": -1
+      },
+      "statChance": 100
+    },
+    "shadow_bone": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 25
+    },
+    "zing_zap": {
+      "status": "FLINCH",
+      "statusChance": 35
+    },
+    "buzzy_buzz": {
+      "status": "PARALYSIS",
+      "statusChance": 100
+    },
+    "freezy_frost": {
+      "status": "FREEZE",
+      "statusChance": 100
+    },
+    "apple_acid": {
+      "targetStats": {
+        "spd": -1
+      },
+      "statChance": 100
+    },
+    "grav_apple": {
+      "targetStats": {
+        "def": -1
+      },
+      "statChance": 100
+    },
+    "skitter_smack": {
+      "targetStats": {
+        "spa": -1
+      },
+      "statChance": 100
+    },
+    "psyshield_bash": {
+      "selfStats": {
+        "def": 1
+      },
+      "statChance": 100
+    },
+    "wave_crash": {
+      "recoilPct": 33
+    },
+    "barb_barrage": {
+      "status": "POISON",
+      "statusChance": 35,
+      "doubleIfStatus": [
+        "POISON",
+        "BAD_POISON"
+      ]
+    },
+    "bitter_malice": {
+      "status": "FREEZE",
+      "statusChance": 35
+    },
+    "infernal_parade": {
+      "status": "BURN",
+      "statusChance": 35,
+      "doubleIfStatus": [
+        "ANY"
+      ]
+    },
+    "axe_kick": {
+      "status": "CONFUSION",
+      "statusChance": 35
+    },
+    "population_bomb": {
+      "hits": 10
+    },
+    "mortal_spin": {
+      "status": "POISON",
+      "statusChance": 100
+    },
+    "flower_trick": {
+      "highCrit": true
+    },
+    "pounce": {
+      "targetStats": {
+        "spe": -1
+      },
+      "statChance": 100
+    },
+    "trailblaze": {
+      "selfStats": {
+        "spe": 1
+      },
+      "statChance": 100
+    },
+    "twin_beam": {
+      "hits": 2
+    },
+    "blue_flare": {
+      "status": "BURN",
+      "statusChance": 20
+    },
+    "bolt_strike": {
+      "status": "PARALYSIS",
+      "statusChance": 20
+    },
+    "v_create": {
+      "selfStats": {
+        "def": -1,
+        "spd": -1,
+        "spe": -1
+      },
+      "statChance": 100
+    }
+  }
+}

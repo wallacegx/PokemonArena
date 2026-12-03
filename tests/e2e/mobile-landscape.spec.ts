@@ -1,0 +1,66 @@
+import { expect, test } from "@playwright/test";
+import {
+  attachHealthMonitors,
+  bootApp,
+  loadDevStage,
+  openUnitStatusModal,
+} from "./helpers";
+
+test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
+  test.use({ viewport: { width: 844, height: 390 }, hasTouch: true });
+
+  test("13. Mobile Landscape: rail lateral, PWA manifest, gaveta StatusModal e arena expande na batalha", async ({
+    page,
+  }) => {
+    const mon = attachHealthMonitors(page);
+
+    // PWA manifest & SVG icon servidos corretamente
+    const manifestRes = await page.request.get("/manifest.webmanifest");
+    expect(manifestRes.status()).toBe(200);
+    const manifestJson = (await manifestRes.json()) as {
+      display?: string;
+      orientation?: string;
+    };
+    expect(manifestJson.display).toBe("fullscreen");
+    expect(manifestJson.orientation).toBe("landscape");
+
+    await bootApp(page);
+
+    // Top-bar vira rail vertical fino à esquerda para liberar 100% da altura da arena
+    const topBarBox = await page.locator(".top-bar").boundingBox();
+    expect(topBarBox).not.toBeNull();
+    expect(topBarBox!.width).toBeLessThanOrEqual(60);
+    expect(topBarBox!.height).toBeGreaterThanOrEqual(340);
+
+    const bootCanvasBox = await page.locator("#phaser-mount canvas").boundingBox();
+    expect(bootCanvasBox).not.toBeNull();
+    expect(bootCanvasBox!.height).toBeGreaterThanOrEqual(340);
+
+    // Carrega fase com aliados e verifica gaveta lateral direita do StatusModal
+    await loadDevStage(page, "Ultimates + Barra de Energia");
+    const prepCanvasBox = await page.locator("#phaser-mount canvas").boundingBox();
+    expect(prepCanvasBox).not.toBeNull();
+
+    const statusWin = await openUnitStatusModal(page, page.locator(".unit-hud.is-ally"));
+    const winBox = await statusWin.boundingBox();
+    expect(winBox).not.toBeNull();
+    expect(winBox!.x + winBox!.width).toBeGreaterThanOrEqual(820);
+    await statusWin.locator(".status-float-close").click();
+    await expect(statusWin).toBeHidden();
+
+    // Iniciar Batalha recolhe o banco lateral e expande a arena
+    await page.getByRole("button", { name: "Iniciar Batalha" }).click();
+    await expect(page.locator(".app-shell")).toHaveClass(/is-battle-active/);
+    await expect(page.locator(".roster-panel")).toBeHidden();
+    await expect(page.getByRole("button", { name: /Speed:/ })).toBeVisible();
+
+    await expect
+      .poll(
+        async () => (await page.locator("#phaser-mount canvas").boundingBox())?.width ?? 0,
+        { timeout: 5_000 }
+      )
+      .toBeGreaterThan(prepCanvasBox!.width);
+
+    mon.assertClean();
+  });
+});

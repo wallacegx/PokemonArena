@@ -1,0 +1,140 @@
+{
+  "sprite_id": "0148",
+  "variant": "normal",
+  "dex_id": 148,
+  "name": "Dragonair",
+  "form": null,
+  "shadow_size": 2,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": "Walk",
+      "FrameWidth": 48,
+      "FrameHeight": 56,
+      "SheetWidth": 336,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        8,
+        6,
+        6,
+        8,
+        6,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 56,
+      "SheetWidth": 336,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        8,
+        6,
+        6,
+        8,
+        6,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 80,
+      "FrameHeight": 80,
+      "SheetWidth": 800,
+      "SheetHeight": 640,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        6,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 72,
+      "SheetWidth": 96,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 64,
+      "FrameHeight": 80,
+      "SheetWidth": 832,
+      "SheetHeight": 640,
+      "Directions": 8,
+      "FrameCount": 13,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    }
+  }
+}

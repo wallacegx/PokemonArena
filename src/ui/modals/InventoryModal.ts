@@ -1,0 +1,553 @@
+import { EGG_RARITY_META, eggSystem } from "../../core/EggSystem";
+import { gameDb } from "../../core/GameDatabase";
+import { getIvColorHex } from "../../core/IvColors";
+import { KANTO_BADGES, playerData } from "../../core/PlayerData";
+import type { PokemonInstance } from "../../core/PokemonInstance";
+import { ITEMS_CATALOG, type ItemDef } from "../../data/items";
+import { createPmdPortrait } from "../spriteThumb";
+import { openEvolutionModal } from "./EvolutionModal";
+import { openModalOverlay } from "./modalUtils";
+import { openStatusModal } from "./StatusModal";
+
+const GEN_ROMAN = ["I", "II", "III", "IV", "V"];
+
+type InvCategoryFilter = "all" | "EGG" | "BALL" | "MISC";
+
+function renderItemIcon(def: ItemDef, sizePx: number): HTMLElement {
+  if (def.icon) {
+    const img = document.createElement("img");
+    img.src = def.icon;
+    img.alt = def.name;
+    img.style.width = `${sizePx}px`;
+    img.style.height = `${sizePx}px`;
+    img.style.objectFit = "contain";
+    img.style.imageRendering = "pixelated";
+    return img;
+  }
+  const badge = document.createElement("div");
+  badge.style.width = `${sizePx}px`;
+  badge.style.height = `${sizePx}px`;
+  badge.style.borderRadius = "50%";
+  badge.style.background = def.color;
+  badge.style.display = "flex";
+  badge.style.alignItems = "center";
+  badge.style.justifyContent = "center";
+  badge.style.fontSize = `${Math.max(11, Math.round(sizePx * 0.34))}px`;
+  badge.style.fontWeight = "900";
+  badge.style.color = "#fff";
+  badge.style.textShadow = "0 1px 2px #000";
+  badge.textContent = def.shortLabel;
+  return badge;
+}
+
+export function openInventoryModal(
+  onRosterChanged: () => void,
+  initialTab: "items" | "badges" = "items"
+): void {
+  openModalOverlay("Mochila & Insígnias de Kanto", (body, close, overlayEl) => {
+    overlayEl.querySelector(".modal-card")?.classList.add("modal-card-wide");
+
+    let activeTab: "items" | "badges" = initialTab;
+    let catFilter: InvCategoryFilter = "all";
+    let genFilter: number | "all" = "all";
+    let selectedItemId: string | null = null;
+    let lastHatched: { pokemon: PokemonInstance; eggName: string } | null = null;
+
+    const tabStrip = document.createElement("div");
+    tabStrip.className = "tab-strip";
+
+    const itemsTabBtn = document.createElement("button");
+    itemsTabBtn.className = "tab-pill";
+    itemsTabBtn.textContent = "🎒 Itens & Ovos";
+
+    const badgesTabBtn = document.createElement("button");
+    badgesTabBtn.className = "tab-pill";
+    badgesTabBtn.textContent = "🏅 Insígnias de Kanto";
+
+    tabStrip.append(itemsTabBtn, badgesTabBtn);
+
+    const content = document.createElement("div");
+    content.style.display = "flex";
+    content.style.flexDirection = "column";
+    content.style.gap = "8px";
+    content.style.flex = "1";
+    content.style.minHeight = "0";
+
+    const render = () => {
+      itemsTabBtn.classList.toggle("active", activeTab === "items");
+      badgesTabBtn.classList.toggle("active", activeTab === "badges");
+      content.innerHTML = "";
+
+      if (activeTab === "items") {
+        // Category filter pills
+        const filterStrip = document.createElement("div");
+        filterStrip.className = "tab-strip";
+        const filters: Array<{ key: InvCategoryFilter; label: string }> = [
+          { key: "all", label: "Todos" },
+          { key: "EGG", label: "🥚 Ovos" },
+          { key: "BALL", label: "🔴 Pokébolas" },
+          { key: "MISC", label: "💎 Pedras" },
+        ];
+        for (const f of filters) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `tab-pill ${catFilter === f.key ? "active" : ""}`;
+          b.textContent = f.label;
+          b.addEventListener("click", () => {
+            catFilter = f.key;
+            render();
+          });
+          filterStrip.append(b);
+        }
+        content.append(filterStrip);
+
+        if (catFilter === "EGG") {
+          const genStrip = document.createElement("div");
+          genStrip.className = "tab-strip";
+          const genOpts: Array<{ key: number | "all"; label: string }> = [
+            { key: "all", label: "Todas Gens" },
+            { key: 1, label: "G1" },
+            { key: 2, label: "G2" },
+            { key: 3, label: "G3" },
+            { key: 4, label: "G4" },
+            { key: 5, label: "G5" },
+          ];
+          for (const gOpt of genOpts) {
+            const gb = document.createElement("button");
+            gb.type = "button";
+            gb.className = `tab-pill ${genFilter === gOpt.key ? "active" : ""}`;
+            gb.style.fontSize = "11px";
+            gb.style.padding = "3px 9px";
+            gb.textContent = gOpt.label;
+            gb.addEventListener("click", () => {
+              genFilter = gOpt.key;
+              render();
+            });
+            genStrip.append(gb);
+          }
+          content.append(genStrip);
+        }
+
+        const owned = Object.entries(playerData.items)
+          .filter(([id, qty]) => {
+            if (qty <= 0) return false;
+            const def = ITEMS_CATALOG[id];
+            if (!def) return false;
+            if (catFilter === "EGG") {
+              if (def.category !== "EGG") return false;
+              if (genFilter !== "all" && (def.gen ?? 1) !== genFilter) return false;
+              return true;
+            }
+            if (catFilter === "BALL") return def.category === "BALL";
+            if (catFilter === "MISC") return def.category === "STONE";
+            return true;
+          })
+          .sort((a, b) => {
+            const da = ITEMS_CATALOG[a[0]];
+            const db = ITEMS_CATALOG[b[0]];
+            if (da.category === "EGG" && db.category !== "EGG") return -1;
+            if (db.category === "EGG" && da.category !== "EGG") return 1;
+            return (
+              (db.gen ?? 0) - (da.gen ?? 0) ||
+              (db.rarity ?? -1) - (da.rarity ?? -1) ||
+              da.name.localeCompare(db.name)
+            );
+          });
+
+        if (selectedItemId && (!ITEMS_CATALOG[selectedItemId] || playerData.getItemQty(selectedItemId) <= 0)) {
+          selectedItemId = null;
+        }
+        if (!selectedItemId && owned.length > 0) {
+          selectedItemId = owned[0][0];
+        }
+
+        if (owned.length === 0 && !lastHatched) {
+          const empty = document.createElement("div");
+          empty.className = "sub-panel";
+          empty.style.color = "#9aa7c2";
+          empty.textContent =
+            catFilter === "EGG"
+              ? "Nenhum ovo na mochila ainda. Derrote Pokémon selvagens para dropar Ovos dos grupos de cada espécie!"
+              : "Sua mochila está vazia neste filtro. Visite a Loja ou derrote Pokémon na arena para dropar Ovos.";
+          content.append(empty);
+          return;
+        }
+
+        const layout = document.createElement("div");
+        layout.className = "inventory-layout";
+
+        // Left: Visual Item & Egg Grid
+        const gridPanel = document.createElement("div");
+        gridPanel.className = "sub-panel inv-slot-grid-wrap";
+
+        const grid = document.createElement("div");
+        grid.className = "inv-slot-grid";
+
+        for (const [id, qty] of owned) {
+          const def = ITEMS_CATALOG[id];
+          if (!def) continue;
+          const isSel = selectedItemId === id;
+          const slot = document.createElement("button");
+          slot.type = "button";
+          slot.className = `inv-slot${isSel ? " is-selected" : ""}`;
+          slot.style.borderColor = isSel ? "#f5c221" : def.color;
+          slot.title = `${def.name} (x${qty})`;
+
+          if (def.category === "EGG" && def.gen) {
+            const gBadge = document.createElement("span");
+            gBadge.className = `unit-gen-badge gen-${def.gen} inv-slot-gen-badge`;
+            gBadge.textContent = GEN_ROMAN[def.gen - 1] ?? `G${def.gen}`;
+            slot.append(gBadge);
+          }
+
+          if (def.category === "EGG" && qty >= 5 && eggSystem.getNextEggRarityId(id)) {
+            const fuseTag = document.createElement("span");
+            fuseTag.className = "inv-slot-fuse-tag";
+            fuseTag.textContent = "5+";
+            fuseTag.title = "Pronto para fundir 5 → 1!";
+            slot.append(fuseTag);
+          }
+
+          slot.append(renderItemIcon(def, 40));
+
+          const qtyBadge = document.createElement("span");
+          qtyBadge.className = "inv-slot-qty";
+          qtyBadge.textContent = `x${qty}`;
+          slot.append(qtyBadge);
+
+          slot.addEventListener("click", () => {
+            selectedItemId = id;
+            render();
+          });
+          grid.append(slot);
+        }
+
+        gridPanel.append(grid);
+
+        // Right: Selected Item Details + Hatch/Fuse + Last Hatched Result
+        const details = document.createElement("div");
+        details.className = "sub-panel inv-details-panel";
+
+        if (lastHatched) {
+          const { pokemon: hMon, eggName } = lastHatched;
+          const sp = hMon.getSpecies(gameDb);
+          const hPct = hMon.getIvPerfectionPercentage();
+
+          const hatchBanner = document.createElement("div");
+          hatchBanner.className = "sub-panel";
+          hatchBanner.style.borderColor = "#2ebf6b";
+          hatchBanner.style.background = "rgba(46, 191, 107, 0.14)";
+          hatchBanner.style.display = "flex";
+          hatchBanner.style.alignItems = "center";
+          hatchBanner.style.gap = "10px";
+          hatchBanner.style.padding = "8px";
+
+          hatchBanner.append(createPmdPortrait(hMon.dexId, hMon.isShiny, 44));
+          const hInfo = document.createElement("div");
+          hInfo.style.flex = "1";
+          hInfo.style.minWidth = "0";
+          hInfo.innerHTML = `
+            <div style="font-size:11px;color:#6ef5a4;font-weight:800">🐣 Chocou de ${eggName}!</div>
+            <div style="font-size:13.5px;color:#fff;font-weight:800">${hMon.isShiny ? "★ " : ""}${sp.name} Lv.${hMon.currentLevel}</div>
+            <div style="font-size:11px;color:#cbd5e1">${hMon.nature} • IV <span style="color:${getIvColorHex(hPct)}">${hPct.toFixed(1)}%</span></div>
+          `;
+
+          const viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "btn btn-card";
+          viewBtn.style.padding = "4px 8px";
+          viewBtn.style.fontSize = "11px";
+          viewBtn.textContent = "📊 Status";
+          viewBtn.addEventListener("click", () => {
+            openStatusModal(hMon, true, false, onRosterChanged, "ivs");
+          });
+
+          hatchBanner.append(hInfo, viewBtn);
+          details.append(hatchBanner);
+        }
+
+        const selDef = selectedItemId ? ITEMS_CATALOG[selectedItemId] : undefined;
+        if (!selDef) {
+          const noneMsg = document.createElement("div");
+          noneMsg.style.color = "#9aa7c2";
+          noneMsg.style.fontSize = "12px";
+          noneMsg.textContent = "Selecione um item à esquerda para ver detalhes ou usar.";
+          details.append(noneMsg);
+        } else {
+          const selQty = playerData.getItemQty(selDef.id);
+          const head = document.createElement("div");
+          head.style.display = "flex";
+          head.style.alignItems = "center";
+          head.style.gap = "10px";
+          head.append(renderItemIcon(selDef, 48));
+
+          const titleWrap = document.createElement("div");
+          titleWrap.style.flex = "1";
+          titleWrap.style.minWidth = "0";
+
+          const rarityMeta =
+            selDef.rarity !== undefined
+              ? EGG_RARITY_META[selDef.rarity] ?? EGG_RARITY_META[0]
+              : null;
+
+          titleWrap.innerHTML = `
+            <div style="font-size:15px;font-weight:800;color:#f5c221">${selDef.name} <span style="color:#fff">x${selQty}</span></div>
+            ${
+              rarityMeta
+                ? selDef.category === "EGG"
+                  ? `<div style="font-size:11px;font-weight:800;color:${rarityMeta.color}">Raridade: ${rarityMeta.label} • IV mín. ${rarityMeta.minIv}</div>`
+                  : `<div style="font-size:11px;font-weight:800;color:${rarityMeta.color}">Raridade: ${rarityMeta.label}</div>`
+                : `<div style="font-size:11px;color:#9aa7c2">${selDef.category}</div>`
+            }
+          `;
+          head.append(titleWrap);
+          details.append(head);
+
+          const descEl = document.createElement("div");
+          descEl.style.fontSize = "11.5px";
+          descEl.style.color = "#cdd6e8";
+          descEl.style.lineHeight = "1.4";
+          descEl.style.whiteSpace = "pre-line";
+          descEl.textContent = selDef.description;
+          details.append(descEl);
+
+          const eggDef = selDef.category === "EGG" ? eggSystem.getEgg(selDef.id) : undefined;
+          if (eggDef && rarityMeta) {
+            const eggStatsRow = document.createElement("div");
+            eggStatsRow.style.display = "flex";
+            eggStatsRow.style.flexWrap = "wrap";
+            eggStatsRow.style.gap = "6px";
+            eggStatsRow.style.fontSize = "11px";
+
+            const isMyst = eggDef.groupId === "Mystery";
+            eggStatsRow.innerHTML = `
+              <span style="padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.22);color:#e2e8f0">Gen ${eggDef.gen} • Classe ${eggDef.tier}</span>
+              <span style="padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.06);border:1px solid ${rarityMeta.color};color:${rarityMeta.color}">IV Mínimo: ${rarityMeta.minIv}/33</span>
+              ${
+                isMyst
+                  ? `<span style="padding:2px 7px;border-radius:6px;background:rgba(245,194,33,0.14);border:1px solid #f5c221;color:#f5c221">Lendário: ${rarityMeta.mysteryLegendPct}%</span>`
+                  : ""
+              }
+            `;
+            details.append(eggStatsRow);
+
+            // Hatch pool mini portraits
+            const poolTitle = document.createElement("div");
+            poolTitle.style.fontSize = "11px";
+            poolTitle.style.color = "#9aa7c2";
+            poolTitle.textContent = `Espécies que podem nascer (${eggDef.hatchPoolDexIds.length}${isMyst ? " + Lendários" : ""}):`;
+            details.append(poolTitle);
+
+            const poolWrap = document.createElement("div");
+            poolWrap.className = "inv-hatch-pool";
+            for (const dexId of eggDef.hatchPoolDexIds) {
+              const sp = gameDb.getPokemon(dexId);
+              const chip = document.createElement("div");
+              chip.className = "inv-hatch-mon";
+              chip.title = `#${String(dexId).padStart(3, "0")} ${sp?.name ?? dexId}`;
+              chip.append(createPmdPortrait(dexId, false, 24));
+              poolWrap.append(chip);
+            }
+            details.append(poolWrap);
+
+            // Actions: Hatch + Fuse 5 -> 1
+            const actionsRow = document.createElement("div");
+            actionsRow.style.display = "flex";
+            actionsRow.style.flexWrap = "wrap";
+            actionsRow.style.gap = "8px";
+            actionsRow.style.marginTop = "auto";
+
+            const hatchBtn = document.createElement("button");
+            hatchBtn.type = "button";
+            hatchBtn.className = "btn btn-primary";
+            hatchBtn.style.flex = "1";
+            hatchBtn.textContent = "🥚 Chocar Ovo";
+            hatchBtn.addEventListener("click", () => {
+              const res = eggSystem.hatchEgg(eggDef.id);
+              if (!res) return;
+              lastHatched = { pokemon: res.pokemon, eggName: eggDef.name };
+              onRosterChanged();
+              if (playerData.getItemQty(eggDef.id) <= 0) {
+                selectedItemId = null;
+              }
+              render();
+            });
+            actionsRow.append(hatchBtn);
+
+            const nextId = eggSystem.getNextEggRarityId(eggDef.id);
+            const nextEgg = nextId ? eggSystem.getEgg(nextId) : undefined;
+            if (nextEgg) {
+              const nextMeta = EGG_RARITY_META[nextEgg.rarity] ?? EGG_RARITY_META[0];
+              const fuseBtn = document.createElement("button");
+              fuseBtn.type = "button";
+              fuseBtn.className = "btn btn-accent";
+              fuseBtn.style.flex = "1";
+              fuseBtn.disabled = selQty < 5;
+              fuseBtn.textContent =
+                selQty >= 5
+                  ? `🧬 Fundir 5 → 1 ${nextMeta.label}`
+                  : `🧬 Fundir 5 → 1 (${selQty}/5)`;
+              fuseBtn.addEventListener("click", () => {
+                const created = eggSystem.fuseFiveEggs(eggDef.id);
+                if (!created) return;
+                if (playerData.getItemQty(eggDef.id) <= 0) {
+                  selectedItemId = created.id;
+                }
+                render();
+              });
+              actionsRow.append(fuseBtn);
+            }
+
+            details.append(actionsRow);
+          } else if (selDef.category === "STONE") {
+            const useBtn = document.createElement("button");
+            useBtn.type = "button";
+            useBtn.className = "btn btn-accent";
+            useBtn.style.marginTop = "auto";
+            useBtn.textContent = `Usar ${selDef.name}`;
+            useBtn.addEventListener("click", () => {
+              openStoneTargetPicker(selDef, render, onRosterChanged);
+            });
+            details.append(useBtn);
+          }
+        }
+
+        layout.append(gridPanel, details);
+        content.append(layout);
+      } else {
+        // Kanto Badges tab
+        const capBanner = document.createElement("div");
+        capBanner.className = "sub-panel";
+        capBanner.style.display = "flex";
+        capBanner.style.justifyContent = "space-between";
+        capBanner.style.alignItems = "center";
+        capBanner.innerHTML = `
+          <div style="font-size:15px;color:#f5c221">Insígnias da Liga Kanto</div>
+          <div style="font-size:14px;color:#8fd3ff">Level Cap Atual: <b>${playerData.getCurrentLevelCap()}</b></div>
+        `;
+        content.append(capBanner);
+
+        const grid = document.createElement("div");
+        grid.style.display = "grid";
+        grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(175px, 1fr))";
+        grid.style.gap = "10px";
+
+        for (const badge of KANTO_BADGES) {
+          const unlocked = playerData.isBadgeUnlocked(badge.index);
+          const card = document.createElement("div");
+          card.className = "sub-panel";
+          card.style.display = "flex";
+          card.style.flexDirection = "column";
+          card.style.alignItems = "center";
+          card.style.textAlign = "center";
+          card.style.gap = "6px";
+          card.style.borderColor = unlocked ? badge.color : "#2e3547";
+          card.style.borderWidth = unlocked ? "2px" : "1px";
+          if (!unlocked) card.style.opacity = "0.62";
+
+          const emblem = document.createElement("div");
+          emblem.style.width = "44px";
+          emblem.style.height = "44px";
+          emblem.style.borderRadius = "50%";
+          emblem.style.display = "flex";
+          emblem.style.alignItems = "center";
+          emblem.style.justifyContent = "center";
+          emblem.style.background = unlocked ? badge.color : "#141824";
+          emblem.style.border = `2px solid ${unlocked ? "#fff" : "#3f4c6b"}`;
+          emblem.style.fontSize = "18px";
+          emblem.textContent = unlocked ? "🏅" : "🔒";
+
+          const title = document.createElement("div");
+          title.style.fontSize = "13px";
+          title.style.color = unlocked ? "#f5c221" : "#cdd6e8";
+          title.textContent = badge.name;
+
+          const req = document.createElement("div");
+          req.style.fontSize = "11px";
+          req.style.color = unlocked ? "#2ebf6b" : "#9aa7c2";
+          req.textContent = unlocked
+            ? `Desbloqueada! (Cap ${badge.capValue})`
+            : `${badge.gymName} • Dif. ${badge.reqDiff} (Cap ${badge.capValue})`;
+
+          card.append(emblem, title, req);
+          grid.append(card);
+        }
+
+        content.append(grid);
+      }
+    };
+
+    itemsTabBtn.addEventListener("click", () => {
+      activeTab = "items";
+      render();
+    });
+    badgesTabBtn.addEventListener("click", () => {
+      activeTab = "badges";
+      render();
+    });
+
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "btn btn-card";
+    closeBtn.textContent = "Fechar";
+    closeBtn.addEventListener("click", close);
+
+    body.append(tabStrip, content, closeBtn);
+    render();
+  });
+}
+
+function openStoneTargetPicker(
+  stone: ItemDef,
+  refreshInv: () => void,
+  onRosterChanged: () => void
+): void {
+  openModalOverlay(`Usar ${stone.name}`, (body, close) => {
+    const eligible = playerData.roster.filter(
+      (mon) => gameDb.getItemEvolutionTarget(mon.dexId, stone.id) !== null
+    );
+
+    if (eligible.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "sub-panel";
+      empty.textContent = `Nenhum Pokémon no seu banco evolui com ${stone.name}.`;
+      body.append(empty);
+      return;
+    }
+
+    const grid = document.createElement("div");
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(175px, 1fr))";
+    grid.style.gap = "8px";
+
+    for (const mon of eligible) {
+      const sp = mon.getSpecies(gameDb);
+      const target = gameDb.getItemEvolutionTarget(mon.dexId, stone.id)!;
+      const btn = document.createElement("button");
+      btn.className = "btn btn-card";
+      btn.style.flexDirection = "column";
+      btn.style.padding = "8px";
+      btn.disabled = playerData.getItemQty(stone.id) <= 0;
+
+      btn.append(createPmdPortrait(mon.dexId, mon.isShiny, 40));
+      const lbl = document.createElement("div");
+      lbl.style.fontSize = "12px";
+      lbl.textContent = `${sp.name} → ${target.targetName}`;
+      btn.append(lbl);
+
+      btn.addEventListener("click", () => {
+        if (playerData.getItemQty(stone.id) <= 0) return;
+        playerData.removeItem(stone.id, 1);
+        refreshInv();
+        close();
+        openEvolutionModal(mon, target.targetDexId, () => {
+          onRosterChanged();
+          refreshInv();
+        });
+      });
+
+      grid.append(btn);
+    }
+
+    body.append(grid);
+  });
+}

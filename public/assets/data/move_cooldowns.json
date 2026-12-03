@@ -1,0 +1,2011 @@
+{
+  "source": "Bulbapedia Pokémon Legends: Z-A + PMDO Damaging Moves Archetype Classifier",
+  "generated_at": "2026-11-29T13:12:42.033644+00:00",
+  "za_matched_count": 207,
+  "total_damaging_moves": 378,
+  "classes": {
+    "priority_instant": {
+      "label": "Prioridade / Instantâneo",
+      "zaMean": 3,
+      "roundedCooldown": 3,
+      "zaCount": 9,
+      "totalCount": 13
+    },
+    "basic_quick": {
+      "label": "Básico / Rajada Leve",
+      "zaMean": 5.93,
+      "roundedCooldown": 6,
+      "zaCount": 45,
+      "totalCount": 95
+    },
+    "multi_hit_barrage": {
+      "label": "Multi-Hit / Combo",
+      "zaMean": 6,
+      "roundedCooldown": 6,
+      "zaCount": 7,
+      "totalCount": 20
+    },
+    "drain_light": {
+      "label": "Dreno Leve / Médio",
+      "zaMean": 7,
+      "roundedCooldown": 7,
+      "zaCount": 4,
+      "totalCount": 5
+    },
+    "vortex_trap": {
+      "label": "Vórtice / Aprisionamento",
+      "zaMean": 7,
+      "roundedCooldown": 7,
+      "zaCount": 5,
+      "totalCount": 8
+    },
+    "tactical_blade_punch": {
+      "label": "Punhos, Lâminas & Táticos",
+      "zaMean": 7.5,
+      "roundedCooldown": 8,
+      "zaCount": 28,
+      "totalCount": 67
+    },
+    "core_signature": {
+      "label": "Core / Feixe / Assinatura",
+      "zaMean": 7.85,
+      "roundedCooldown": 8,
+      "zaCount": 55,
+      "totalCount": 86
+    },
+    "drain_heavy": {
+      "label": "Dreno Forte",
+      "zaMean": 9,
+      "roundedCooldown": 9,
+      "zaCount": 3,
+      "totalCount": 3
+    },
+    "heavy_nuke": {
+      "label": "Nuke Pesado / Recuo / AoE",
+      "zaMean": 10.43,
+      "roundedCooldown": 10,
+      "zaCount": 30,
+      "totalCount": 52
+    },
+    "two_turn_charge": {
+      "label": "Carga 2 Turnos / Semi-Invulnerável",
+      "zaMean": 11.75,
+      "roundedCooldown": 12,
+      "zaCount": 8,
+      "totalCount": 12
+    },
+    "pivot_switch": {
+      "label": "Pivô / Bate-e-Volta",
+      "zaMean": 12,
+      "roundedCooldown": 12,
+      "zaCount": 3,
+      "totalCount": 3
+    },
+    "rampage_cataclysm": {
+      "label": "Frenesi / Cataclismo",
+      "zaMean": 13.75,
+      "roundedCooldown": 14,
+      "zaCount": 4,
+      "totalCount": 5
+    },
+    "ultimate_recharge_ohko": {
+      "label": "Supremo / Recarga / OHKO",
+      "zaMean": 20,
+      "roundedCooldown": 20,
+      "zaCount": 6,
+      "totalCount": 9
+    }
+  },
+  "moves": {
+    "absorb": {
+      "cooldown": 7,
+      "classId": "drain_light",
+      "source": "za"
+    },
+    "accelerock": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "class_avg"
+    },
+    "acid": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "acid_spray": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "acrobatics": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "aerial_ace": {
+      "cooldown": 9,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "aeroblast": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "air_cutter": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "air_slash": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "anchor_shot": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "ancient_power": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "apple_acid": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "aqua_cutter": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "aqua_jet": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "aqua_tail": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "arm_thrust": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "assurance": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "astonish": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "attack_order": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "aura_sphere": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "aurora_beam": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "avalanche": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "axe_kick": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "barb_barrage": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "barrage": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "bind": {
+      "cooldown": 7,
+      "classId": "vortex_trap",
+      "source": "class_avg"
+    },
+    "bite": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "bitter_malice": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "blast_burn": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "za"
+    },
+    "blaze_kick": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "blizzard": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "body_slam": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "bone_club": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "bone_rush": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "bonemerang": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "boomburst": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "bounce": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "brave_bird": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "brick_break": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "brine": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "brutal_swing": {
+      "cooldown": 6,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "bubble": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "bubble_beam": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "bug_bite": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "bug_buzz": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "bulldoze": {
+      "cooldown": 6,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "bullet_punch": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "bullet_seed": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "buzzy_buzz": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "ceaseless_edge": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "charge_beam": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "chatter": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "chip_away": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "circle_throw": {
+      "cooldown": 6,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "clamp": {
+      "cooldown": 7,
+      "classId": "vortex_trap",
+      "source": "class_avg"
+    },
+    "clanging_scales": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "clear_smog": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "close_combat": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "comet_punch": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "confusion": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "constrict": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "crabhammer": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "cross_chop": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "cross_poison": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "crunch": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "crush_claw": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "cut": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "dark_pulse": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "dazzling_gleam": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "diamond_storm": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "dig": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "disarming_voice": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "discharge": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "dive": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "class_avg"
+    },
+    "dizzy_punch": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "doom_desire": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "double_edge": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "double_hit": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "double_kick": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "double_slap": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "draco_meteor": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "dragon_breath": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "dragon_claw": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "dragon_pulse": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "dragon_rush": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "dragon_tail": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "drain_punch": {
+      "cooldown": 7,
+      "classId": "drain_light",
+      "source": "za"
+    },
+    "draining_kiss": {
+      "cooldown": 7,
+      "classId": "drain_light",
+      "source": "za"
+    },
+    "dream_eater": {
+      "cooldown": 7,
+      "classId": "drain_light",
+      "source": "za"
+    },
+    "drill_peck": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "drill_run": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "dual_chop": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "dynamic_punch": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "earth_power": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "earthquake": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "echoed_voice": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "egg_bomb": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "electro_ball": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "electroweb": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "ember": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "energy_ball": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "extrasensory": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "extreme_speed": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "facade": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "fairy_wind": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "fake_out": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "false_swipe": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "feint": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "class_avg"
+    },
+    "feint_attack": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "fell_stinger": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "fiery_dance": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "fire_blast": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "fire_fang": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "fire_pledge": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "fire_punch": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "fire_spin": {
+      "cooldown": 7,
+      "classId": "vortex_trap",
+      "source": "za"
+    },
+    "first_impression": {
+      "cooldown": 6,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "flame_burst": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "flame_charge": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "flame_wheel": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "flamethrower": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "flare_blitz": {
+      "cooldown": 8,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "flash_cannon": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "flip_turn": {
+      "cooldown": 12,
+      "classId": "pivot_switch",
+      "source": "za"
+    },
+    "flower_trick": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "fly": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "flying_press": {
+      "cooldown": 9,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "focus_blast": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "focus_punch": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "class_avg"
+    },
+    "force_palm": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "foul_play": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "freeze_dry": {
+      "cooldown": 9,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "freezy_frost": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "frenzy_plant": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "za"
+    },
+    "frost_breath": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "frustration": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "fury_attack": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "fury_cutter": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "fury_swipes": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "future_sight": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "giga_drain": {
+      "cooldown": 9,
+      "classId": "drain_heavy",
+      "source": "za"
+    },
+    "giga_impact": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "za"
+    },
+    "gigaton_hammer": {
+      "cooldown": 30,
+      "classId": "ultimate_recharge_ohko",
+      "source": "za"
+    },
+    "glaciate": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "glitzy_glow": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "grass_pledge": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "grav_apple": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "gunk_shot": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "gust": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "gyro_ball": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "hammer_arm": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "head_smash": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "headbutt": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "heart_stamp": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "heat_wave": {
+      "cooldown": 9,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "hex": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "hidden_power": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "high_jump_kick": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "hold_back": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "horn_attack": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "horn_leech": {
+      "cooldown": 9,
+      "classId": "drain_heavy",
+      "source": "za"
+    },
+    "hurricane": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "hydro_cannon": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "za"
+    },
+    "hydro_pump": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "hyper_beam": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "za"
+    },
+    "hyper_drill": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "hyper_fang": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "hyper_voice": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "ice_ball": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "ice_beam": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "ice_fang": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "ice_punch": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "ice_shard": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "icicle_crash": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "icicle_spear": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "icy_wind": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "incinerate": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "infernal_parade": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "inferno": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "infestation": {
+      "cooldown": 6,
+      "classId": "vortex_trap",
+      "source": "za"
+    },
+    "iron_head": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "iron_tail": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "jet_punch": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "class_avg"
+    },
+    "judgment": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "jump_kick": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "karate_chop": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "knock_off": {
+      "cooldown": 10,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "kowtow_cleave": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "lava_plume": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "leaf_blade": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "leaf_storm": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "leaf_tornado": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "leafage": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "leech_life": {
+      "cooldown": 9,
+      "classId": "drain_heavy",
+      "source": "za"
+    },
+    "lick": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "light_of_ruin": {
+      "cooldown": 15,
+      "classId": "rampage_cataclysm",
+      "source": "za"
+    },
+    "low_sweep": {
+      "cooldown": 6,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "lunge": {
+      "cooldown": 9,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "luster_purge": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "mach_punch": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "magical_leaf": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "magma_storm": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "magnet_bomb": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "magnitude": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "mega_drain": {
+      "cooldown": 7,
+      "classId": "drain_light",
+      "source": "class_avg"
+    },
+    "mega_kick": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "mega_punch": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "megahorn": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "metal_claw": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "meteor_mash": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "mirror_shot": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "mist_ball": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "moonblast": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "mortal_spin": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "mud_bomb": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "mud_shot": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "mud_slap": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "muddy_water": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "mystical_fire": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "natural_gift": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "needle_arm": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "night_daze": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "night_slash": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "nuzzle": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "octazooka": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "ominous_wind": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "outrage": {
+      "cooldown": 15,
+      "classId": "rampage_cataclysm",
+      "source": "za"
+    },
+    "overheat": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "pay_day": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "payback": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "peck": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "petal_blizzard": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "petal_dance": {
+      "cooldown": 10,
+      "classId": "rampage_cataclysm",
+      "source": "za"
+    },
+    "phantom_force": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "pin_missile": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "play_rough": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "pluck": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "poison_fang": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "poison_jab": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "poison_sting": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "poison_tail": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "pollen_puff": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "population_bomb": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "pounce": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "pound": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "powder_snow": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "power_gem": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "power_up_punch": {
+      "cooldown": 10,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "power_whip": {
+      "cooldown": 12,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "present": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "prismatic_laser": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "class_avg"
+    },
+    "psybeam": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "psychic": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "psycho_boost": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "psycho_cut": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "psyshield_bash": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "psyshock": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "psystrike": {
+      "cooldown": 9,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "punishment": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "pyro_ball": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "quick_attack": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "rage_fist": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "rapid_spin": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "razor_leaf": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "razor_shell": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "razor_wind": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "retaliate": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "return": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "revenge": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "roar_of_time": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "class_avg"
+    },
+    "rock_blast": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "za"
+    },
+    "rock_climb": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "rock_slide": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "rock_smash": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "rock_throw": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "rock_tomb": {
+      "cooldown": 10,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "rock_wrecker": {
+      "cooldown": 20,
+      "classId": "ultimate_recharge_ohko",
+      "source": "class_avg"
+    },
+    "rolling_kick": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "rollout": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "round": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "sacred_fire": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "sacred_sword": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "salt_cure": {
+      "cooldown": 8,
+      "classId": "vortex_trap",
+      "source": "za"
+    },
+    "sand_tomb": {
+      "cooldown": 7,
+      "classId": "vortex_trap",
+      "source": "za"
+    },
+    "scald": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "scratch": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "secret_power": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "secret_sword": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "seed_bomb": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "seed_flare": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "shadow_ball": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "shadow_bone": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "shadow_claw": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "shadow_force": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "class_avg"
+    },
+    "shadow_punch": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "shadow_sneak": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "shock_wave": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "signal_beam": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "silver_wind": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "skitter_smack": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "skull_bash": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "sky_attack": {
+      "cooldown": 10,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "sky_drop": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "class_avg"
+    },
+    "sky_uppercut": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "slam": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "slash": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "sludge": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "sludge_bomb": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "sludge_wave": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "smack_down": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "smelling_salts": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "smog": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "snarl": {
+      "cooldown": 9,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "snore": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "solar_beam": {
+      "cooldown": 12,
+      "classId": "two_turn_charge",
+      "source": "za"
+    },
+    "spacial_rend": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "spark": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "sparkling_aria": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "sparkly_swirl": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "spike_cannon": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "spirit_shackle": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "steamroller": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "steel_wing": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "stomp": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "stone_axe": {
+      "cooldown": 10,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "stone_edge": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "stored_power": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "storm_throw": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "strength": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "struggle": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "struggle_bug": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "submission": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "sucker_punch": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "class_avg"
+    },
+    "superpower": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "surf": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "swift": {
+      "cooldown": 4,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "synchronoise": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "class_avg"
+    },
+    "tackle": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "tail_slap": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "take_down": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "thief": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "thrash": {
+      "cooldown": 14,
+      "classId": "rampage_cataclysm",
+      "source": "class_avg"
+    },
+    "thunder": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "thunder_fang": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "thunder_punch": {
+      "cooldown": 7,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "thunder_shock": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "thunderbolt": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "trailblaze": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "tri_attack": {
+      "cooldown": 7,
+      "classId": "tactical_blade_punch",
+      "source": "za"
+    },
+    "triple_kick": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "twin_beam": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "twineedle": {
+      "cooldown": 6,
+      "classId": "multi_hit_barrage",
+      "source": "class_avg"
+    },
+    "twister": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "u_turn": {
+      "cooldown": 12,
+      "classId": "pivot_switch",
+      "source": "za"
+    },
+    "uproar": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "vacuum_wave": {
+      "cooldown": 3,
+      "classId": "priority_instant",
+      "source": "za"
+    },
+    "venoshock": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "vice_grip": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "vine_whip": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "vital_throw": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "volt_switch": {
+      "cooldown": 12,
+      "classId": "pivot_switch",
+      "source": "za"
+    },
+    "volt_tackle": {
+      "cooldown": 9,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "wake_up_slap": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "water_gun": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "water_pledge": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "class_avg"
+    },
+    "water_pulse": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "waterfall": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "wave_crash": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "weather_ball": {
+      "cooldown": 8,
+      "classId": "tactical_blade_punch",
+      "source": "class_avg"
+    },
+    "whirlpool": {
+      "cooldown": 7,
+      "classId": "vortex_trap",
+      "source": "za"
+    },
+    "wild_charge": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "wing_attack": {
+      "cooldown": 6,
+      "classId": "basic_quick",
+      "source": "za"
+    },
+    "wood_hammer": {
+      "cooldown": 10,
+      "classId": "heavy_nuke",
+      "source": "za"
+    },
+    "wrap": {
+      "cooldown": 7,
+      "classId": "vortex_trap",
+      "source": "class_avg"
+    },
+    "x_scissor": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "zap_cannon": {
+      "cooldown": 15,
+      "classId": "rampage_cataclysm",
+      "source": "za"
+    },
+    "zen_headbutt": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "za"
+    },
+    "zing_zap": {
+      "cooldown": 8,
+      "classId": "core_signature",
+      "source": "class_avg"
+    },
+    "blue_flare": {
+      "cooldown": 12,
+      "classId": "heavy_signature",
+      "source": "curated_pmdo"
+    },
+    "bolt_strike": {
+      "cooldown": 12,
+      "classId": "heavy_signature",
+      "source": "curated_pmdo"
+    },
+    "v_create": {
+      "cooldown": 14,
+      "classId": "heavy_signature",
+      "source": "curated_pmdo"
+    },
+    "techno_blast": {
+      "cooldown": 12,
+      "classId": "heavy_signature",
+      "source": "curated_pmdo"
+    }
+  }
+}

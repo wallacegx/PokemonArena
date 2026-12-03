@@ -1,0 +1,20 @@
+# Dependencies & local caches
+node_modules/
+.cache/
+.vite/
+tools/__pycache__/
+*.pyc
+
+# Build output (generated in CI by GitHub Actions)
+dist/
+
+# Playwright & test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db

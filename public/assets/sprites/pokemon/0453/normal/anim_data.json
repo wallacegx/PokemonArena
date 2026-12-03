@@ -1,0 +1,139 @@
+{
+  "sprite_id": "0453",
+  "variant": "normal",
+  "dex_id": 453,
+  "name": "Croagunk",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 48,
+      "SheetWidth": 224,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        40,
+        1,
+        2,
+        6,
+        2,
+        1,
+        1
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 32,
+      "SheetWidth": 96,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 72,
+      "SheetWidth": 832,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 13,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 2,
+      "ReturnFrame": 7
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 56,
+      "SheetWidth": 64,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 32,
+      "FrameHeight": 40,
+      "SheetWidth": 384,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 12,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 2,
+      "ReturnFrame": 5
+    }
+  }
+}

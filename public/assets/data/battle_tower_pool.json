@@ -1,0 +1,3471 @@
+{
+  "source": "pokedex_pmdo.json",
+  "generated_at": "2026-11-29T20:05:36.805608+00:00",
+  "count": 631,
+  "unique_bst_count": 152,
+  "unique_bsts": [
+    180,
+    190,
+    194,
+    195,
+    198,
+    200,
+    205,
+    210,
+    215,
+    218,
+    220,
+    224,
+    236,
+    237,
+    240,
+    244,
+    245,
+    250,
+    251,
+    253,
+    255,
+    260,
+    262,
+    263,
+    264,
+    265,
+    266,
+    269,
+    270,
+    273,
+    275,
+    278,
+    280,
+    281,
+    285,
+    288,
+    290,
+    292,
+    294,
+    295,
+    299,
+    300,
+    302,
+    303,
+    305,
+    308,
+    309,
+    310,
+    314,
+    315,
+    316,
+    318,
+    320,
+    323,
+    325,
+    328,
+    329,
+    330,
+    334,
+    335,
+    336,
+    340,
+    345,
+    348,
+    349,
+    350,
+    351,
+    355,
+    360,
+    363,
+    365,
+    370,
+    375,
+    377,
+    380,
+    384,
+    385,
+    390,
+    395,
+    400,
+    401,
+    405,
+    410,
+    411,
+    413,
+    415,
+    418,
+    420,
+    424,
+    425,
+    428,
+    430,
+    435,
+    440,
+    442,
+    445,
+    446,
+    448,
+    450,
+    452,
+    454,
+    455,
+    456,
+    458,
+    460,
+    461,
+    465,
+    467,
+    468,
+    470,
+    473,
+    474,
+    475,
+    479,
+    480,
+    482,
+    483,
+    484,
+    485,
+    487,
+    488,
+    489,
+    490,
+    494,
+    495,
+    498,
+    500,
+    505,
+    508,
+    509,
+    510,
+    515,
+    518,
+    519,
+    520,
+    523,
+    525,
+    528,
+    530,
+    534,
+    535,
+    540,
+    545,
+    550,
+    555,
+    567,
+    580,
+    600,
+    660,
+    670,
+    680,
+    720
+  ],
+  "bst_start_index": {
+    "180": 0,
+    "190": 1,
+    "194": 2,
+    "195": 3,
+    "198": 6,
+    "200": 7,
+    "205": 9,
+    "210": 14,
+    "215": 17,
+    "218": 18,
+    "220": 19,
+    "224": 23,
+    "236": 24,
+    "237": 25,
+    "240": 26,
+    "244": 28,
+    "245": 29,
+    "250": 32,
+    "251": 39,
+    "253": 40,
+    "255": 41,
+    "260": 42,
+    "262": 45,
+    "263": 47,
+    "264": 48,
+    "265": 49,
+    "266": 51,
+    "269": 52,
+    "270": 53,
+    "273": 56,
+    "275": 57,
+    "278": 62,
+    "280": 63,
+    "281": 70,
+    "285": 71,
+    "288": 74,
+    "290": 77,
+    "292": 84,
+    "294": 86,
+    "295": 88,
+    "299": 93,
+    "300": 94,
+    "302": 112,
+    "303": 113,
+    "305": 115,
+    "308": 127,
+    "309": 131,
+    "310": 134,
+    "314": 144,
+    "315": 147,
+    "316": 150,
+    "318": 153,
+    "320": 156,
+    "323": 163,
+    "325": 165,
+    "328": 173,
+    "329": 175,
+    "330": 177,
+    "334": 191,
+    "335": 192,
+    "336": 196,
+    "340": 197,
+    "345": 205,
+    "348": 208,
+    "349": 210,
+    "350": 211,
+    "351": 217,
+    "355": 218,
+    "360": 222,
+    "363": 228,
+    "365": 229,
+    "370": 233,
+    "375": 237,
+    "377": 238,
+    "380": 239,
+    "384": 242,
+    "385": 244,
+    "390": 248,
+    "395": 255,
+    "400": 261,
+    "401": 266,
+    "405": 267,
+    "410": 290,
+    "411": 299,
+    "413": 300,
+    "415": 303,
+    "418": 305,
+    "420": 306,
+    "424": 315,
+    "425": 317,
+    "428": 321,
+    "430": 322,
+    "435": 329,
+    "440": 332,
+    "442": 340,
+    "445": 341,
+    "446": 342,
+    "448": 343,
+    "450": 344,
+    "452": 351,
+    "454": 353,
+    "455": 355,
+    "456": 366,
+    "458": 367,
+    "460": 369,
+    "461": 380,
+    "465": 381,
+    "467": 387,
+    "468": 388,
+    "470": 390,
+    "473": 396,
+    "474": 397,
+    "475": 400,
+    "479": 406,
+    "480": 408,
+    "482": 417,
+    "483": 418,
+    "484": 422,
+    "485": 424,
+    "487": 435,
+    "488": 436,
+    "489": 438,
+    "490": 439,
+    "494": 457,
+    "495": 458,
+    "498": 470,
+    "500": 472,
+    "505": 491,
+    "508": 499,
+    "509": 500,
+    "510": 501,
+    "515": 510,
+    "518": 519,
+    "519": 521,
+    "520": 522,
+    "523": 526,
+    "525": 527,
+    "528": 542,
+    "530": 545,
+    "534": 554,
+    "535": 557,
+    "540": 565,
+    "545": 573,
+    "550": 574,
+    "555": 575,
+    "567": 576,
+    "580": 577,
+    "600": 596,
+    "660": 616,
+    "670": 617,
+    "680": 621,
+    "720": 630
+  },
+  "pool": [
+    {
+      "dex_id": 191,
+      "slug": "sunkern",
+      "bst": 180
+    },
+    {
+      "dex_id": 298,
+      "slug": "azurill",
+      "bst": 190
+    },
+    {
+      "dex_id": 401,
+      "slug": "kricketot",
+      "bst": 194
+    },
+    {
+      "dex_id": 10,
+      "slug": "caterpie",
+      "bst": 195
+    },
+    {
+      "dex_id": 13,
+      "slug": "weedle",
+      "bst": 195
+    },
+    {
+      "dex_id": 265,
+      "slug": "wurmple",
+      "bst": 195
+    },
+    {
+      "dex_id": 280,
+      "slug": "ralts",
+      "bst": 198
+    },
+    {
+      "dex_id": 129,
+      "slug": "magikarp",
+      "bst": 200
+    },
+    {
+      "dex_id": 349,
+      "slug": "feebas",
+      "bst": 200
+    },
+    {
+      "dex_id": 11,
+      "slug": "metapod",
+      "bst": 205
+    },
+    {
+      "dex_id": 14,
+      "slug": "kakuna",
+      "bst": 205
+    },
+    {
+      "dex_id": 172,
+      "slug": "pichu",
+      "bst": 205
+    },
+    {
+      "dex_id": 266,
+      "slug": "silcoon",
+      "bst": 205
+    },
+    {
+      "dex_id": 268,
+      "slug": "cascoon",
+      "bst": 205
+    },
+    {
+      "dex_id": 174,
+      "slug": "igglybuff",
+      "bst": 210
+    },
+    {
+      "dex_id": 194,
+      "slug": "wooper",
+      "bst": 210
+    },
+    {
+      "dex_id": 236,
+      "slug": "tyrogue",
+      "bst": 210
+    },
+    {
+      "dex_id": 161,
+      "slug": "sentret",
+      "bst": 215
+    },
+    {
+      "dex_id": 173,
+      "slug": "cleffa",
+      "bst": 218
+    },
+    {
+      "dex_id": 261,
+      "slug": "poochyena",
+      "bst": 220
+    },
+    {
+      "dex_id": 270,
+      "slug": "lotad",
+      "bst": 220
+    },
+    {
+      "dex_id": 273,
+      "slug": "seedot",
+      "bst": 220
+    },
+    {
+      "dex_id": 440,
+      "slug": "happiny",
+      "bst": 220
+    },
+    {
+      "dex_id": 412,
+      "slug": "burmy",
+      "bst": 224
+    },
+    {
+      "dex_id": 292,
+      "slug": "shedinja",
+      "bst": 236
+    },
+    {
+      "dex_id": 296,
+      "slug": "makuhita",
+      "bst": 237
+    },
+    {
+      "dex_id": 263,
+      "slug": "zigzagoon",
+      "bst": 240
+    },
+    {
+      "dex_id": 293,
+      "slug": "whismur",
+      "bst": 240
+    },
+    {
+      "dex_id": 415,
+      "slug": "combee",
+      "bst": 244
+    },
+    {
+      "dex_id": 41,
+      "slug": "zubat",
+      "bst": 245
+    },
+    {
+      "dex_id": 175,
+      "slug": "togepi",
+      "bst": 245
+    },
+    {
+      "dex_id": 396,
+      "slug": "starly",
+      "bst": 245
+    },
+    {
+      "dex_id": 167,
+      "slug": "spinarak",
+      "bst": 250
+    },
+    {
+      "dex_id": 183,
+      "slug": "marill",
+      "bst": 250
+    },
+    {
+      "dex_id": 187,
+      "slug": "hoppip",
+      "bst": 250
+    },
+    {
+      "dex_id": 218,
+      "slug": "slugma",
+      "bst": 250
+    },
+    {
+      "dex_id": 220,
+      "slug": "swinub",
+      "bst": 250
+    },
+    {
+      "dex_id": 235,
+      "slug": "smeargle",
+      "bst": 250
+    },
+    {
+      "dex_id": 399,
+      "slug": "bidoof",
+      "bst": 250
+    },
+    {
+      "dex_id": 16,
+      "slug": "pidgey",
+      "bst": 251
+    },
+    {
+      "dex_id": 19,
+      "slug": "rattata",
+      "bst": 253
+    },
+    {
+      "dex_id": 504,
+      "slug": "patrat",
+      "bst": 255
+    },
+    {
+      "dex_id": 300,
+      "slug": "skitty",
+      "bst": 260
+    },
+    {
+      "dex_id": 360,
+      "slug": "wynaut",
+      "bst": 260
+    },
+    {
+      "dex_id": 543,
+      "slug": "venipede",
+      "bst": 260
+    },
+    {
+      "dex_id": 21,
+      "slug": "spearow",
+      "bst": 262
+    },
+    {
+      "dex_id": 163,
+      "slug": "hoothoot",
+      "bst": 262
+    },
+    {
+      "dex_id": 403,
+      "slug": "shinx",
+      "bst": 263
+    },
+    {
+      "dex_id": 519,
+      "slug": "pidove",
+      "bst": 264
+    },
+    {
+      "dex_id": 50,
+      "slug": "diglett",
+      "bst": 265
+    },
+    {
+      "dex_id": 165,
+      "slug": "ledyba",
+      "bst": 265
+    },
+    {
+      "dex_id": 290,
+      "slug": "nincada",
+      "bst": 266
+    },
+    {
+      "dex_id": 283,
+      "slug": "surskit",
+      "bst": 269
+    },
+    {
+      "dex_id": 39,
+      "slug": "jigglypuff",
+      "bst": 270
+    },
+    {
+      "dex_id": 276,
+      "slug": "taillow",
+      "bst": 270
+    },
+    {
+      "dex_id": 278,
+      "slug": "wingull",
+      "bst": 270
+    },
+    {
+      "dex_id": 32,
+      "slug": "nidoran_m",
+      "bst": 273
+    },
+    {
+      "dex_id": 29,
+      "slug": "nidoran_f",
+      "bst": 275
+    },
+    {
+      "dex_id": 420,
+      "slug": "cherubi",
+      "bst": 275
+    },
+    {
+      "dex_id": 506,
+      "slug": "lillipup",
+      "bst": 275
+    },
+    {
+      "dex_id": 602,
+      "slug": "tynamo",
+      "bst": 275
+    },
+    {
+      "dex_id": 607,
+      "slug": "litwick",
+      "bst": 275
+    },
+    {
+      "dex_id": 281,
+      "slug": "kirlia",
+      "bst": 278
+    },
+    {
+      "dex_id": 179,
+      "slug": "mareep",
+      "bst": 280
+    },
+    {
+      "dex_id": 287,
+      "slug": "slakoth",
+      "bst": 280
+    },
+    {
+      "dex_id": 307,
+      "slug": "meditite",
+      "bst": 280
+    },
+    {
+      "dex_id": 406,
+      "slug": "budew",
+      "bst": 280
+    },
+    {
+      "dex_id": 524,
+      "slug": "roggenrola",
+      "bst": 280
+    },
+    {
+      "dex_id": 546,
+      "slug": "cottonee",
+      "bst": 280
+    },
+    {
+      "dex_id": 548,
+      "slug": "petilil",
+      "bst": 280
+    },
+    {
+      "dex_id": 509,
+      "slug": "purrloin",
+      "bst": 281
+    },
+    {
+      "dex_id": 46,
+      "slug": "paras",
+      "bst": 285
+    },
+    {
+      "dex_id": 433,
+      "slug": "chingling",
+      "bst": 285
+    },
+    {
+      "dex_id": 447,
+      "slug": "riolu",
+      "bst": 285
+    },
+    {
+      "dex_id": 23,
+      "slug": "ekans",
+      "bst": 288
+    },
+    {
+      "dex_id": 132,
+      "slug": "ditto",
+      "bst": 288
+    },
+    {
+      "dex_id": 339,
+      "slug": "barboach",
+      "bst": 288
+    },
+    {
+      "dex_id": 52,
+      "slug": "meowth",
+      "bst": 290
+    },
+    {
+      "dex_id": 204,
+      "slug": "pineco",
+      "bst": 290
+    },
+    {
+      "dex_id": 328,
+      "slug": "trapinch",
+      "bst": 290
+    },
+    {
+      "dex_id": 363,
+      "slug": "spheal",
+      "bst": 290
+    },
+    {
+      "dex_id": 438,
+      "slug": "bonsly",
+      "bst": 290
+    },
+    {
+      "dex_id": 574,
+      "slug": "gothita",
+      "bst": 290
+    },
+    {
+      "dex_id": 577,
+      "slug": "solosis",
+      "bst": 290
+    },
+    {
+      "dex_id": 517,
+      "slug": "munna",
+      "bst": 292
+    },
+    {
+      "dex_id": 551,
+      "slug": "sandile",
+      "bst": 292
+    },
+    {
+      "dex_id": 535,
+      "slug": "tympole",
+      "bst": 294
+    },
+    {
+      "dex_id": 590,
+      "slug": "foongus",
+      "bst": 294
+    },
+    {
+      "dex_id": 116,
+      "slug": "horsea",
+      "bst": 295
+    },
+    {
+      "dex_id": 285,
+      "slug": "shroomish",
+      "bst": 295
+    },
+    {
+      "dex_id": 309,
+      "slug": "electrike",
+      "bst": 295
+    },
+    {
+      "dex_id": 353,
+      "slug": "shuppet",
+      "bst": 295
+    },
+    {
+      "dex_id": 355,
+      "slug": "duskull",
+      "bst": 295
+    },
+    {
+      "dex_id": 37,
+      "slug": "vulpix",
+      "bst": 299
+    },
+    {
+      "dex_id": 27,
+      "slug": "sandshrew",
+      "bst": 300
+    },
+    {
+      "dex_id": 60,
+      "slug": "poliwag",
+      "bst": 300
+    },
+    {
+      "dex_id": 69,
+      "slug": "bellsprout",
+      "bst": 300
+    },
+    {
+      "dex_id": 74,
+      "slug": "geodude",
+      "bst": 300
+    },
+    {
+      "dex_id": 147,
+      "slug": "dratini",
+      "bst": 300
+    },
+    {
+      "dex_id": 209,
+      "slug": "snubbull",
+      "bst": 300
+    },
+    {
+      "dex_id": 223,
+      "slug": "remoraid",
+      "bst": 300
+    },
+    {
+      "dex_id": 246,
+      "slug": "larvitar",
+      "bst": 300
+    },
+    {
+      "dex_id": 343,
+      "slug": "baltoy",
+      "bst": 300
+    },
+    {
+      "dex_id": 361,
+      "slug": "snorunt",
+      "bst": 300
+    },
+    {
+      "dex_id": 371,
+      "slug": "bagon",
+      "bst": 300
+    },
+    {
+      "dex_id": 374,
+      "slug": "beldum",
+      "bst": 300
+    },
+    {
+      "dex_id": 436,
+      "slug": "bronzor",
+      "bst": 300
+    },
+    {
+      "dex_id": 443,
+      "slug": "gible",
+      "bst": 300
+    },
+    {
+      "dex_id": 453,
+      "slug": "croagunk",
+      "bst": 300
+    },
+    {
+      "dex_id": 572,
+      "slug": "minccino",
+      "bst": 300
+    },
+    {
+      "dex_id": 599,
+      "slug": "klink",
+      "bst": 300
+    },
+    {
+      "dex_id": 633,
+      "slug": "deino",
+      "bst": 300
+    },
+    {
+      "dex_id": 316,
+      "slug": "gulpin",
+      "bst": 302
+    },
+    {
+      "dex_id": 562,
+      "slug": "yamask",
+      "bst": 303
+    },
+    {
+      "dex_id": 622,
+      "slug": "golett",
+      "bst": 303
+    },
+    {
+      "dex_id": 48,
+      "slug": "venonat",
+      "bst": 305
+    },
+    {
+      "dex_id": 56,
+      "slug": "mankey",
+      "bst": 305
+    },
+    {
+      "dex_id": 66,
+      "slug": "machop",
+      "bst": 305
+    },
+    {
+      "dex_id": 90,
+      "slug": "shellder",
+      "bst": 305
+    },
+    {
+      "dex_id": 238,
+      "slug": "smoochum",
+      "bst": 305
+    },
+    {
+      "dex_id": 318,
+      "slug": "carvanha",
+      "bst": 305
+    },
+    {
+      "dex_id": 322,
+      "slug": "numel",
+      "bst": 305
+    },
+    {
+      "dex_id": 532,
+      "slug": "timburr",
+      "bst": 305
+    },
+    {
+      "dex_id": 580,
+      "slug": "ducklett",
+      "bst": 305
+    },
+    {
+      "dex_id": 582,
+      "slug": "vanillite",
+      "bst": 305
+    },
+    {
+      "dex_id": 597,
+      "slug": "ferroseed",
+      "bst": 305
+    },
+    {
+      "dex_id": 613,
+      "slug": "cubchoo",
+      "bst": 305
+    },
+    {
+      "dex_id": 341,
+      "slug": "corphish",
+      "bst": 308
+    },
+    {
+      "dex_id": 495,
+      "slug": "snivy",
+      "bst": 308
+    },
+    {
+      "dex_id": 498,
+      "slug": "tepig",
+      "bst": 308
+    },
+    {
+      "dex_id": 501,
+      "slug": "oshawott",
+      "bst": 308
+    },
+    {
+      "dex_id": 4,
+      "slug": "charmander",
+      "bst": 309
+    },
+    {
+      "dex_id": 155,
+      "slug": "cyndaquil",
+      "bst": 309
+    },
+    {
+      "dex_id": 390,
+      "slug": "chimchar",
+      "bst": 309
+    },
+    {
+      "dex_id": 63,
+      "slug": "abra",
+      "bst": 310
+    },
+    {
+      "dex_id": 84,
+      "slug": "doduo",
+      "bst": 310
+    },
+    {
+      "dex_id": 92,
+      "slug": "gastly",
+      "bst": 310
+    },
+    {
+      "dex_id": 252,
+      "slug": "treecko",
+      "bst": 310
+    },
+    {
+      "dex_id": 255,
+      "slug": "torchic",
+      "bst": 310
+    },
+    {
+      "dex_id": 258,
+      "slug": "mudkip",
+      "bst": 310
+    },
+    {
+      "dex_id": 333,
+      "slug": "swablu",
+      "bst": 310
+    },
+    {
+      "dex_id": 431,
+      "slug": "glameow",
+      "bst": 310
+    },
+    {
+      "dex_id": 439,
+      "slug": "mime_jr",
+      "bst": 310
+    },
+    {
+      "dex_id": 540,
+      "slug": "sewaddle",
+      "bst": 310
+    },
+    {
+      "dex_id": 7,
+      "slug": "squirtle",
+      "bst": 314
+    },
+    {
+      "dex_id": 158,
+      "slug": "totodile",
+      "bst": 314
+    },
+    {
+      "dex_id": 393,
+      "slug": "piplup",
+      "bst": 314
+    },
+    {
+      "dex_id": 79,
+      "slug": "slowpoke",
+      "bst": 315
+    },
+    {
+      "dex_id": 554,
+      "slug": "darumaka",
+      "bst": 315
+    },
+    {
+      "dex_id": 588,
+      "slug": "karrablast",
+      "bst": 315
+    },
+    {
+      "dex_id": 511,
+      "slug": "pansage",
+      "bst": 316
+    },
+    {
+      "dex_id": 513,
+      "slug": "pansear",
+      "bst": 316
+    },
+    {
+      "dex_id": 515,
+      "slug": "panpour",
+      "bst": 316
+    },
+    {
+      "dex_id": 1,
+      "slug": "bulbasaur",
+      "bst": 318
+    },
+    {
+      "dex_id": 152,
+      "slug": "chikorita",
+      "bst": 318
+    },
+    {
+      "dex_id": 387,
+      "slug": "turtwig",
+      "bst": 318
+    },
+    {
+      "dex_id": 25,
+      "slug": "pikachu",
+      "bst": 320
+    },
+    {
+      "dex_id": 43,
+      "slug": "oddish",
+      "bst": 320
+    },
+    {
+      "dex_id": 54,
+      "slug": "psyduck",
+      "bst": 320
+    },
+    {
+      "dex_id": 104,
+      "slug": "cubone",
+      "bst": 320
+    },
+    {
+      "dex_id": 118,
+      "slug": "goldeen",
+      "bst": 320
+    },
+    {
+      "dex_id": 177,
+      "slug": "natu",
+      "bst": 320
+    },
+    {
+      "dex_id": 610,
+      "slug": "axew",
+      "bst": 320
+    },
+    {
+      "dex_id": 35,
+      "slug": "clefairy",
+      "bst": 323
+    },
+    {
+      "dex_id": 527,
+      "slug": "woobat",
+      "bst": 323
+    },
+    {
+      "dex_id": 81,
+      "slug": "magnemite",
+      "bst": 325
+    },
+    {
+      "dex_id": 86,
+      "slug": "seel",
+      "bst": 325
+    },
+    {
+      "dex_id": 88,
+      "slug": "grimer",
+      "bst": 325
+    },
+    {
+      "dex_id": 98,
+      "slug": "krabby",
+      "bst": 325
+    },
+    {
+      "dex_id": 102,
+      "slug": "exeggcute",
+      "bst": 325
+    },
+    {
+      "dex_id": 133,
+      "slug": "eevee",
+      "bst": 325
+    },
+    {
+      "dex_id": 422,
+      "slug": "shellos",
+      "bst": 325
+    },
+    {
+      "dex_id": 557,
+      "slug": "dwebble",
+      "bst": 325
+    },
+    {
+      "dex_id": 96,
+      "slug": "drowzee",
+      "bst": 328
+    },
+    {
+      "dex_id": 529,
+      "slug": "drilbur",
+      "bst": 328
+    },
+    {
+      "dex_id": 434,
+      "slug": "stunky",
+      "bst": 329
+    },
+    {
+      "dex_id": 568,
+      "slug": "trubbish",
+      "bst": 329
+    },
+    {
+      "dex_id": 100,
+      "slug": "voltorb",
+      "bst": 330
+    },
+    {
+      "dex_id": 170,
+      "slug": "chinchou",
+      "bst": 330
+    },
+    {
+      "dex_id": 216,
+      "slug": "teddiursa",
+      "bst": 330
+    },
+    {
+      "dex_id": 225,
+      "slug": "delibird",
+      "bst": 330
+    },
+    {
+      "dex_id": 228,
+      "slug": "houndour",
+      "bst": 330
+    },
+    {
+      "dex_id": 231,
+      "slug": "phanpy",
+      "bst": 330
+    },
+    {
+      "dex_id": 304,
+      "slug": "aron",
+      "bst": 330
+    },
+    {
+      "dex_id": 325,
+      "slug": "spoink",
+      "bst": 330
+    },
+    {
+      "dex_id": 370,
+      "slug": "luvdisc",
+      "bst": 330
+    },
+    {
+      "dex_id": 418,
+      "slug": "buizel",
+      "bst": 330
+    },
+    {
+      "dex_id": 449,
+      "slug": "hippopotas",
+      "bst": 330
+    },
+    {
+      "dex_id": 451,
+      "slug": "skorupi",
+      "bst": 330
+    },
+    {
+      "dex_id": 456,
+      "slug": "finneon",
+      "bst": 330
+    },
+    {
+      "dex_id": 570,
+      "slug": "zorua",
+      "bst": 330
+    },
+    {
+      "dex_id": 459,
+      "slug": "snover",
+      "bst": 334
+    },
+    {
+      "dex_id": 72,
+      "slug": "tentacool",
+      "bst": 335
+    },
+    {
+      "dex_id": 331,
+      "slug": "cacnea",
+      "bst": 335
+    },
+    {
+      "dex_id": 585,
+      "slug": "deerling",
+      "bst": 335
+    },
+    {
+      "dex_id": 605,
+      "slug": "elgyem",
+      "bst": 335
+    },
+    {
+      "dex_id": 201,
+      "slug": "unown",
+      "bst": 336
+    },
+    {
+      "dex_id": 109,
+      "slug": "koffing",
+      "bst": 340
+    },
+    {
+      "dex_id": 120,
+      "slug": "staryu",
+      "bst": 340
+    },
+    {
+      "dex_id": 188,
+      "slug": "skiploom",
+      "bst": 340
+    },
+    {
+      "dex_id": 271,
+      "slug": "lombre",
+      "bst": 340
+    },
+    {
+      "dex_id": 274,
+      "slug": "nuzleaf",
+      "bst": 340
+    },
+    {
+      "dex_id": 329,
+      "slug": "vibrava",
+      "bst": 340
+    },
+    {
+      "dex_id": 397,
+      "slug": "staravia",
+      "bst": 340
+    },
+    {
+      "dex_id": 624,
+      "slug": "pawniard",
+      "bst": 340
+    },
+    {
+      "dex_id": 111,
+      "slug": "rhyhorn",
+      "bst": 345
+    },
+    {
+      "dex_id": 366,
+      "slug": "clamperl",
+      "bst": 345
+    },
+    {
+      "dex_id": 458,
+      "slug": "mantyke",
+      "bst": 345
+    },
+    {
+      "dex_id": 425,
+      "slug": "drifloon",
+      "bst": 348
+    },
+    {
+      "dex_id": 559,
+      "slug": "scraggy",
+      "bst": 348
+    },
+    {
+      "dex_id": 17,
+      "slug": "pidgeotto",
+      "bst": 349
+    },
+    {
+      "dex_id": 58,
+      "slug": "growlithe",
+      "bst": 350
+    },
+    {
+      "dex_id": 408,
+      "slug": "cranidos",
+      "bst": 350
+    },
+    {
+      "dex_id": 410,
+      "slug": "shieldon",
+      "bst": 350
+    },
+    {
+      "dex_id": 427,
+      "slug": "buneary",
+      "bst": 350
+    },
+    {
+      "dex_id": 619,
+      "slug": "mienfoo",
+      "bst": 350
+    },
+    {
+      "dex_id": 627,
+      "slug": "rufflet",
+      "bst": 350
+    },
+    {
+      "dex_id": 552,
+      "slug": "krokorok",
+      "bst": 351
+    },
+    {
+      "dex_id": 138,
+      "slug": "omanyte",
+      "bst": 355
+    },
+    {
+      "dex_id": 140,
+      "slug": "kabuto",
+      "bst": 355
+    },
+    {
+      "dex_id": 345,
+      "slug": "lileep",
+      "bst": 355
+    },
+    {
+      "dex_id": 347,
+      "slug": "anorith",
+      "bst": 355
+    },
+    {
+      "dex_id": 190,
+      "slug": "aipom",
+      "bst": 360
+    },
+    {
+      "dex_id": 239,
+      "slug": "elekid",
+      "bst": 360
+    },
+    {
+      "dex_id": 294,
+      "slug": "loudred",
+      "bst": 360
+    },
+    {
+      "dex_id": 327,
+      "slug": "spinda",
+      "bst": 360
+    },
+    {
+      "dex_id": 544,
+      "slug": "whirlipede",
+      "bst": 360
+    },
+    {
+      "dex_id": 636,
+      "slug": "larvesta",
+      "bst": 360
+    },
+    {
+      "dex_id": 404,
+      "slug": "luxio",
+      "bst": 363
+    },
+    {
+      "dex_id": 30,
+      "slug": "nidorina",
+      "bst": 365
+    },
+    {
+      "dex_id": 33,
+      "slug": "nidorino",
+      "bst": 365
+    },
+    {
+      "dex_id": 180,
+      "slug": "flaaffy",
+      "bst": 365
+    },
+    {
+      "dex_id": 240,
+      "slug": "magby",
+      "bst": 365
+    },
+    {
+      "dex_id": 507,
+      "slug": "herdier",
+      "bst": 370
+    },
+    {
+      "dex_id": 578,
+      "slug": "duosion",
+      "bst": 370
+    },
+    {
+      "dex_id": 608,
+      "slug": "lampent",
+      "bst": 370
+    },
+    {
+      "dex_id": 629,
+      "slug": "vullaby",
+      "bst": 370
+    },
+    {
+      "dex_id": 299,
+      "slug": "nosepass",
+      "bst": 375
+    },
+    {
+      "dex_id": 83,
+      "slug": "farfetchd",
+      "bst": 377
+    },
+    {
+      "dex_id": 302,
+      "slug": "sableye",
+      "bst": 380
+    },
+    {
+      "dex_id": 303,
+      "slug": "mawile",
+      "bst": 380
+    },
+    {
+      "dex_id": 541,
+      "slug": "swadloon",
+      "bst": 380
+    },
+    {
+      "dex_id": 402,
+      "slug": "kricketune",
+      "bst": 384
+    },
+    {
+      "dex_id": 536,
+      "slug": "palpitoad",
+      "bst": 384
+    },
+    {
+      "dex_id": 61,
+      "slug": "poliwhirl",
+      "bst": 385
+    },
+    {
+      "dex_id": 95,
+      "slug": "onix",
+      "bst": 385
+    },
+    {
+      "dex_id": 108,
+      "slug": "lickitung",
+      "bst": 385
+    },
+    {
+      "dex_id": 269,
+      "slug": "dustox",
+      "bst": 385
+    },
+    {
+      "dex_id": 70,
+      "slug": "weepinbell",
+      "bst": 390
+    },
+    {
+      "dex_id": 75,
+      "slug": "graveler",
+      "bst": 390
+    },
+    {
+      "dex_id": 166,
+      "slug": "ledian",
+      "bst": 390
+    },
+    {
+      "dex_id": 193,
+      "slug": "yanma",
+      "bst": 390
+    },
+    {
+      "dex_id": 446,
+      "slug": "munchlax",
+      "bst": 390
+    },
+    {
+      "dex_id": 525,
+      "slug": "boldore",
+      "bst": 390
+    },
+    {
+      "dex_id": 575,
+      "slug": "gothorita",
+      "bst": 390
+    },
+    {
+      "dex_id": 12,
+      "slug": "butterfree",
+      "bst": 395
+    },
+    {
+      "dex_id": 15,
+      "slug": "beedrill",
+      "bst": 395
+    },
+    {
+      "dex_id": 44,
+      "slug": "gloom",
+      "bst": 395
+    },
+    {
+      "dex_id": 137,
+      "slug": "porygon",
+      "bst": 395
+    },
+    {
+      "dex_id": 267,
+      "slug": "beautifly",
+      "bst": 395
+    },
+    {
+      "dex_id": 583,
+      "slug": "vanillish",
+      "bst": 395
+    },
+    {
+      "dex_id": 64,
+      "slug": "kadabra",
+      "bst": 400
+    },
+    {
+      "dex_id": 168,
+      "slug": "ariados",
+      "bst": 400
+    },
+    {
+      "dex_id": 301,
+      "slug": "delcatty",
+      "bst": 400
+    },
+    {
+      "dex_id": 315,
+      "slug": "roselia",
+      "bst": 400
+    },
+    {
+      "dex_id": 320,
+      "slug": "wailmer",
+      "bst": 400
+    },
+    {
+      "dex_id": 566,
+      "slug": "archen",
+      "bst": 401
+    },
+    {
+      "dex_id": 2,
+      "slug": "ivysaur",
+      "bst": 405
+    },
+    {
+      "dex_id": 5,
+      "slug": "charmeleon",
+      "bst": 405
+    },
+    {
+      "dex_id": 8,
+      "slug": "wartortle",
+      "bst": 405
+    },
+    {
+      "dex_id": 47,
+      "slug": "parasect",
+      "bst": 405
+    },
+    {
+      "dex_id": 67,
+      "slug": "machoke",
+      "bst": 405
+    },
+    {
+      "dex_id": 93,
+      "slug": "haunter",
+      "bst": 405
+    },
+    {
+      "dex_id": 153,
+      "slug": "bayleef",
+      "bst": 405
+    },
+    {
+      "dex_id": 156,
+      "slug": "quilava",
+      "bst": 405
+    },
+    {
+      "dex_id": 159,
+      "slug": "croconaw",
+      "bst": 405
+    },
+    {
+      "dex_id": 176,
+      "slug": "togetic",
+      "bst": 405
+    },
+    {
+      "dex_id": 198,
+      "slug": "murkrow",
+      "bst": 405
+    },
+    {
+      "dex_id": 202,
+      "slug": "wobbuffet",
+      "bst": 405
+    },
+    {
+      "dex_id": 253,
+      "slug": "grovyle",
+      "bst": 405
+    },
+    {
+      "dex_id": 256,
+      "slug": "combusken",
+      "bst": 405
+    },
+    {
+      "dex_id": 259,
+      "slug": "marshtomp",
+      "bst": 405
+    },
+    {
+      "dex_id": 311,
+      "slug": "plusle",
+      "bst": 405
+    },
+    {
+      "dex_id": 312,
+      "slug": "minun",
+      "bst": 405
+    },
+    {
+      "dex_id": 388,
+      "slug": "grotle",
+      "bst": 405
+    },
+    {
+      "dex_id": 391,
+      "slug": "monferno",
+      "bst": 405
+    },
+    {
+      "dex_id": 394,
+      "slug": "prinplup",
+      "bst": 405
+    },
+    {
+      "dex_id": 417,
+      "slug": "pachirisu",
+      "bst": 405
+    },
+    {
+      "dex_id": 533,
+      "slug": "gurdurr",
+      "bst": 405
+    },
+    {
+      "dex_id": 603,
+      "slug": "eelektrik",
+      "bst": 405
+    },
+    {
+      "dex_id": 77,
+      "slug": "ponyta",
+      "bst": 410
+    },
+    {
+      "dex_id": 185,
+      "slug": "sudowoodo",
+      "bst": 410
+    },
+    {
+      "dex_id": 222,
+      "slug": "corsola",
+      "bst": 410
+    },
+    {
+      "dex_id": 247,
+      "slug": "pupitar",
+      "bst": 410
+    },
+    {
+      "dex_id": 308,
+      "slug": "medicham",
+      "bst": 410
+    },
+    {
+      "dex_id": 364,
+      "slug": "sealeo",
+      "bst": 410
+    },
+    {
+      "dex_id": 400,
+      "slug": "bibarel",
+      "bst": 410
+    },
+    {
+      "dex_id": 444,
+      "slug": "gabite",
+      "bst": 410
+    },
+    {
+      "dex_id": 611,
+      "slug": "fraxure",
+      "bst": 410
+    },
+    {
+      "dex_id": 441,
+      "slug": "chatot",
+      "bst": 411
+    },
+    {
+      "dex_id": 20,
+      "slug": "raticate",
+      "bst": 413
+    },
+    {
+      "dex_id": 496,
+      "slug": "servine",
+      "bst": 413
+    },
+    {
+      "dex_id": 502,
+      "slug": "dewott",
+      "bst": 413
+    },
+    {
+      "dex_id": 162,
+      "slug": "furret",
+      "bst": 415
+    },
+    {
+      "dex_id": 206,
+      "slug": "dunsparce",
+      "bst": 415
+    },
+    {
+      "dex_id": 499,
+      "slug": "pignite",
+      "bst": 418
+    },
+    {
+      "dex_id": 148,
+      "slug": "dragonair",
+      "bst": 420
+    },
+    {
+      "dex_id": 184,
+      "slug": "azumarill",
+      "bst": 420
+    },
+    {
+      "dex_id": 262,
+      "slug": "mightyena",
+      "bst": 420
+    },
+    {
+      "dex_id": 264,
+      "slug": "linoone",
+      "bst": 420
+    },
+    {
+      "dex_id": 351,
+      "slug": "castform",
+      "bst": 420
+    },
+    {
+      "dex_id": 372,
+      "slug": "shelgon",
+      "bst": 420
+    },
+    {
+      "dex_id": 375,
+      "slug": "metang",
+      "bst": 420
+    },
+    {
+      "dex_id": 505,
+      "slug": "watchog",
+      "bst": 420
+    },
+    {
+      "dex_id": 634,
+      "slug": "zweilous",
+      "bst": 420
+    },
+    {
+      "dex_id": 413,
+      "slug": "wormadam",
+      "bst": 424
+    },
+    {
+      "dex_id": 414,
+      "slug": "mothim",
+      "bst": 424
+    },
+    {
+      "dex_id": 51,
+      "slug": "dugtrio",
+      "bst": 425
+    },
+    {
+      "dex_id": 105,
+      "slug": "marowak",
+      "bst": 425
+    },
+    {
+      "dex_id": 192,
+      "slug": "sunflora",
+      "bst": 425
+    },
+    {
+      "dex_id": 528,
+      "slug": "swoobat",
+      "bst": 425
+    },
+    {
+      "dex_id": 587,
+      "slug": "emolga",
+      "bst": 428
+    },
+    {
+      "dex_id": 195,
+      "slug": "quagsire",
+      "bst": 430
+    },
+    {
+      "dex_id": 207,
+      "slug": "gligar",
+      "bst": 430
+    },
+    {
+      "dex_id": 215,
+      "slug": "sneasel",
+      "bst": 430
+    },
+    {
+      "dex_id": 219,
+      "slug": "magcargo",
+      "bst": 430
+    },
+    {
+      "dex_id": 305,
+      "slug": "lairon",
+      "bst": 430
+    },
+    {
+      "dex_id": 313,
+      "slug": "volbeat",
+      "bst": 430
+    },
+    {
+      "dex_id": 314,
+      "slug": "illumise",
+      "bst": 430
+    },
+    {
+      "dex_id": 40,
+      "slug": "wigglytuff",
+      "bst": 435
+    },
+    {
+      "dex_id": 114,
+      "slug": "tangela",
+      "bst": 435
+    },
+    {
+      "dex_id": 200,
+      "slug": "misdreavus",
+      "bst": 435
+    },
+    {
+      "dex_id": 53,
+      "slug": "persian",
+      "bst": 440
+    },
+    {
+      "dex_id": 117,
+      "slug": "seadra",
+      "bst": 440
+    },
+    {
+      "dex_id": 211,
+      "slug": "qwilfish",
+      "bst": 440
+    },
+    {
+      "dex_id": 279,
+      "slug": "pelipper",
+      "bst": 440
+    },
+    {
+      "dex_id": 288,
+      "slug": "vigoroth",
+      "bst": 440
+    },
+    {
+      "dex_id": 352,
+      "slug": "kecleon",
+      "bst": 440
+    },
+    {
+      "dex_id": 479,
+      "slug": "rotom",
+      "bst": 440
+    },
+    {
+      "dex_id": 600,
+      "slug": "klang",
+      "bst": 440
+    },
+    {
+      "dex_id": 22,
+      "slug": "fearow",
+      "bst": 442
+    },
+    {
+      "dex_id": 531,
+      "slug": "audino",
+      "bst": 445
+    },
+    {
+      "dex_id": 510,
+      "slug": "liepard",
+      "bst": 446
+    },
+    {
+      "dex_id": 24,
+      "slug": "arbok",
+      "bst": 448
+    },
+    {
+      "dex_id": 28,
+      "slug": "sandslash",
+      "bst": 450
+    },
+    {
+      "dex_id": 49,
+      "slug": "venomoth",
+      "bst": 450
+    },
+    {
+      "dex_id": 113,
+      "slug": "chansey",
+      "bst": 450
+    },
+    {
+      "dex_id": 119,
+      "slug": "seaking",
+      "bst": 450
+    },
+    {
+      "dex_id": 210,
+      "slug": "granbull",
+      "bst": 450
+    },
+    {
+      "dex_id": 221,
+      "slug": "piloswine",
+      "bst": 450
+    },
+    {
+      "dex_id": 421,
+      "slug": "cherrim",
+      "bst": 450
+    },
+    {
+      "dex_id": 164,
+      "slug": "noctowl",
+      "bst": 452
+    },
+    {
+      "dex_id": 432,
+      "slug": "purugly",
+      "bst": 452
+    },
+    {
+      "dex_id": 284,
+      "slug": "masquerain",
+      "bst": 454
+    },
+    {
+      "dex_id": 455,
+      "slug": "carnivine",
+      "bst": 454
+    },
+    {
+      "dex_id": 42,
+      "slug": "golbat",
+      "bst": 455
+    },
+    {
+      "dex_id": 57,
+      "slug": "primeape",
+      "bst": 455
+    },
+    {
+      "dex_id": 106,
+      "slug": "hitmonlee",
+      "bst": 455
+    },
+    {
+      "dex_id": 107,
+      "slug": "hitmonchan",
+      "bst": 455
+    },
+    {
+      "dex_id": 124,
+      "slug": "jynx",
+      "bst": 455
+    },
+    {
+      "dex_id": 203,
+      "slug": "girafarig",
+      "bst": 455
+    },
+    {
+      "dex_id": 237,
+      "slug": "hitmontop",
+      "bst": 455
+    },
+    {
+      "dex_id": 277,
+      "slug": "swellow",
+      "bst": 455
+    },
+    {
+      "dex_id": 354,
+      "slug": "banette",
+      "bst": 455
+    },
+    {
+      "dex_id": 356,
+      "slug": "dusclops",
+      "bst": 455
+    },
+    {
+      "dex_id": 358,
+      "slug": "chimecho",
+      "bst": 455
+    },
+    {
+      "dex_id": 291,
+      "slug": "ninjask",
+      "bst": 456
+    },
+    {
+      "dex_id": 335,
+      "slug": "zangoose",
+      "bst": 458
+    },
+    {
+      "dex_id": 336,
+      "slug": "seviper",
+      "bst": 458
+    },
+    {
+      "dex_id": 122,
+      "slug": "mr_mime",
+      "bst": 460
+    },
+    {
+      "dex_id": 171,
+      "slug": "lanturn",
+      "bst": 460
+    },
+    {
+      "dex_id": 189,
+      "slug": "jumpluff",
+      "bst": 460
+    },
+    {
+      "dex_id": 286,
+      "slug": "breloom",
+      "bst": 460
+    },
+    {
+      "dex_id": 319,
+      "slug": "sharpedo",
+      "bst": 460
+    },
+    {
+      "dex_id": 323,
+      "slug": "camerupt",
+      "bst": 460
+    },
+    {
+      "dex_id": 337,
+      "slug": "lunatone",
+      "bst": 460
+    },
+    {
+      "dex_id": 338,
+      "slug": "solrock",
+      "bst": 460
+    },
+    {
+      "dex_id": 357,
+      "slug": "tropius",
+      "bst": 460
+    },
+    {
+      "dex_id": 457,
+      "slug": "lumineon",
+      "bst": 460
+    },
+    {
+      "dex_id": 550,
+      "slug": "basculin",
+      "bst": 460
+    },
+    {
+      "dex_id": 556,
+      "slug": "maractus",
+      "bst": 461
+    },
+    {
+      "dex_id": 82,
+      "slug": "magneton",
+      "bst": 465
+    },
+    {
+      "dex_id": 205,
+      "slug": "forretress",
+      "bst": 465
+    },
+    {
+      "dex_id": 227,
+      "slug": "skarmory",
+      "bst": 465
+    },
+    {
+      "dex_id": 234,
+      "slug": "stantler",
+      "bst": 465
+    },
+    {
+      "dex_id": 359,
+      "slug": "absol",
+      "bst": 465
+    },
+    {
+      "dex_id": 539,
+      "slug": "sawk",
+      "bst": 465
+    },
+    {
+      "dex_id": 317,
+      "slug": "swalot",
+      "bst": 467
+    },
+    {
+      "dex_id": 340,
+      "slug": "whiscash",
+      "bst": 468
+    },
+    {
+      "dex_id": 342,
+      "slug": "crawdaunt",
+      "bst": 468
+    },
+    {
+      "dex_id": 85,
+      "slug": "dodrio",
+      "bst": 470
+    },
+    {
+      "dex_id": 178,
+      "slug": "xatu",
+      "bst": 470
+    },
+    {
+      "dex_id": 324,
+      "slug": "torkoal",
+      "bst": 470
+    },
+    {
+      "dex_id": 326,
+      "slug": "grumpig",
+      "bst": 470
+    },
+    {
+      "dex_id": 573,
+      "slug": "cinccino",
+      "bst": 470
+    },
+    {
+      "dex_id": 594,
+      "slug": "alomomola",
+      "bst": 470
+    },
+    {
+      "dex_id": 581,
+      "slug": "swanna",
+      "bst": 473
+    },
+    {
+      "dex_id": 297,
+      "slug": "hariyama",
+      "bst": 474
+    },
+    {
+      "dex_id": 416,
+      "slug": "vespiquen",
+      "bst": 474
+    },
+    {
+      "dex_id": 569,
+      "slug": "garbodor",
+      "bst": 474
+    },
+    {
+      "dex_id": 87,
+      "slug": "dewgong",
+      "bst": 475
+    },
+    {
+      "dex_id": 99,
+      "slug": "kingler",
+      "bst": 475
+    },
+    {
+      "dex_id": 310,
+      "slug": "manectric",
+      "bst": 475
+    },
+    {
+      "dex_id": 332,
+      "slug": "cacturne",
+      "bst": 475
+    },
+    {
+      "dex_id": 423,
+      "slug": "gastrodon",
+      "bst": 475
+    },
+    {
+      "dex_id": 586,
+      "slug": "sawsbuck",
+      "bst": 475
+    },
+    {
+      "dex_id": 18,
+      "slug": "pidgeot",
+      "bst": 479
+    },
+    {
+      "dex_id": 435,
+      "slug": "skuntank",
+      "bst": 479
+    },
+    {
+      "dex_id": 224,
+      "slug": "octillery",
+      "bst": 480
+    },
+    {
+      "dex_id": 272,
+      "slug": "ludicolo",
+      "bst": 480
+    },
+    {
+      "dex_id": 275,
+      "slug": "shiftry",
+      "bst": 480
+    },
+    {
+      "dex_id": 362,
+      "slug": "glalie",
+      "bst": 480
+    },
+    {
+      "dex_id": 428,
+      "slug": "lopunny",
+      "bst": 480
+    },
+    {
+      "dex_id": 478,
+      "slug": "froslass",
+      "bst": 480
+    },
+    {
+      "dex_id": 489,
+      "slug": "phione",
+      "bst": 480
+    },
+    {
+      "dex_id": 549,
+      "slug": "lilligant",
+      "bst": 480
+    },
+    {
+      "dex_id": 555,
+      "slug": "darmanitan",
+      "bst": 480
+    },
+    {
+      "dex_id": 424,
+      "slug": "ambipom",
+      "bst": 482
+    },
+    {
+      "dex_id": 36,
+      "slug": "clefable",
+      "bst": 483
+    },
+    {
+      "dex_id": 97,
+      "slug": "hypno",
+      "bst": 483
+    },
+    {
+      "dex_id": 563,
+      "slug": "cofagrigus",
+      "bst": 483
+    },
+    {
+      "dex_id": 623,
+      "slug": "golurk",
+      "bst": 483
+    },
+    {
+      "dex_id": 631,
+      "slug": "heatmor",
+      "bst": 484
+    },
+    {
+      "dex_id": 632,
+      "slug": "durant",
+      "bst": 484
+    },
+    {
+      "dex_id": 26,
+      "slug": "raichu",
+      "bst": 485
+    },
+    {
+      "dex_id": 112,
+      "slug": "rhydon",
+      "bst": 485
+    },
+    {
+      "dex_id": 226,
+      "slug": "mantine",
+      "bst": 485
+    },
+    {
+      "dex_id": 367,
+      "slug": "huntail",
+      "bst": 485
+    },
+    {
+      "dex_id": 368,
+      "slug": "gorebyss",
+      "bst": 485
+    },
+    {
+      "dex_id": 369,
+      "slug": "relicanth",
+      "bst": 485
+    },
+    {
+      "dex_id": 398,
+      "slug": "staraptor",
+      "bst": 485
+    },
+    {
+      "dex_id": 442,
+      "slug": "spiritomb",
+      "bst": 485
+    },
+    {
+      "dex_id": 545,
+      "slug": "scolipede",
+      "bst": 485
+    },
+    {
+      "dex_id": 606,
+      "slug": "beheeyem",
+      "bst": 485
+    },
+    {
+      "dex_id": 621,
+      "slug": "druddigon",
+      "bst": 485
+    },
+    {
+      "dex_id": 518,
+      "slug": "musharna",
+      "bst": 487
+    },
+    {
+      "dex_id": 521,
+      "slug": "unfezant",
+      "bst": 488
+    },
+    {
+      "dex_id": 560,
+      "slug": "scrafty",
+      "bst": 488
+    },
+    {
+      "dex_id": 598,
+      "slug": "ferrothorn",
+      "bst": 489
+    },
+    {
+      "dex_id": 45,
+      "slug": "vileplume",
+      "bst": 490
+    },
+    {
+      "dex_id": 71,
+      "slug": "victreebel",
+      "bst": 490
+    },
+    {
+      "dex_id": 80,
+      "slug": "slowbro",
+      "bst": 490
+    },
+    {
+      "dex_id": 101,
+      "slug": "electrode",
+      "bst": 490
+    },
+    {
+      "dex_id": 110,
+      "slug": "weezing",
+      "bst": 490
+    },
+    {
+      "dex_id": 115,
+      "slug": "kangaskhan",
+      "bst": 490
+    },
+    {
+      "dex_id": 125,
+      "slug": "electabuzz",
+      "bst": 490
+    },
+    {
+      "dex_id": 128,
+      "slug": "tauros",
+      "bst": 490
+    },
+    {
+      "dex_id": 182,
+      "slug": "bellossom",
+      "bst": 490
+    },
+    {
+      "dex_id": 199,
+      "slug": "slowking",
+      "bst": 490
+    },
+    {
+      "dex_id": 241,
+      "slug": "miltank",
+      "bst": 490
+    },
+    {
+      "dex_id": 295,
+      "slug": "exploud",
+      "bst": 490
+    },
+    {
+      "dex_id": 334,
+      "slug": "altaria",
+      "bst": 490
+    },
+    {
+      "dex_id": 454,
+      "slug": "toxicroak",
+      "bst": 490
+    },
+    {
+      "dex_id": 561,
+      "slug": "sigilyph",
+      "bst": 490
+    },
+    {
+      "dex_id": 576,
+      "slug": "gothitelle",
+      "bst": 490
+    },
+    {
+      "dex_id": 579,
+      "slug": "reuniclus",
+      "bst": 490
+    },
+    {
+      "dex_id": 625,
+      "slug": "bisharp",
+      "bst": 490
+    },
+    {
+      "dex_id": 460,
+      "slug": "abomasnow",
+      "bst": 494
+    },
+    {
+      "dex_id": 76,
+      "slug": "golem",
+      "bst": 495
+    },
+    {
+      "dex_id": 126,
+      "slug": "magmar",
+      "bst": 495
+    },
+    {
+      "dex_id": 139,
+      "slug": "omastar",
+      "bst": 495
+    },
+    {
+      "dex_id": 141,
+      "slug": "kabutops",
+      "bst": 495
+    },
+    {
+      "dex_id": 346,
+      "slug": "cradily",
+      "bst": 495
+    },
+    {
+      "dex_id": 348,
+      "slug": "armaldo",
+      "bst": 495
+    },
+    {
+      "dex_id": 409,
+      "slug": "rampardos",
+      "bst": 495
+    },
+    {
+      "dex_id": 411,
+      "slug": "bastiodon",
+      "bst": 495
+    },
+    {
+      "dex_id": 419,
+      "slug": "floatzel",
+      "bst": 495
+    },
+    {
+      "dex_id": 429,
+      "slug": "mismagius",
+      "bst": 495
+    },
+    {
+      "dex_id": 589,
+      "slug": "escavalier",
+      "bst": 495
+    },
+    {
+      "dex_id": 617,
+      "slug": "accelgor",
+      "bst": 495
+    },
+    {
+      "dex_id": 426,
+      "slug": "drifblim",
+      "bst": 498
+    },
+    {
+      "dex_id": 512,
+      "slug": "simisage",
+      "bst": 498
+    },
+    {
+      "dex_id": 55,
+      "slug": "golduck",
+      "bst": 500
+    },
+    {
+      "dex_id": 65,
+      "slug": "alakazam",
+      "bst": 500
+    },
+    {
+      "dex_id": 78,
+      "slug": "rapidash",
+      "bst": 500
+    },
+    {
+      "dex_id": 89,
+      "slug": "muk",
+      "bst": 500
+    },
+    {
+      "dex_id": 94,
+      "slug": "gengar",
+      "bst": 500
+    },
+    {
+      "dex_id": 123,
+      "slug": "scyther",
+      "bst": 500
+    },
+    {
+      "dex_id": 127,
+      "slug": "pinsir",
+      "bst": 500
+    },
+    {
+      "dex_id": 186,
+      "slug": "politoed",
+      "bst": 500
+    },
+    {
+      "dex_id": 212,
+      "slug": "scizor",
+      "bst": 500
+    },
+    {
+      "dex_id": 214,
+      "slug": "heracross",
+      "bst": 500
+    },
+    {
+      "dex_id": 217,
+      "slug": "ursaring",
+      "bst": 500
+    },
+    {
+      "dex_id": 229,
+      "slug": "houndoom",
+      "bst": 500
+    },
+    {
+      "dex_id": 232,
+      "slug": "donphan",
+      "bst": 500
+    },
+    {
+      "dex_id": 321,
+      "slug": "wailord",
+      "bst": 500
+    },
+    {
+      "dex_id": 344,
+      "slug": "claydol",
+      "bst": 500
+    },
+    {
+      "dex_id": 437,
+      "slug": "bronzong",
+      "bst": 500
+    },
+    {
+      "dex_id": 452,
+      "slug": "drapion",
+      "bst": 500
+    },
+    {
+      "dex_id": 508,
+      "slug": "stoutland",
+      "bst": 500
+    },
+    {
+      "dex_id": 542,
+      "slug": "leavanny",
+      "bst": 500
+    },
+    {
+      "dex_id": 31,
+      "slug": "nidoqueen",
+      "bst": 505
+    },
+    {
+      "dex_id": 34,
+      "slug": "nidoking",
+      "bst": 505
+    },
+    {
+      "dex_id": 38,
+      "slug": "ninetales",
+      "bst": 505
+    },
+    {
+      "dex_id": 68,
+      "slug": "machamp",
+      "bst": 505
+    },
+    {
+      "dex_id": 213,
+      "slug": "shuckle",
+      "bst": 505
+    },
+    {
+      "dex_id": 430,
+      "slug": "honchkrow",
+      "bst": 505
+    },
+    {
+      "dex_id": 534,
+      "slug": "conkeldurr",
+      "bst": 505
+    },
+    {
+      "dex_id": 614,
+      "slug": "beartic",
+      "bst": 505
+    },
+    {
+      "dex_id": 530,
+      "slug": "excadrill",
+      "bst": 508
+    },
+    {
+      "dex_id": 537,
+      "slug": "seismitoad",
+      "bst": 509
+    },
+    {
+      "dex_id": 62,
+      "slug": "poliwrath",
+      "bst": 510
+    },
+    {
+      "dex_id": 181,
+      "slug": "ampharos",
+      "bst": 510
+    },
+    {
+      "dex_id": 208,
+      "slug": "steelix",
+      "bst": 510
+    },
+    {
+      "dex_id": 461,
+      "slug": "weavile",
+      "bst": 510
+    },
+    {
+      "dex_id": 472,
+      "slug": "gliscor",
+      "bst": 510
+    },
+    {
+      "dex_id": 571,
+      "slug": "zoroark",
+      "bst": 510
+    },
+    {
+      "dex_id": 620,
+      "slug": "mienshao",
+      "bst": 510
+    },
+    {
+      "dex_id": 628,
+      "slug": "braviary",
+      "bst": 510
+    },
+    {
+      "dex_id": 630,
+      "slug": "mandibuzz",
+      "bst": 510
+    },
+    {
+      "dex_id": 73,
+      "slug": "tentacruel",
+      "bst": 515
+    },
+    {
+      "dex_id": 142,
+      "slug": "aerodactyl",
+      "bst": 515
+    },
+    {
+      "dex_id": 233,
+      "slug": "porygon2",
+      "bst": 515
+    },
+    {
+      "dex_id": 407,
+      "slug": "roserade",
+      "bst": 515
+    },
+    {
+      "dex_id": 463,
+      "slug": "lickilicky",
+      "bst": 515
+    },
+    {
+      "dex_id": 469,
+      "slug": "yanmega",
+      "bst": 515
+    },
+    {
+      "dex_id": 526,
+      "slug": "gigalith",
+      "bst": 515
+    },
+    {
+      "dex_id": 604,
+      "slug": "eelektross",
+      "bst": 515
+    },
+    {
+      "dex_id": 615,
+      "slug": "cryogonal",
+      "bst": 515
+    },
+    {
+      "dex_id": 282,
+      "slug": "gardevoir",
+      "bst": 518
+    },
+    {
+      "dex_id": 475,
+      "slug": "gallade",
+      "bst": 518
+    },
+    {
+      "dex_id": 553,
+      "slug": "krookodile",
+      "bst": 519
+    },
+    {
+      "dex_id": 121,
+      "slug": "starmie",
+      "bst": 520
+    },
+    {
+      "dex_id": 330,
+      "slug": "flygon",
+      "bst": 520
+    },
+    {
+      "dex_id": 601,
+      "slug": "klinklang",
+      "bst": 520
+    },
+    {
+      "dex_id": 609,
+      "slug": "chandelure",
+      "bst": 520
+    },
+    {
+      "dex_id": 405,
+      "slug": "luxray",
+      "bst": 523
+    },
+    {
+      "dex_id": 3,
+      "slug": "venusaur",
+      "bst": 525
+    },
+    {
+      "dex_id": 91,
+      "slug": "cloyster",
+      "bst": 525
+    },
+    {
+      "dex_id": 134,
+      "slug": "vaporeon",
+      "bst": 525
+    },
+    {
+      "dex_id": 135,
+      "slug": "jolteon",
+      "bst": 525
+    },
+    {
+      "dex_id": 136,
+      "slug": "flareon",
+      "bst": 525
+    },
+    {
+      "dex_id": 154,
+      "slug": "meganium",
+      "bst": 525
+    },
+    {
+      "dex_id": 196,
+      "slug": "espeon",
+      "bst": 525
+    },
+    {
+      "dex_id": 197,
+      "slug": "umbreon",
+      "bst": 525
+    },
+    {
+      "dex_id": 389,
+      "slug": "torterra",
+      "bst": 525
+    },
+    {
+      "dex_id": 448,
+      "slug": "lucario",
+      "bst": 525
+    },
+    {
+      "dex_id": 450,
+      "slug": "hippowdon",
+      "bst": 525
+    },
+    {
+      "dex_id": 470,
+      "slug": "leafeon",
+      "bst": 525
+    },
+    {
+      "dex_id": 471,
+      "slug": "glaceon",
+      "bst": 525
+    },
+    {
+      "dex_id": 476,
+      "slug": "probopass",
+      "bst": 525
+    },
+    {
+      "dex_id": 477,
+      "slug": "dusknoir",
+      "bst": 525
+    },
+    {
+      "dex_id": 497,
+      "slug": "serperior",
+      "bst": 528
+    },
+    {
+      "dex_id": 500,
+      "slug": "emboar",
+      "bst": 528
+    },
+    {
+      "dex_id": 503,
+      "slug": "samurott",
+      "bst": 528
+    },
+    {
+      "dex_id": 9,
+      "slug": "blastoise",
+      "bst": 530
+    },
+    {
+      "dex_id": 103,
+      "slug": "exeggutor",
+      "bst": 530
+    },
+    {
+      "dex_id": 160,
+      "slug": "feraligatr",
+      "bst": 530
+    },
+    {
+      "dex_id": 254,
+      "slug": "sceptile",
+      "bst": 530
+    },
+    {
+      "dex_id": 257,
+      "slug": "blaziken",
+      "bst": 530
+    },
+    {
+      "dex_id": 306,
+      "slug": "aggron",
+      "bst": 530
+    },
+    {
+      "dex_id": 365,
+      "slug": "walrein",
+      "bst": 530
+    },
+    {
+      "dex_id": 395,
+      "slug": "empoleon",
+      "bst": 530
+    },
+    {
+      "dex_id": 473,
+      "slug": "mamoswine",
+      "bst": 530
+    },
+    {
+      "dex_id": 6,
+      "slug": "charizard",
+      "bst": 534
+    },
+    {
+      "dex_id": 157,
+      "slug": "typhlosion",
+      "bst": 534
+    },
+    {
+      "dex_id": 392,
+      "slug": "infernape",
+      "bst": 534
+    },
+    {
+      "dex_id": 131,
+      "slug": "lapras",
+      "bst": 535
+    },
+    {
+      "dex_id": 169,
+      "slug": "crobat",
+      "bst": 535
+    },
+    {
+      "dex_id": 260,
+      "slug": "swampert",
+      "bst": 535
+    },
+    {
+      "dex_id": 462,
+      "slug": "magnezone",
+      "bst": 535
+    },
+    {
+      "dex_id": 464,
+      "slug": "rhyperior",
+      "bst": 535
+    },
+    {
+      "dex_id": 465,
+      "slug": "tangrowth",
+      "bst": 535
+    },
+    {
+      "dex_id": 474,
+      "slug": "porygon_z",
+      "bst": 535
+    },
+    {
+      "dex_id": 584,
+      "slug": "vanilluxe",
+      "bst": 535
+    },
+    {
+      "dex_id": 130,
+      "slug": "gyarados",
+      "bst": 540
+    },
+    {
+      "dex_id": 143,
+      "slug": "snorlax",
+      "bst": 540
+    },
+    {
+      "dex_id": 230,
+      "slug": "kingdra",
+      "bst": 540
+    },
+    {
+      "dex_id": 242,
+      "slug": "blissey",
+      "bst": 540
+    },
+    {
+      "dex_id": 350,
+      "slug": "milotic",
+      "bst": 540
+    },
+    {
+      "dex_id": 466,
+      "slug": "electivire",
+      "bst": 540
+    },
+    {
+      "dex_id": 467,
+      "slug": "magmortar",
+      "bst": 540
+    },
+    {
+      "dex_id": 612,
+      "slug": "haxorus",
+      "bst": 540
+    },
+    {
+      "dex_id": 468,
+      "slug": "togekiss",
+      "bst": 545
+    },
+    {
+      "dex_id": 637,
+      "slug": "volcarona",
+      "bst": 550
+    },
+    {
+      "dex_id": 59,
+      "slug": "arcanine",
+      "bst": 555
+    },
+    {
+      "dex_id": 567,
+      "slug": "archeops",
+      "bst": 567
+    },
+    {
+      "dex_id": 144,
+      "slug": "articuno",
+      "bst": 580
+    },
+    {
+      "dex_id": 145,
+      "slug": "zapdos",
+      "bst": 580
+    },
+    {
+      "dex_id": 146,
+      "slug": "moltres",
+      "bst": 580
+    },
+    {
+      "dex_id": 243,
+      "slug": "raikou",
+      "bst": 580
+    },
+    {
+      "dex_id": 244,
+      "slug": "entei",
+      "bst": 580
+    },
+    {
+      "dex_id": 245,
+      "slug": "suicune",
+      "bst": 580
+    },
+    {
+      "dex_id": 377,
+      "slug": "regirock",
+      "bst": 580
+    },
+    {
+      "dex_id": 378,
+      "slug": "regice",
+      "bst": 580
+    },
+    {
+      "dex_id": 379,
+      "slug": "registeel",
+      "bst": 580
+    },
+    {
+      "dex_id": 480,
+      "slug": "uxie",
+      "bst": 580
+    },
+    {
+      "dex_id": 481,
+      "slug": "mesprit",
+      "bst": 580
+    },
+    {
+      "dex_id": 482,
+      "slug": "azelf",
+      "bst": 580
+    },
+    {
+      "dex_id": 488,
+      "slug": "cresselia",
+      "bst": 580
+    },
+    {
+      "dex_id": 638,
+      "slug": "cobalion",
+      "bst": 580
+    },
+    {
+      "dex_id": 639,
+      "slug": "terrakion",
+      "bst": 580
+    },
+    {
+      "dex_id": 640,
+      "slug": "virizion",
+      "bst": 580
+    },
+    {
+      "dex_id": 641,
+      "slug": "tornadus",
+      "bst": 580
+    },
+    {
+      "dex_id": 642,
+      "slug": "thundurus",
+      "bst": 580
+    },
+    {
+      "dex_id": 647,
+      "slug": "keldeo",
+      "bst": 580
+    },
+    {
+      "dex_id": 149,
+      "slug": "dragonite",
+      "bst": 600
+    },
+    {
+      "dex_id": 151,
+      "slug": "mew",
+      "bst": 600
+    },
+    {
+      "dex_id": 248,
+      "slug": "tyranitar",
+      "bst": 600
+    },
+    {
+      "dex_id": 251,
+      "slug": "celebi",
+      "bst": 600
+    },
+    {
+      "dex_id": 373,
+      "slug": "salamence",
+      "bst": 600
+    },
+    {
+      "dex_id": 376,
+      "slug": "metagross",
+      "bst": 600
+    },
+    {
+      "dex_id": 380,
+      "slug": "latias",
+      "bst": 600
+    },
+    {
+      "dex_id": 381,
+      "slug": "latios",
+      "bst": 600
+    },
+    {
+      "dex_id": 385,
+      "slug": "jirachi",
+      "bst": 600
+    },
+    {
+      "dex_id": 386,
+      "slug": "deoxys",
+      "bst": 600
+    },
+    {
+      "dex_id": 445,
+      "slug": "garchomp",
+      "bst": 600
+    },
+    {
+      "dex_id": 485,
+      "slug": "heatran",
+      "bst": 600
+    },
+    {
+      "dex_id": 490,
+      "slug": "manaphy",
+      "bst": 600
+    },
+    {
+      "dex_id": 491,
+      "slug": "darkrai",
+      "bst": 600
+    },
+    {
+      "dex_id": 492,
+      "slug": "shaymin",
+      "bst": 600
+    },
+    {
+      "dex_id": 494,
+      "slug": "victini",
+      "bst": 600
+    },
+    {
+      "dex_id": 635,
+      "slug": "hydreigon",
+      "bst": 600
+    },
+    {
+      "dex_id": 645,
+      "slug": "landorus",
+      "bst": 600
+    },
+    {
+      "dex_id": 648,
+      "slug": "meloetta",
+      "bst": 600
+    },
+    {
+      "dex_id": 649,
+      "slug": "genesect",
+      "bst": 600
+    },
+    {
+      "dex_id": 646,
+      "slug": "kyurem",
+      "bst": 660
+    },
+    {
+      "dex_id": 289,
+      "slug": "slaking",
+      "bst": 670
+    },
+    {
+      "dex_id": 382,
+      "slug": "kyogre",
+      "bst": 670
+    },
+    {
+      "dex_id": 383,
+      "slug": "groudon",
+      "bst": 670
+    },
+    {
+      "dex_id": 486,
+      "slug": "regigigas",
+      "bst": 670
+    },
+    {
+      "dex_id": 150,
+      "slug": "mewtwo",
+      "bst": 680
+    },
+    {
+      "dex_id": 249,
+      "slug": "lugia",
+      "bst": 680
+    },
+    {
+      "dex_id": 250,
+      "slug": "ho_oh",
+      "bst": 680
+    },
+    {
+      "dex_id": 384,
+      "slug": "rayquaza",
+      "bst": 680
+    },
+    {
+      "dex_id": 483,
+      "slug": "dialga",
+      "bst": 680
+    },
+    {
+      "dex_id": 484,
+      "slug": "palkia",
+      "bst": 680
+    },
+    {
+      "dex_id": 487,
+      "slug": "giratina",
+      "bst": 680
+    },
+    {
+      "dex_id": 643,
+      "slug": "reshiram",
+      "bst": 680
+    },
+    {
+      "dex_id": 644,
+      "slug": "zekrom",
+      "bst": 680
+    },
+    {
+      "dex_id": 493,
+      "slug": "arceus",
+      "bst": 720
+    }
+  ]
+}

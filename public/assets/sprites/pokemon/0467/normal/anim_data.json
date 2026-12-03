@@ -1,0 +1,136 @@
+{
+  "sprite_id": "0467",
+  "variant": "normal",
+  "dex_id": 467,
+  "name": "Magmortar",
+  "form": null,
+  "shadow_size": 2,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 120,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 3,
+      "Durations": [
+        60,
+        26,
+        26
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 48,
+      "SheetWidth": 128,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 80,
+      "SheetWidth": 1008,
+      "SheetHeight": 640,
+      "Directions": 8,
+      "FrameCount": 14,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 2,
+      "ReturnFrame": 7
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 64,
+      "SheetWidth": 96,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "SpAttack-Anim.png",
+      "SourceAnim": "SpAttack",
+      "CopyOf": "SpAttack",
+      "FrameWidth": 40,
+      "FrameHeight": 64,
+      "SheetWidth": 480,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 12,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 2,
+      "ReturnFrame": 5
+    }
+  }
+}

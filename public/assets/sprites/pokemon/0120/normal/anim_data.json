@@ -1,0 +1,135 @@
+{
+  "sprite_id": "0120",
+  "variant": "normal",
+  "dex_id": 120,
+  "name": "Staryu",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 32,
+      "SheetWidth": 96,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        36,
+        10,
+        6,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 32,
+      "SheetWidth": 96,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        8,
+        10,
+        8,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "SheetWidth": 960,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 15,
+      "Durations": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 2,
+      "HitFrame": 4,
+      "ReturnFrame": 8
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 56,
+      "SheetWidth": 96,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 360,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 9,
+      "Durations": [
+        4,
+        8,
+        1,
+        1,
+        1,
+        4,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 1,
+      "ReturnFrame": 2
+    }
+  }
+}

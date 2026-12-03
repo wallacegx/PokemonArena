@@ -1,0 +1,131 @@
+{
+  "sprite_id": "0213",
+  "variant": "normal",
+  "dex_id": 213,
+  "name": "Shuckle",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 128,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        40,
+        14,
+        20,
+        14
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 128,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        14,
+        8,
+        14,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 80,
+      "SheetWidth": 720,
+      "SheetHeight": 640,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 40,
+      "SheetWidth": 80,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Charge-Anim.png",
+      "SourceAnim": "Charge",
+      "CopyOf": "Charge",
+      "FrameWidth": 32,
+      "FrameHeight": 40,
+      "SheetWidth": 320,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 5,
+      "ReturnFrame": 9
+    }
+  }
+}

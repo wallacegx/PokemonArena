@@ -1,0 +1,135 @@
+{
+  "sprite_id": "0363",
+  "variant": "normal",
+  "dex_id": 363,
+  "name": "Spheal",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 192,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 6,
+      "Durations": [
+        16,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 192,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 6,
+      "Durations": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 72,
+      "SheetWidth": 720,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        6,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 4,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 80,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "RearUp-Anim.png",
+      "SourceAnim": "RearUp",
+      "CopyOf": "RearUp",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 320,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        3,
+        8,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 1,
+      "ReturnFrame": null
+    }
+  }
+}

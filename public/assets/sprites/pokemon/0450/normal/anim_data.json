@@ -1,0 +1,142 @@
+{
+  "sprite_id": "0450",
+  "variant": "normal",
+  "dex_id": 450,
+  "name": "Hippowdon",
+  "form": null,
+  "shadow_size": 2,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 200,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 5,
+      "Durations": [
+        60,
+        20,
+        18,
+        8,
+        18
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 40,
+      "SheetWidth": 160,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 72,
+      "SheetWidth": 1008,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 14,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 2,
+      "ReturnFrame": 7
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 56,
+      "FrameHeight": 56,
+      "SheetWidth": 112,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "RearUp-Anim.png",
+      "SourceAnim": "RearUp",
+      "CopyOf": "RearUp",
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 640,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 16,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        6,
+        6,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "RushFrame": null,
+      "HitFrame": 6,
+      "ReturnFrame": 10
+    }
+  }
+}

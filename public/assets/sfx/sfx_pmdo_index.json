@@ -1,0 +1,3803 @@
+{
+  "source": "pmdo",
+  "repository": "audinowho/DumpAsset",
+  "generated_at": "2026-11-28T19:13:08+00:00",
+  "count": 759,
+  "sounds": {
+    "DUN_Absorb": {
+      "name": "DUN_Absorb",
+      "file": "sfx/battle/DUN_Absorb.ogg",
+      "size_bytes": 11548
+    },
+    "DUN_Accupressure": {
+      "name": "DUN_Accupressure",
+      "file": "sfx/battle/DUN_Accupressure.ogg",
+      "size_bytes": 15055
+    },
+    "DUN_Aerial_Ace": {
+      "name": "DUN_Aerial_Ace",
+      "file": "sfx/battle/DUN_Aerial_Ace.ogg",
+      "size_bytes": 7969
+    },
+    "DUN_Air_Slash": {
+      "name": "DUN_Air_Slash",
+      "file": "sfx/battle/DUN_Air_Slash.ogg",
+      "size_bytes": 7554
+    },
+    "DUN_Amnesia": {
+      "name": "DUN_Amnesia",
+      "file": "sfx/battle/DUN_Amnesia.ogg",
+      "size_bytes": 7558
+    },
+    "DUN_Ancient_Power": {
+      "name": "DUN_Ancient_Power",
+      "file": "sfx/battle/DUN_Ancient_Power.ogg",
+      "size_bytes": 15629
+    },
+    "DUN_Aqua_Ring": {
+      "name": "DUN_Aqua_Ring",
+      "file": "sfx/battle/DUN_Aqua_Ring.ogg",
+      "size_bytes": 12126
+    },
+    "DUN_Aqua_Tail": {
+      "name": "DUN_Aqua_Tail",
+      "file": "sfx/battle/DUN_Aqua_Tail.ogg",
+      "size_bytes": 11018
+    },
+    "DUN_Aqua_Tail_2": {
+      "name": "DUN_Aqua_Tail_2",
+      "file": "sfx/battle/DUN_Aqua_Tail_2.ogg",
+      "size_bytes": 10260
+    },
+    "DUN_Aqua_Tail_3": {
+      "name": "DUN_Aqua_Tail_3",
+      "file": "sfx/battle/DUN_Aqua_Tail_3.ogg",
+      "size_bytes": 8277
+    },
+    "DUN_Arm_Thrust": {
+      "name": "DUN_Arm_Thrust",
+      "file": "sfx/battle/DUN_Arm_Thrust.ogg",
+      "size_bytes": 8208
+    },
+    "DUN_Aromatherapy": {
+      "name": "DUN_Aromatherapy",
+      "file": "sfx/battle/DUN_Aromatherapy.ogg",
+      "size_bytes": 22303
+    },
+    "DUN_Aromatherapy_2": {
+      "name": "DUN_Aromatherapy_2",
+      "file": "sfx/battle/DUN_Aromatherapy_2.ogg",
+      "size_bytes": 23021
+    },
+    "DUN_Assurance": {
+      "name": "DUN_Assurance",
+      "file": "sfx/battle/DUN_Assurance.ogg",
+      "size_bytes": 14399
+    },
+    "DUN_Astonish": {
+      "name": "DUN_Astonish",
+      "file": "sfx/battle/DUN_Astonish.ogg",
+      "size_bytes": 12003
+    },
+    "DUN_Astonish_2": {
+      "name": "DUN_Astonish_2",
+      "file": "sfx/battle/DUN_Astonish_2.ogg",
+      "size_bytes": 12201
+    },
+    "DUN_Atk_Down": {
+      "name": "DUN_Atk_Down",
+      "file": "sfx/battle/DUN_Atk_Down.ogg",
+      "size_bytes": 9624
+    },
+    "DUN_Attack": {
+      "name": "DUN_Attack",
+      "file": "sfx/battle/DUN_Attack.ogg",
+      "size_bytes": 7967
+    },
+    "DUN_Attack_Order": {
+      "name": "DUN_Attack_Order",
+      "file": "sfx/battle/DUN_Attack_Order.ogg",
+      "size_bytes": 18892
+    },
+    "DUN_Attack_Speed_Up": {
+      "name": "DUN_Attack_Speed_Up",
+      "file": "sfx/battle/DUN_Attack_Speed_Up.ogg",
+      "size_bytes": 10918
+    },
+    "DUN_Attack_Up": {
+      "name": "DUN_Attack_Up",
+      "file": "sfx/battle/DUN_Attack_Up.ogg",
+      "size_bytes": 16393
+    },
+    "DUN_Aura_Sphere": {
+      "name": "DUN_Aura_Sphere",
+      "file": "sfx/battle/DUN_Aura_Sphere.ogg",
+      "size_bytes": 17059
+    },
+    "DUN_Aura_Sphere_2": {
+      "name": "DUN_Aura_Sphere_2",
+      "file": "sfx/battle/DUN_Aura_Sphere_2.ogg",
+      "size_bytes": 22504
+    },
+    "DUN_Aurora_Beam": {
+      "name": "DUN_Aurora_Beam",
+      "file": "sfx/battle/DUN_Aurora_Beam.ogg",
+      "size_bytes": 22921
+    },
+    "DUN_Aurora_Beam_2": {
+      "name": "DUN_Aurora_Beam_2",
+      "file": "sfx/battle/DUN_Aurora_Beam_2.ogg",
+      "size_bytes": 10733
+    },
+    "DUN_Avalanche": {
+      "name": "DUN_Avalanche",
+      "file": "sfx/battle/DUN_Avalanche.ogg",
+      "size_bytes": 16387
+    },
+    "DUN_Belly": {
+      "name": "DUN_Belly",
+      "file": "sfx/battle/DUN_Belly.ogg",
+      "size_bytes": 10951
+    },
+    "DUN_Belly_Drum": {
+      "name": "DUN_Belly_Drum",
+      "file": "sfx/battle/DUN_Belly_Drum.ogg",
+      "size_bytes": 12313
+    },
+    "DUN_Berry": {
+      "name": "DUN_Berry",
+      "file": "sfx/battle/DUN_Berry.ogg",
+      "size_bytes": 8556
+    },
+    "DUN_Bide": {
+      "name": "DUN_Bide",
+      "file": "sfx/battle/DUN_Bide.ogg",
+      "size_bytes": 8965
+    },
+    "DUN_Bird_Caw": {
+      "name": "DUN_Bird_Caw",
+      "file": "sfx/battle/DUN_Bird_Caw.ogg",
+      "size_bytes": 19798
+    },
+    "DUN_Bite": {
+      "name": "DUN_Bite",
+      "file": "sfx/battle/DUN_Bite.ogg",
+      "size_bytes": 6992
+    },
+    "DUN_Blast_Burn": {
+      "name": "DUN_Blast_Burn",
+      "file": "sfx/battle/DUN_Blast_Burn.ogg",
+      "size_bytes": 15854
+    },
+    "DUN_Blast_Seed": {
+      "name": "DUN_Blast_Seed",
+      "file": "sfx/battle/DUN_Blast_Seed.ogg",
+      "size_bytes": 13032
+    },
+    "DUN_Blaze_Kick": {
+      "name": "DUN_Blaze_Kick",
+      "file": "sfx/battle/DUN_Blaze_Kick.ogg",
+      "size_bytes": 13742
+    },
+    "DUN_Blowback_Orb": {
+      "name": "DUN_Blowback_Orb",
+      "file": "sfx/battle/DUN_Blowback_Orb.ogg",
+      "size_bytes": 11025
+    },
+    "DUN_Bounced": {
+      "name": "DUN_Bounced",
+      "file": "sfx/battle/DUN_Bounced.ogg",
+      "size_bytes": 7516
+    },
+    "DUN_Brave_Bird": {
+      "name": "DUN_Brave_Bird",
+      "file": "sfx/battle/DUN_Brave_Bird.ogg",
+      "size_bytes": 12441
+    },
+    "DUN_Brave_Bird_2": {
+      "name": "DUN_Brave_Bird_2",
+      "file": "sfx/battle/DUN_Brave_Bird_2.ogg",
+      "size_bytes": 12802
+    },
+    "DUN_Brine": {
+      "name": "DUN_Brine",
+      "file": "sfx/battle/DUN_Brine.ogg",
+      "size_bytes": 18469
+    },
+    "DUN_Bubble": {
+      "name": "DUN_Bubble",
+      "file": "sfx/battle/DUN_Bubble.ogg",
+      "size_bytes": 17859
+    },
+    "DUN_BubbleBeam": {
+      "name": "DUN_BubbleBeam",
+      "file": "sfx/battle/DUN_BubbleBeam.ogg",
+      "size_bytes": 17141
+    },
+    "DUN_Bubble_2": {
+      "name": "DUN_Bubble_2",
+      "file": "sfx/battle/DUN_Bubble_2.ogg",
+      "size_bytes": 8365
+    },
+    "DUN_Bubble_3": {
+      "name": "DUN_Bubble_3",
+      "file": "sfx/battle/DUN_Bubble_3.ogg",
+      "size_bytes": 18994
+    },
+    "DUN_Bug_Bite": {
+      "name": "DUN_Bug_Bite",
+      "file": "sfx/battle/DUN_Bug_Bite.ogg",
+      "size_bytes": 11689
+    },
+    "DUN_Bug_Buzz": {
+      "name": "DUN_Bug_Buzz",
+      "file": "sfx/battle/DUN_Bug_Buzz.ogg",
+      "size_bytes": 32009
+    },
+    "DUN_Bullet_Punch": {
+      "name": "DUN_Bullet_Punch",
+      "file": "sfx/battle/DUN_Bullet_Punch.ogg",
+      "size_bytes": 9396
+    },
+    "DUN_Bullet_Seed": {
+      "name": "DUN_Bullet_Seed",
+      "file": "sfx/battle/DUN_Bullet_Seed.ogg",
+      "size_bytes": 9666
+    },
+    "DUN_Captivate": {
+      "name": "DUN_Captivate",
+      "file": "sfx/battle/DUN_Captivate.ogg",
+      "size_bytes": 19735
+    },
+    "DUN_Charge": {
+      "name": "DUN_Charge",
+      "file": "sfx/battle/DUN_Charge.ogg",
+      "size_bytes": 9727
+    },
+    "DUN_Charge_Beam": {
+      "name": "DUN_Charge_Beam",
+      "file": "sfx/battle/DUN_Charge_Beam.ogg",
+      "size_bytes": 18022
+    },
+    "DUN_Charge_Beam_2": {
+      "name": "DUN_Charge_Beam_2",
+      "file": "sfx/battle/DUN_Charge_Beam_2.ogg",
+      "size_bytes": 15949
+    },
+    "DUN_Charge_Start": {
+      "name": "DUN_Charge_Start",
+      "file": "sfx/battle/DUN_Charge_Start.ogg",
+      "size_bytes": 9263
+    },
+    "DUN_Charm": {
+      "name": "DUN_Charm",
+      "file": "sfx/battle/DUN_Charm.ogg",
+      "size_bytes": 13798
+    },
+    "DUN_Chatter": {
+      "name": "DUN_Chatter",
+      "file": "sfx/battle/DUN_Chatter.ogg",
+      "size_bytes": 17291
+    },
+    "DUN_Chestnut_Trap": {
+      "name": "DUN_Chestnut_Trap",
+      "file": "sfx/battle/DUN_Chestnut_Trap.ogg",
+      "size_bytes": 14471
+    },
+    "DUN_Clamp": {
+      "name": "DUN_Clamp",
+      "file": "sfx/battle/DUN_Clamp.ogg",
+      "size_bytes": 9223
+    },
+    "DUN_Cleanse": {
+      "name": "DUN_Cleanse",
+      "file": "sfx/battle/DUN_Cleanse.ogg",
+      "size_bytes": 16816
+    },
+    "DUN_Close_Combat": {
+      "name": "DUN_Close_Combat",
+      "file": "sfx/battle/DUN_Close_Combat.ogg",
+      "size_bytes": 9895
+    },
+    "DUN_Cloudy": {
+      "name": "DUN_Cloudy",
+      "file": "sfx/battle/DUN_Cloudy.ogg",
+      "size_bytes": 17304
+    },
+    "DUN_Confuse_Ray": {
+      "name": "DUN_Confuse_Ray",
+      "file": "sfx/battle/DUN_Confuse_Ray.ogg",
+      "size_bytes": 20534
+    },
+    "DUN_Confused": {
+      "name": "DUN_Confused",
+      "file": "sfx/battle/DUN_Confused.ogg",
+      "size_bytes": 13443
+    },
+    "DUN_Confusion": {
+      "name": "DUN_Confusion",
+      "file": "sfx/battle/DUN_Confusion.ogg",
+      "size_bytes": 15110
+    },
+    "DUN_Conversion": {
+      "name": "DUN_Conversion",
+      "file": "sfx/battle/DUN_Conversion.ogg",
+      "size_bytes": 15058
+    },
+    "DUN_Conversion2": {
+      "name": "DUN_Conversion2",
+      "file": "sfx/battle/DUN_Conversion2.ogg",
+      "size_bytes": 16787
+    },
+    "DUN_Copycat": {
+      "name": "DUN_Copycat",
+      "file": "sfx/battle/DUN_Copycat.ogg",
+      "size_bytes": 15894
+    },
+    "DUN_Copycat_2": {
+      "name": "DUN_Copycat_2",
+      "file": "sfx/battle/DUN_Copycat_2.ogg",
+      "size_bytes": 12748
+    },
+    "DUN_Cosmic_Power": {
+      "name": "DUN_Cosmic_Power",
+      "file": "sfx/battle/DUN_Cosmic_Power.ogg",
+      "size_bytes": 26364
+    },
+    "DUN_Cotton_Spore": {
+      "name": "DUN_Cotton_Spore",
+      "file": "sfx/battle/DUN_Cotton_Spore.ogg",
+      "size_bytes": 20562
+    },
+    "DUN_Crabhammer": {
+      "name": "DUN_Crabhammer",
+      "file": "sfx/battle/DUN_Crabhammer.ogg",
+      "size_bytes": 7476
+    },
+    "DUN_Cross_Chop": {
+      "name": "DUN_Cross_Chop",
+      "file": "sfx/battle/DUN_Cross_Chop.ogg",
+      "size_bytes": 8367
+    },
+    "DUN_Cross_Poison": {
+      "name": "DUN_Cross_Poison",
+      "file": "sfx/battle/DUN_Cross_Poison.ogg",
+      "size_bytes": 9108
+    },
+    "DUN_Crush_Grip": {
+      "name": "DUN_Crush_Grip",
+      "file": "sfx/battle/DUN_Crush_Grip.ogg",
+      "size_bytes": 22780
+    },
+    "DUN_Curse": {
+      "name": "DUN_Curse",
+      "file": "sfx/battle/DUN_Curse.ogg",
+      "size_bytes": 18338
+    },
+    "DUN_Curse_2": {
+      "name": "DUN_Curse_2",
+      "file": "sfx/battle/DUN_Curse_2.ogg",
+      "size_bytes": 12734
+    },
+    "DUN_Cut": {
+      "name": "DUN_Cut",
+      "file": "sfx/battle/DUN_Cut.ogg",
+      "size_bytes": 9194
+    },
+    "DUN_Dark_Pulse": {
+      "name": "DUN_Dark_Pulse",
+      "file": "sfx/battle/DUN_Dark_Pulse.ogg",
+      "size_bytes": 14802
+    },
+    "DUN_Dark_Void": {
+      "name": "DUN_Dark_Void",
+      "file": "sfx/battle/DUN_Dark_Void.ogg",
+      "size_bytes": 17478
+    },
+    "DUN_Deep_Fall": {
+      "name": "DUN_Deep_Fall",
+      "file": "sfx/battle/DUN_Deep_Fall.ogg",
+      "size_bytes": 19611
+    },
+    "DUN_Defend_Order": {
+      "name": "DUN_Defend_Order",
+      "file": "sfx/battle/DUN_Defend_Order.ogg",
+      "size_bytes": 25256
+    },
+    "DUN_Defense_Curl": {
+      "name": "DUN_Defense_Curl",
+      "file": "sfx/battle/DUN_Defense_Curl.ogg",
+      "size_bytes": 11535
+    },
+    "DUN_Defense_Down": {
+      "name": "DUN_Defense_Down",
+      "file": "sfx/battle/DUN_Defense_Down.ogg",
+      "size_bytes": 8800
+    },
+    "DUN_Defog": {
+      "name": "DUN_Defog",
+      "file": "sfx/battle/DUN_Defog.ogg",
+      "size_bytes": 28965
+    },
+    "DUN_Destiny_Bond": {
+      "name": "DUN_Destiny_Bond",
+      "file": "sfx/battle/DUN_Destiny_Bond.ogg",
+      "size_bytes": 18814
+    },
+    "DUN_Dig": {
+      "name": "DUN_Dig",
+      "file": "sfx/battle/DUN_Dig.ogg",
+      "size_bytes": 11918
+    },
+    "DUN_Disable": {
+      "name": "DUN_Disable",
+      "file": "sfx/battle/DUN_Disable.ogg",
+      "size_bytes": 15179
+    },
+    "DUN_Discharge": {
+      "name": "DUN_Discharge",
+      "file": "sfx/battle/DUN_Discharge.ogg",
+      "size_bytes": 17794
+    },
+    "DUN_Discharge_2": {
+      "name": "DUN_Discharge_2",
+      "file": "sfx/battle/DUN_Discharge_2.ogg",
+      "size_bytes": 9600
+    },
+    "DUN_Dive": {
+      "name": "DUN_Dive",
+      "file": "sfx/battle/DUN_Dive.ogg",
+      "size_bytes": 11635
+    },
+    "DUN_Dizzy_Punch": {
+      "name": "DUN_Dizzy_Punch",
+      "file": "sfx/battle/DUN_Dizzy_Punch.ogg",
+      "size_bytes": 13225
+    },
+    "DUN_Double_Kick": {
+      "name": "DUN_Double_Kick",
+      "file": "sfx/battle/DUN_Double_Kick.ogg",
+      "size_bytes": 6937
+    },
+    "DUN_Double_Team": {
+      "name": "DUN_Double_Team",
+      "file": "sfx/battle/DUN_Double_Team.ogg",
+      "size_bytes": 13656
+    },
+    "DUN_Draco_Meteor": {
+      "name": "DUN_Draco_Meteor",
+      "file": "sfx/battle/DUN_Draco_Meteor.ogg",
+      "size_bytes": 23701
+    },
+    "DUN_Dragon_Dance": {
+      "name": "DUN_Dragon_Dance",
+      "file": "sfx/battle/DUN_Dragon_Dance.ogg",
+      "size_bytes": 11342
+    },
+    "DUN_Dragon_Pulse": {
+      "name": "DUN_Dragon_Pulse",
+      "file": "sfx/battle/DUN_Dragon_Pulse.ogg",
+      "size_bytes": 26349
+    },
+    "DUN_Dragon_Rush": {
+      "name": "DUN_Dragon_Rush",
+      "file": "sfx/battle/DUN_Dragon_Rush.ogg",
+      "size_bytes": 14089
+    },
+    "DUN_Drain_Punch": {
+      "name": "DUN_Drain_Punch",
+      "file": "sfx/battle/DUN_Drain_Punch.ogg",
+      "size_bytes": 11626
+    },
+    "DUN_Drill Peck": {
+      "name": "DUN_Drill Peck",
+      "file": "sfx/battle/DUN_Drill Peck.ogg",
+      "size_bytes": 9617
+    },
+    "DUN_Drill Peck_2": {
+      "name": "DUN_Drill Peck_2",
+      "file": "sfx/battle/DUN_Drill Peck_2.ogg",
+      "size_bytes": 9365
+    },
+    "DUN_Drink": {
+      "name": "DUN_Drink",
+      "file": "sfx/battle/DUN_Drink.ogg",
+      "size_bytes": 7948
+    },
+    "DUN_Drought_Orb": {
+      "name": "DUN_Drought_Orb",
+      "file": "sfx/battle/DUN_Drought_Orb.ogg",
+      "size_bytes": 19726
+    },
+    "DUN_Dynamic_Punch": {
+      "name": "DUN_Dynamic_Punch",
+      "file": "sfx/battle/DUN_Dynamic_Punch.ogg",
+      "size_bytes": 14782
+    },
+    "DUN_Earth_Power": {
+      "name": "DUN_Earth_Power",
+      "file": "sfx/battle/DUN_Earth_Power.ogg",
+      "size_bytes": 17650
+    },
+    "DUN_Embargo": {
+      "name": "DUN_Embargo",
+      "file": "sfx/battle/DUN_Embargo.ogg",
+      "size_bytes": 17390
+    },
+    "DUN_Ember": {
+      "name": "DUN_Ember",
+      "file": "sfx/battle/DUN_Ember.ogg",
+      "size_bytes": 8650
+    },
+    "DUN_Ember_2": {
+      "name": "DUN_Ember_2",
+      "file": "sfx/battle/DUN_Ember_2.ogg",
+      "size_bytes": 9352
+    },
+    "DUN_Encore": {
+      "name": "DUN_Encore",
+      "file": "sfx/battle/DUN_Encore.ogg",
+      "size_bytes": 35251
+    },
+    "DUN_Encore_2": {
+      "name": "DUN_Encore_2",
+      "file": "sfx/battle/DUN_Encore_2.ogg",
+      "size_bytes": 19487
+    },
+    "DUN_Energy_Ball": {
+      "name": "DUN_Energy_Ball",
+      "file": "sfx/battle/DUN_Energy_Ball.ogg",
+      "size_bytes": 18886
+    },
+    "DUN_Energy_Ball_2": {
+      "name": "DUN_Energy_Ball_2",
+      "file": "sfx/battle/DUN_Energy_Ball_2.ogg",
+      "size_bytes": 10921
+    },
+    "DUN_Energy_Ball_3": {
+      "name": "DUN_Energy_Ball_3",
+      "file": "sfx/battle/DUN_Energy_Ball_3.ogg",
+      "size_bytes": 11496
+    },
+    "DUN_Equip": {
+      "name": "DUN_Equip",
+      "file": "sfx/battle/DUN_Equip.ogg",
+      "size_bytes": 8430
+    },
+    "DUN_Eruption": {
+      "name": "DUN_Eruption",
+      "file": "sfx/battle/DUN_Eruption.ogg",
+      "size_bytes": 11127
+    },
+    "DUN_Escape_Orb": {
+      "name": "DUN_Escape_Orb",
+      "file": "sfx/battle/DUN_Escape_Orb.ogg",
+      "size_bytes": 16442
+    },
+    "DUN_Evasion_Down": {
+      "name": "DUN_Evasion_Down",
+      "file": "sfx/battle/DUN_Evasion_Down.ogg",
+      "size_bytes": 13756
+    },
+    "DUN_Evasion_Up": {
+      "name": "DUN_Evasion_Up",
+      "file": "sfx/battle/DUN_Evasion_Up.ogg",
+      "size_bytes": 14645
+    },
+    "DUN_Evasion_Up_2": {
+      "name": "DUN_Evasion_Up_2",
+      "file": "sfx/battle/DUN_Evasion_Up_2.ogg",
+      "size_bytes": 14639
+    },
+    "DUN_Explosion": {
+      "name": "DUN_Explosion",
+      "file": "sfx/battle/DUN_Explosion.ogg",
+      "size_bytes": 17868
+    },
+    "DUN_Eye_Drop": {
+      "name": "DUN_Eye_Drop",
+      "file": "sfx/battle/DUN_Eye_Drop.ogg",
+      "size_bytes": 9701
+    },
+    "DUN_Eyedrop": {
+      "name": "DUN_Eyedrop",
+      "file": "sfx/battle/DUN_Eyedrop.ogg",
+      "size_bytes": 11315
+    },
+    "DUN_Fake_Tears": {
+      "name": "DUN_Fake_Tears",
+      "file": "sfx/battle/DUN_Fake_Tears.ogg",
+      "size_bytes": 11456
+    },
+    "DUN_Feather_Dance": {
+      "name": "DUN_Feather_Dance",
+      "file": "sfx/battle/DUN_Feather_Dance.ogg",
+      "size_bytes": 26231
+    },
+    "DUN_Feint": {
+      "name": "DUN_Feint",
+      "file": "sfx/battle/DUN_Feint.ogg",
+      "size_bytes": 11597
+    },
+    "DUN_Feint_2": {
+      "name": "DUN_Feint_2",
+      "file": "sfx/battle/DUN_Feint_2.ogg",
+      "size_bytes": 10972
+    },
+    "DUN_Feint_Attack": {
+      "name": "DUN_Feint_Attack",
+      "file": "sfx/battle/DUN_Feint_Attack.ogg",
+      "size_bytes": 11940
+    },
+    "DUN_Fire_Blast": {
+      "name": "DUN_Fire_Blast",
+      "file": "sfx/battle/DUN_Fire_Blast.ogg",
+      "size_bytes": 10302
+    },
+    "DUN_Fire_Blast_2": {
+      "name": "DUN_Fire_Blast_2",
+      "file": "sfx/battle/DUN_Fire_Blast_2.ogg",
+      "size_bytes": 14371
+    },
+    "DUN_Fire_Spin": {
+      "name": "DUN_Fire_Spin",
+      "file": "sfx/battle/DUN_Fire_Spin.ogg",
+      "size_bytes": 14583
+    },
+    "DUN_Fissure": {
+      "name": "DUN_Fissure",
+      "file": "sfx/battle/DUN_Fissure.ogg",
+      "size_bytes": 8928
+    },
+    "DUN_Flame_Wheel": {
+      "name": "DUN_Flame_Wheel",
+      "file": "sfx/battle/DUN_Flame_Wheel.ogg",
+      "size_bytes": 10417
+    },
+    "DUN_Flamethrower": {
+      "name": "DUN_Flamethrower",
+      "file": "sfx/battle/DUN_Flamethrower.ogg",
+      "size_bytes": 12404
+    },
+    "DUN_Flamethrower_2": {
+      "name": "DUN_Flamethrower_2",
+      "file": "sfx/battle/DUN_Flamethrower_2.ogg",
+      "size_bytes": 12838
+    },
+    "DUN_Flamethrower_3": {
+      "name": "DUN_Flamethrower_3",
+      "file": "sfx/battle/DUN_Flamethrower_3.ogg",
+      "size_bytes": 12896
+    },
+    "DUN_Flare_Blitz": {
+      "name": "DUN_Flare_Blitz",
+      "file": "sfx/battle/DUN_Flare_Blitz.ogg",
+      "size_bytes": 13244
+    },
+    "DUN_Flare_Blitz_2": {
+      "name": "DUN_Flare_Blitz_2",
+      "file": "sfx/battle/DUN_Flare_Blitz_2.ogg",
+      "size_bytes": 16266
+    },
+    "DUN_Flash": {
+      "name": "DUN_Flash",
+      "file": "sfx/battle/DUN_Flash.ogg",
+      "size_bytes": 13569
+    },
+    "DUN_Flash_Cannon": {
+      "name": "DUN_Flash_Cannon",
+      "file": "sfx/battle/DUN_Flash_Cannon.ogg",
+      "size_bytes": 20045
+    },
+    "DUN_Flash_Cannon_2": {
+      "name": "DUN_Flash_Cannon_2",
+      "file": "sfx/battle/DUN_Flash_Cannon_2.ogg",
+      "size_bytes": 11717
+    },
+    "DUN_Flatter": {
+      "name": "DUN_Flatter",
+      "file": "sfx/battle/DUN_Flatter.ogg",
+      "size_bytes": 25233
+    },
+    "DUN_Fly": {
+      "name": "DUN_Fly",
+      "file": "sfx/battle/DUN_Fly.ogg",
+      "size_bytes": 12357
+    },
+    "DUN_Focus_Blast": {
+      "name": "DUN_Focus_Blast",
+      "file": "sfx/battle/DUN_Focus_Blast.ogg",
+      "size_bytes": 11647
+    },
+    "DUN_Focus_Blast_2": {
+      "name": "DUN_Focus_Blast_2",
+      "file": "sfx/battle/DUN_Focus_Blast_2.ogg",
+      "size_bytes": 23516
+    },
+    "DUN_Focus_Blast_3": {
+      "name": "DUN_Focus_Blast_3",
+      "file": "sfx/battle/DUN_Focus_Blast_3.ogg",
+      "size_bytes": 19239
+    },
+    "DUN_Focus_Energy": {
+      "name": "DUN_Focus_Energy",
+      "file": "sfx/battle/DUN_Focus_Energy.ogg",
+      "size_bytes": 12962
+    },
+    "DUN_Foggy": {
+      "name": "DUN_Foggy",
+      "file": "sfx/battle/DUN_Foggy.ogg",
+      "size_bytes": 21595
+    },
+    "DUN_Follow_Me": {
+      "name": "DUN_Follow_Me",
+      "file": "sfx/battle/DUN_Follow_Me.ogg",
+      "size_bytes": 16991
+    },
+    "DUN_Food": {
+      "name": "DUN_Food",
+      "file": "sfx/battle/DUN_Food.ogg",
+      "size_bytes": 7506
+    },
+    "DUN_Force_Palm": {
+      "name": "DUN_Force_Palm",
+      "file": "sfx/battle/DUN_Force_Palm.ogg",
+      "size_bytes": 9421
+    },
+    "DUN_Foresight": {
+      "name": "DUN_Foresight",
+      "file": "sfx/battle/DUN_Foresight.ogg",
+      "size_bytes": 24554
+    },
+    "DUN_Frenzy_Plant": {
+      "name": "DUN_Frenzy_Plant",
+      "file": "sfx/battle/DUN_Frenzy_Plant.ogg",
+      "size_bytes": 11594
+    },
+    "DUN_Fury_Attack": {
+      "name": "DUN_Fury_Attack",
+      "file": "sfx/battle/DUN_Fury_Attack.ogg",
+      "size_bytes": 9572
+    },
+    "DUN_Fury_Cutter": {
+      "name": "DUN_Fury_Cutter",
+      "file": "sfx/battle/DUN_Fury_Cutter.ogg",
+      "size_bytes": 10377
+    },
+    "DUN_Fury_Swipes": {
+      "name": "DUN_Fury_Swipes",
+      "file": "sfx/battle/DUN_Fury_Swipes.ogg",
+      "size_bytes": 7750
+    },
+    "DUN_Gastro_Acid": {
+      "name": "DUN_Gastro_Acid",
+      "file": "sfx/battle/DUN_Gastro_Acid.ogg",
+      "size_bytes": 8518
+    },
+    "DUN_Giga_Impact": {
+      "name": "DUN_Giga_Impact",
+      "file": "sfx/battle/DUN_Giga_Impact.ogg",
+      "size_bytes": 14991
+    },
+    "DUN_Grass_Knot": {
+      "name": "DUN_Grass_Knot",
+      "file": "sfx/battle/DUN_Grass_Knot.ogg",
+      "size_bytes": 15568
+    },
+    "DUN_Grass_Whistle": {
+      "name": "DUN_Grass_Whistle",
+      "file": "sfx/battle/DUN_Grass_Whistle.ogg",
+      "size_bytes": 11618
+    },
+    "DUN_Gravity": {
+      "name": "DUN_Gravity",
+      "file": "sfx/battle/DUN_Gravity.ogg",
+      "size_bytes": 18630
+    },
+    "DUN_Grimy_Trap": {
+      "name": "DUN_Grimy_Trap",
+      "file": "sfx/battle/DUN_Grimy_Trap.ogg",
+      "size_bytes": 12493
+    },
+    "DUN_Growl": {
+      "name": "DUN_Growl",
+      "file": "sfx/battle/DUN_Growl.ogg",
+      "size_bytes": 9301
+    },
+    "DUN_Growth": {
+      "name": "DUN_Growth",
+      "file": "sfx/battle/DUN_Growth.ogg",
+      "size_bytes": 11377
+    },
+    "DUN_Growth_2": {
+      "name": "DUN_Growth_2",
+      "file": "sfx/battle/DUN_Growth_2.ogg",
+      "size_bytes": 10647
+    },
+    "DUN_Grudge": {
+      "name": "DUN_Grudge",
+      "file": "sfx/battle/DUN_Grudge.ogg",
+      "size_bytes": 34005
+    },
+    "DUN_Guillotine": {
+      "name": "DUN_Guillotine",
+      "file": "sfx/battle/DUN_Guillotine.ogg",
+      "size_bytes": 12387
+    },
+    "DUN_Gummi": {
+      "name": "DUN_Gummi",
+      "file": "sfx/battle/DUN_Gummi.ogg",
+      "size_bytes": 7942
+    },
+    "DUN_Gunk_Shot": {
+      "name": "DUN_Gunk_Shot",
+      "file": "sfx/battle/DUN_Gunk_Shot.ogg",
+      "size_bytes": 21642
+    },
+    "DUN_Gunk_Shot_2": {
+      "name": "DUN_Gunk_Shot_2",
+      "file": "sfx/battle/DUN_Gunk_Shot_2.ogg",
+      "size_bytes": 22565
+    },
+    "DUN_Gust_Trap": {
+      "name": "DUN_Gust_Trap",
+      "file": "sfx/battle/DUN_Gust_Trap.ogg",
+      "size_bytes": 19354
+    },
+    "DUN_Gyro_Ball": {
+      "name": "DUN_Gyro_Ball",
+      "file": "sfx/battle/DUN_Gyro_Ball.ogg",
+      "size_bytes": 18315
+    },
+    "DUN_HP_Drain_2": {
+      "name": "DUN_HP_Drain_2",
+      "file": "sfx/battle/DUN_HP_Drain_2.ogg",
+      "size_bytes": 12669
+    },
+    "DUN_Hail": {
+      "name": "DUN_Hail",
+      "file": "sfx/battle/DUN_Hail.ogg",
+      "size_bytes": 40914
+    },
+    "DUN_Hammer_Arm": {
+      "name": "DUN_Hammer_Arm",
+      "file": "sfx/battle/DUN_Hammer_Arm.ogg",
+      "size_bytes": 12120
+    },
+    "DUN_Harden": {
+      "name": "DUN_Harden",
+      "file": "sfx/battle/DUN_Harden.ogg",
+      "size_bytes": 7299
+    },
+    "DUN_Haze": {
+      "name": "DUN_Haze",
+      "file": "sfx/battle/DUN_Haze.ogg",
+      "size_bytes": 20068
+    },
+    "DUN_Head_Smash": {
+      "name": "DUN_Head_Smash",
+      "file": "sfx/battle/DUN_Head_Smash.ogg",
+      "size_bytes": 11305
+    },
+    "DUN_Heal": {
+      "name": "DUN_Heal",
+      "file": "sfx/battle/DUN_Heal.ogg",
+      "size_bytes": 19477
+    },
+    "DUN_Heal_Bell": {
+      "name": "DUN_Heal_Bell",
+      "file": "sfx/battle/DUN_Heal_Bell.ogg",
+      "size_bytes": 27343
+    },
+    "DUN_Heal_Block": {
+      "name": "DUN_Heal_Block",
+      "file": "sfx/battle/DUN_Heal_Block.ogg",
+      "size_bytes": 17883
+    },
+    "DUN_Heal_Block_2": {
+      "name": "DUN_Heal_Block_2",
+      "file": "sfx/battle/DUN_Heal_Block_2.ogg",
+      "size_bytes": 21602
+    },
+    "DUN_Healing_Wish": {
+      "name": "DUN_Healing_Wish",
+      "file": "sfx/battle/DUN_Healing_Wish.ogg",
+      "size_bytes": 33314
+    },
+    "DUN_Healing_Wish_2": {
+      "name": "DUN_Healing_Wish_2",
+      "file": "sfx/battle/DUN_Healing_Wish_2.ogg",
+      "size_bytes": 13671
+    },
+    "DUN_Heart_Swap": {
+      "name": "DUN_Heart_Swap",
+      "file": "sfx/battle/DUN_Heart_Swap.ogg",
+      "size_bytes": 23044
+    },
+    "DUN_Heat_Wave": {
+      "name": "DUN_Heat_Wave",
+      "file": "sfx/battle/DUN_Heat_Wave.ogg",
+      "size_bytes": 17976
+    },
+    "DUN_Helping_Hand": {
+      "name": "DUN_Helping_Hand",
+      "file": "sfx/battle/DUN_Helping_Hand.ogg",
+      "size_bytes": 20626
+    },
+    "DUN_Hidden_Power": {
+      "name": "DUN_Hidden_Power",
+      "file": "sfx/battle/DUN_Hidden_Power.ogg",
+      "size_bytes": 14217
+    },
+    "DUN_Hit_Immune": {
+      "name": "DUN_Hit_Immune",
+      "file": "sfx/battle/DUN_Hit_Immune.ogg",
+      "size_bytes": 7068
+    },
+    "DUN_Hit_NVE": {
+      "name": "DUN_Hit_NVE",
+      "file": "sfx/battle/DUN_Hit_NVE.ogg",
+      "size_bytes": 7266
+    },
+    "DUN_Hit_Neutral": {
+      "name": "DUN_Hit_Neutral",
+      "file": "sfx/battle/DUN_Hit_Neutral.ogg",
+      "size_bytes": 7082
+    },
+    "DUN_Hit_Super_Effective": {
+      "name": "DUN_Hit_Super_Effective",
+      "file": "sfx/battle/DUN_Hit_Super_Effective.ogg",
+      "size_bytes": 8336
+    },
+    "DUN_Howling_Wind": {
+      "name": "DUN_Howling_Wind",
+      "file": "sfx/battle/DUN_Howling_Wind.ogg",
+      "size_bytes": 52360
+    },
+    "DUN_Hunger": {
+      "name": "DUN_Hunger",
+      "file": "sfx/battle/DUN_Hunger.ogg",
+      "size_bytes": 10540
+    },
+    "DUN_Hurl": {
+      "name": "DUN_Hurl",
+      "file": "sfx/battle/DUN_Hurl.ogg",
+      "size_bytes": 9062
+    },
+    "DUN_Hurl_2": {
+      "name": "DUN_Hurl_2",
+      "file": "sfx/battle/DUN_Hurl_2.ogg",
+      "size_bytes": 7961
+    },
+    "DUN_Hydro_Pump": {
+      "name": "DUN_Hydro_Pump",
+      "file": "sfx/battle/DUN_Hydro_Pump.ogg",
+      "size_bytes": 9910
+    },
+    "DUN_Hyper_Beam": {
+      "name": "DUN_Hyper_Beam",
+      "file": "sfx/battle/DUN_Hyper_Beam.ogg",
+      "size_bytes": 16206
+    },
+    "DUN_Hyper_Voice": {
+      "name": "DUN_Hyper_Voice",
+      "file": "sfx/battle/DUN_Hyper_Voice.ogg",
+      "size_bytes": 16991
+    },
+    "DUN_Ice_Ball": {
+      "name": "DUN_Ice_Ball",
+      "file": "sfx/battle/DUN_Ice_Ball.ogg",
+      "size_bytes": 8327
+    },
+    "DUN_Ice_Ball_2": {
+      "name": "DUN_Ice_Ball_2",
+      "file": "sfx/battle/DUN_Ice_Ball_2.ogg",
+      "size_bytes": 13409
+    },
+    "DUN_Ice_Beam": {
+      "name": "DUN_Ice_Beam",
+      "file": "sfx/battle/DUN_Ice_Beam.ogg",
+      "size_bytes": 15089
+    },
+    "DUN_Ice_Beam_2": {
+      "name": "DUN_Ice_Beam_2",
+      "file": "sfx/battle/DUN_Ice_Beam_2.ogg",
+      "size_bytes": 11461
+    },
+    "DUN_Ice_Fang": {
+      "name": "DUN_Ice_Fang",
+      "file": "sfx/battle/DUN_Ice_Fang.ogg",
+      "size_bytes": 14981
+    },
+    "DUN_Ice_Shard": {
+      "name": "DUN_Ice_Shard",
+      "file": "sfx/battle/DUN_Ice_Shard.ogg",
+      "size_bytes": 16206
+    },
+    "DUN_Ice_Shard_2": {
+      "name": "DUN_Ice_Shard_2",
+      "file": "sfx/battle/DUN_Ice_Shard_2.ogg",
+      "size_bytes": 14455
+    },
+    "DUN_Icicle_Spear": {
+      "name": "DUN_Icicle_Spear",
+      "file": "sfx/battle/DUN_Icicle_Spear.ogg",
+      "size_bytes": 9044
+    },
+    "DUN_Icy_Wind": {
+      "name": "DUN_Icy_Wind",
+      "file": "sfx/battle/DUN_Icy_Wind.ogg",
+      "size_bytes": 11254
+    },
+    "DUN_Identify": {
+      "name": "DUN_Identify",
+      "file": "sfx/battle/DUN_Identify.ogg",
+      "size_bytes": 9344
+    },
+    "DUN_Identify_2": {
+      "name": "DUN_Identify_2",
+      "file": "sfx/battle/DUN_Identify_2.ogg",
+      "size_bytes": 12661
+    },
+    "DUN_In_Between": {
+      "name": "DUN_In_Between",
+      "file": "sfx/battle/DUN_In_Between.ogg",
+      "size_bytes": 9952
+    },
+    "DUN_In_Between_2": {
+      "name": "DUN_In_Between_2",
+      "file": "sfx/battle/DUN_In_Between_2.ogg",
+      "size_bytes": 9155
+    },
+    "DUN_Ingrain": {
+      "name": "DUN_Ingrain",
+      "file": "sfx/battle/DUN_Ingrain.ogg",
+      "size_bytes": 15078
+    },
+    "DUN_Invisible": {
+      "name": "DUN_Invisible",
+      "file": "sfx/battle/DUN_Invisible.ogg",
+      "size_bytes": 14493
+    },
+    "DUN_Invisible_2": {
+      "name": "DUN_Invisible_2",
+      "file": "sfx/battle/DUN_Invisible_2.ogg",
+      "size_bytes": 14517
+    },
+    "DUN_Invisible_3": {
+      "name": "DUN_Invisible_3",
+      "file": "sfx/battle/DUN_Invisible_3.ogg",
+      "size_bytes": 14773
+    },
+    "DUN_Iron_Head": {
+      "name": "DUN_Iron_Head",
+      "file": "sfx/battle/DUN_Iron_Head.ogg",
+      "size_bytes": 13553
+    },
+    "DUN_Judgment": {
+      "name": "DUN_Judgment",
+      "file": "sfx/battle/DUN_Judgment.ogg",
+      "size_bytes": 20261
+    },
+    "DUN_Karate_Chop": {
+      "name": "DUN_Karate_Chop",
+      "file": "sfx/battle/DUN_Karate_Chop.ogg",
+      "size_bytes": 8550
+    },
+    "DUN_Kinesis": {
+      "name": "DUN_Kinesis",
+      "file": "sfx/battle/DUN_Kinesis.ogg",
+      "size_bytes": 12321
+    },
+    "DUN_Knock_Off": {
+      "name": "DUN_Knock_Off",
+      "file": "sfx/battle/DUN_Knock_Off.ogg",
+      "size_bytes": 7561
+    },
+    "DUN_Last_Resort": {
+      "name": "DUN_Last_Resort",
+      "file": "sfx/battle/DUN_Last_Resort.ogg",
+      "size_bytes": 16969
+    },
+    "DUN_Lava_Plume": {
+      "name": "DUN_Lava_Plume",
+      "file": "sfx/battle/DUN_Lava_Plume.ogg",
+      "size_bytes": 14189
+    },
+    "DUN_Leader_Change": {
+      "name": "DUN_Leader_Change",
+      "file": "sfx/battle/DUN_Leader_Change.ogg",
+      "size_bytes": 7886
+    },
+    "DUN_Leader_Change_2": {
+      "name": "DUN_Leader_Change_2",
+      "file": "sfx/battle/DUN_Leader_Change_2.ogg",
+      "size_bytes": 7882
+    },
+    "DUN_Leaf_Blade": {
+      "name": "DUN_Leaf_Blade",
+      "file": "sfx/battle/DUN_Leaf_Blade.ogg",
+      "size_bytes": 17888
+    },
+    "DUN_Leaf_Storm": {
+      "name": "DUN_Leaf_Storm",
+      "file": "sfx/battle/DUN_Leaf_Storm.ogg",
+      "size_bytes": 16623
+    },
+    "DUN_Leaf_Storm_2": {
+      "name": "DUN_Leaf_Storm_2",
+      "file": "sfx/battle/DUN_Leaf_Storm_2.ogg",
+      "size_bytes": 11883
+    },
+    "DUN_Leaf_Storm_3": {
+      "name": "DUN_Leaf_Storm_3",
+      "file": "sfx/battle/DUN_Leaf_Storm_3.ogg",
+      "size_bytes": 28317
+    },
+    "DUN_Leech_Life": {
+      "name": "DUN_Leech_Life",
+      "file": "sfx/battle/DUN_Leech_Life.ogg",
+      "size_bytes": 13322
+    },
+    "DUN_Leech_Seed": {
+      "name": "DUN_Leech_Seed",
+      "file": "sfx/battle/DUN_Leech_Seed.ogg",
+      "size_bytes": 5880
+    },
+    "DUN_Leech_Seed_2": {
+      "name": "DUN_Leech_Seed_2",
+      "file": "sfx/battle/DUN_Leech_Seed_2.ogg",
+      "size_bytes": 13328
+    },
+    "DUN_Leer": {
+      "name": "DUN_Leer",
+      "file": "sfx/battle/DUN_Leer.ogg",
+      "size_bytes": 13784
+    },
+    "DUN_Leer_2": {
+      "name": "DUN_Leer_2",
+      "file": "sfx/battle/DUN_Leer_2.ogg",
+      "size_bytes": 13862
+    },
+    "DUN_Light_Screen": {
+      "name": "DUN_Light_Screen",
+      "file": "sfx/battle/DUN_Light_Screen.ogg",
+      "size_bytes": 10650
+    },
+    "DUN_Light_Screen_2": {
+      "name": "DUN_Light_Screen_2",
+      "file": "sfx/battle/DUN_Light_Screen_2.ogg",
+      "size_bytes": 11038
+    },
+    "DUN_Lightning_Rod": {
+      "name": "DUN_Lightning_Rod",
+      "file": "sfx/battle/DUN_Lightning_Rod.ogg",
+      "size_bytes": 12065
+    },
+    "DUN_Lock-On": {
+      "name": "DUN_Lock-On",
+      "file": "sfx/battle/DUN_Lock-On.ogg",
+      "size_bytes": 11155
+    },
+    "DUN_Lovely_Kiss": {
+      "name": "DUN_Lovely_Kiss",
+      "file": "sfx/battle/DUN_Lovely_Kiss.ogg",
+      "size_bytes": 17995
+    },
+    "DUN_Luminous_Orb": {
+      "name": "DUN_Luminous_Orb",
+      "file": "sfx/battle/DUN_Luminous_Orb.ogg",
+      "size_bytes": 13177
+    },
+    "DUN_Lunar_Dance": {
+      "name": "DUN_Lunar_Dance",
+      "file": "sfx/battle/DUN_Lunar_Dance.ogg",
+      "size_bytes": 18531
+    },
+    "DUN_Lunar_Dance_2": {
+      "name": "DUN_Lunar_Dance_2",
+      "file": "sfx/battle/DUN_Lunar_Dance_2.ogg",
+      "size_bytes": 16877
+    },
+    "DUN_Magical_Leaf": {
+      "name": "DUN_Magical_Leaf",
+      "file": "sfx/battle/DUN_Magical_Leaf.ogg",
+      "size_bytes": 13167
+    },
+    "DUN_Magma_Storm": {
+      "name": "DUN_Magma_Storm",
+      "file": "sfx/battle/DUN_Magma_Storm.ogg",
+      "size_bytes": 16840
+    },
+    "DUN_Magnet_Bomb": {
+      "name": "DUN_Magnet_Bomb",
+      "file": "sfx/battle/DUN_Magnet_Bomb.ogg",
+      "size_bytes": 13775
+    },
+    "DUN_Magnet_Rise": {
+      "name": "DUN_Magnet_Rise",
+      "file": "sfx/battle/DUN_Magnet_Rise.ogg",
+      "size_bytes": 17642
+    },
+    "DUN_Me_First": {
+      "name": "DUN_Me_First",
+      "file": "sfx/battle/DUN_Me_First.ogg",
+      "size_bytes": 12967
+    },
+    "DUN_Me_First_2": {
+      "name": "DUN_Me_First_2",
+      "file": "sfx/battle/DUN_Me_First_2.ogg",
+      "size_bytes": 16005
+    },
+    "DUN_Mean_Look": {
+      "name": "DUN_Mean_Look",
+      "file": "sfx/battle/DUN_Mean_Look.ogg",
+      "size_bytes": 17935
+    },
+    "DUN_Mega_Drain_3": {
+      "name": "DUN_Mega_Drain_3",
+      "file": "sfx/battle/DUN_Mega_Drain_3.ogg",
+      "size_bytes": 11567
+    },
+    "DUN_Mega_Kick": {
+      "name": "DUN_Mega_Kick",
+      "file": "sfx/battle/DUN_Mega_Kick.ogg",
+      "size_bytes": 8611
+    },
+    "DUN_Metal_Burst": {
+      "name": "DUN_Metal_Burst",
+      "file": "sfx/battle/DUN_Metal_Burst.ogg",
+      "size_bytes": 17218
+    },
+    "DUN_Metal_Burst_2": {
+      "name": "DUN_Metal_Burst_2",
+      "file": "sfx/battle/DUN_Metal_Burst_2.ogg",
+      "size_bytes": 11043
+    },
+    "DUN_Metal_Sound": {
+      "name": "DUN_Metal_Sound",
+      "file": "sfx/battle/DUN_Metal_Sound.ogg",
+      "size_bytes": 14754
+    },
+    "DUN_Meteor_Mash": {
+      "name": "DUN_Meteor_Mash",
+      "file": "sfx/battle/DUN_Meteor_Mash.ogg",
+      "size_bytes": 9094
+    },
+    "DUN_Metronome": {
+      "name": "DUN_Metronome",
+      "file": "sfx/battle/DUN_Metronome.ogg",
+      "size_bytes": 15347
+    },
+    "DUN_Milk_Drink": {
+      "name": "DUN_Milk_Drink",
+      "file": "sfx/battle/DUN_Milk_Drink.ogg",
+      "size_bytes": 18566
+    },
+    "DUN_Mind_Reader": {
+      "name": "DUN_Mind_Reader",
+      "file": "sfx/battle/DUN_Mind_Reader.ogg",
+      "size_bytes": 14581
+    },
+    "DUN_Miracle_Eye": {
+      "name": "DUN_Miracle_Eye",
+      "file": "sfx/battle/DUN_Miracle_Eye.ogg",
+      "size_bytes": 15692
+    },
+    "DUN_Mirror_Shot": {
+      "name": "DUN_Mirror_Shot",
+      "file": "sfx/battle/DUN_Mirror_Shot.ogg",
+      "size_bytes": 22893
+    },
+    "DUN_Mirror_Shot_2": {
+      "name": "DUN_Mirror_Shot_2",
+      "file": "sfx/battle/DUN_Mirror_Shot_2.ogg",
+      "size_bytes": 14935
+    },
+    "DUN_Miss": {
+      "name": "DUN_Miss",
+      "file": "sfx/battle/DUN_Miss.ogg",
+      "size_bytes": 7984
+    },
+    "DUN_Miss_2": {
+      "name": "DUN_Miss_2",
+      "file": "sfx/battle/DUN_Miss_2.ogg",
+      "size_bytes": 8002
+    },
+    "DUN_Mist": {
+      "name": "DUN_Mist",
+      "file": "sfx/battle/DUN_Mist.ogg",
+      "size_bytes": 14246
+    },
+    "DUN_Money": {
+      "name": "DUN_Money",
+      "file": "sfx/battle/DUN_Money.ogg",
+      "size_bytes": 7781
+    },
+    "DUN_Moonlight": {
+      "name": "DUN_Moonlight",
+      "file": "sfx/battle/DUN_Moonlight.ogg",
+      "size_bytes": 15329
+    },
+    "DUN_Morning_Sun": {
+      "name": "DUN_Morning_Sun",
+      "file": "sfx/battle/DUN_Morning_Sun.ogg",
+      "size_bytes": 13517
+    },
+    "DUN_Move_Start": {
+      "name": "DUN_Move_Start",
+      "file": "sfx/battle/DUN_Move_Start.ogg",
+      "size_bytes": 8191
+    },
+    "DUN_Mud_Bomb": {
+      "name": "DUN_Mud_Bomb",
+      "file": "sfx/battle/DUN_Mud_Bomb.ogg",
+      "size_bytes": 13937
+    },
+    "DUN_Mud_Sport": {
+      "name": "DUN_Mud_Sport",
+      "file": "sfx/battle/DUN_Mud_Sport.ogg",
+      "size_bytes": 11937
+    },
+    "DUN_Mud_Sport_2": {
+      "name": "DUN_Mud_Sport_2",
+      "file": "sfx/battle/DUN_Mud_Sport_2.ogg",
+      "size_bytes": 13516
+    },
+    "DUN_Mud_Trap": {
+      "name": "DUN_Mud_Trap",
+      "file": "sfx/battle/DUN_Mud_Trap.ogg",
+      "size_bytes": 12459
+    },
+    "DUN_Nasty_Plot": {
+      "name": "DUN_Nasty_Plot",
+      "file": "sfx/battle/DUN_Nasty_Plot.ogg",
+      "size_bytes": 23882
+    },
+    "DUN_Nasty_Plot_Start": {
+      "name": "DUN_Nasty_Plot_Start",
+      "file": "sfx/battle/DUN_Nasty_Plot_Start.ogg",
+      "size_bytes": 19360
+    },
+    "DUN_Natural_Gift": {
+      "name": "DUN_Natural_Gift",
+      "file": "sfx/battle/DUN_Natural_Gift.ogg",
+      "size_bytes": 24088
+    },
+    "DUN_Night_Shade": {
+      "name": "DUN_Night_Shade",
+      "file": "sfx/battle/DUN_Night_Shade.ogg",
+      "size_bytes": 13049
+    },
+    "DUN_Night_Shade_2": {
+      "name": "DUN_Night_Shade_2",
+      "file": "sfx/battle/DUN_Night_Shade_2.ogg",
+      "size_bytes": 10730
+    },
+    "DUN_Night_Shade_3": {
+      "name": "DUN_Night_Shade_3",
+      "file": "sfx/battle/DUN_Night_Shade_3.ogg",
+      "size_bytes": 15587
+    },
+    "DUN_Night_Slash": {
+      "name": "DUN_Night_Slash",
+      "file": "sfx/battle/DUN_Night_Slash.ogg",
+      "size_bytes": 18364
+    },
+    "DUN_Nightmare": {
+      "name": "DUN_Nightmare",
+      "file": "sfx/battle/DUN_Nightmare.ogg",
+      "size_bytes": 14084
+    },
+    "DUN_Octazooka": {
+      "name": "DUN_Octazooka",
+      "file": "sfx/battle/DUN_Octazooka.ogg",
+      "size_bytes": 7985
+    },
+    "DUN_Ominous_Wind": {
+      "name": "DUN_Ominous_Wind",
+      "file": "sfx/battle/DUN_Ominous_Wind.ogg",
+      "size_bytes": 22972
+    },
+    "DUN_One_Room_Orb": {
+      "name": "DUN_One_Room_Orb",
+      "file": "sfx/battle/DUN_One_Room_Orb.ogg",
+      "size_bytes": 22991
+    },
+    "DUN_Open_Chamber": {
+      "name": "DUN_Open_Chamber",
+      "file": "sfx/battle/DUN_Open_Chamber.ogg",
+      "size_bytes": 22911
+    },
+    "DUN_Overheat": {
+      "name": "DUN_Overheat",
+      "file": "sfx/battle/DUN_Overheat.ogg",
+      "size_bytes": 15706
+    },
+    "DUN_Overheat_2": {
+      "name": "DUN_Overheat_2",
+      "file": "sfx/battle/DUN_Overheat_2.ogg",
+      "size_bytes": 16394
+    },
+    "DUN_PP_Down": {
+      "name": "DUN_PP_Down",
+      "file": "sfx/battle/DUN_PP_Down.ogg",
+      "size_bytes": 14243
+    },
+    "DUN_PP_Up": {
+      "name": "DUN_PP_Up",
+      "file": "sfx/battle/DUN_PP_Up.ogg",
+      "size_bytes": 10295
+    },
+    "DUN_Paralyzed": {
+      "name": "DUN_Paralyzed",
+      "file": "sfx/battle/DUN_Paralyzed.ogg",
+      "size_bytes": 10086
+    },
+    "DUN_Payback": {
+      "name": "DUN_Payback",
+      "file": "sfx/battle/DUN_Payback.ogg",
+      "size_bytes": 15341
+    },
+    "DUN_Payback_2": {
+      "name": "DUN_Payback_2",
+      "file": "sfx/battle/DUN_Payback_2.ogg",
+      "size_bytes": 13396
+    },
+    "DUN_Peck": {
+      "name": "DUN_Peck",
+      "file": "sfx/battle/DUN_Peck.ogg",
+      "size_bytes": 9712
+    },
+    "DUN_Perish_Song": {
+      "name": "DUN_Perish_Song",
+      "file": "sfx/battle/DUN_Perish_Song.ogg",
+      "size_bytes": 13886
+    },
+    "DUN_Perish_Song_2": {
+      "name": "DUN_Perish_Song_2",
+      "file": "sfx/battle/DUN_Perish_Song_2.ogg",
+      "size_bytes": 13745
+    },
+    "DUN_Petal_Dance": {
+      "name": "DUN_Petal_Dance",
+      "file": "sfx/battle/DUN_Petal_Dance.ogg",
+      "size_bytes": 23084
+    },
+    "DUN_Petrify_Orb": {
+      "name": "DUN_Petrify_Orb",
+      "file": "sfx/battle/DUN_Petrify_Orb.ogg",
+      "size_bytes": 11402
+    },
+    "DUN_Pick_Up": {
+      "name": "DUN_Pick_Up",
+      "file": "sfx/battle/DUN_Pick_Up.ogg",
+      "size_bytes": 9218
+    },
+    "DUN_Pick_Up_Foe": {
+      "name": "DUN_Pick_Up_Foe",
+      "file": "sfx/battle/DUN_Pick_Up_Foe.ogg",
+      "size_bytes": 10686
+    },
+    "DUN_Pitfall_Trap": {
+      "name": "DUN_Pitfall_Trap",
+      "file": "sfx/battle/DUN_Pitfall_Trap.ogg",
+      "size_bytes": 15904
+    },
+    "DUN_Pluck": {
+      "name": "DUN_Pluck",
+      "file": "sfx/battle/DUN_Pluck.ogg",
+      "size_bytes": 10982
+    },
+    "DUN_Poison_Jab": {
+      "name": "DUN_Poison_Jab",
+      "file": "sfx/battle/DUN_Poison_Jab.ogg",
+      "size_bytes": 13967
+    },
+    "DUN_Poison_Trap": {
+      "name": "DUN_Poison_Trap",
+      "file": "sfx/battle/DUN_Poison_Trap.ogg",
+      "size_bytes": 9404
+    },
+    "DUN_Pokemon_Trap": {
+      "name": "DUN_Pokemon_Trap",
+      "file": "sfx/battle/DUN_Pokemon_Trap.ogg",
+      "size_bytes": 11834
+    },
+    "DUN_Pound": {
+      "name": "DUN_Pound",
+      "file": "sfx/battle/DUN_Pound.ogg",
+      "size_bytes": 6990
+    },
+    "DUN_Power_Gem": {
+      "name": "DUN_Power_Gem",
+      "file": "sfx/battle/DUN_Power_Gem.ogg",
+      "size_bytes": 11179
+    },
+    "DUN_Power_Gem_2": {
+      "name": "DUN_Power_Gem_2",
+      "file": "sfx/battle/DUN_Power_Gem_2.ogg",
+      "size_bytes": 11092
+    },
+    "DUN_Power_Swap": {
+      "name": "DUN_Power_Swap",
+      "file": "sfx/battle/DUN_Power_Swap.ogg",
+      "size_bytes": 13037
+    },
+    "DUN_Power_Trick": {
+      "name": "DUN_Power_Trick",
+      "file": "sfx/battle/DUN_Power_Trick.ogg",
+      "size_bytes": 18784
+    },
+    "DUN_Power_Whip": {
+      "name": "DUN_Power_Whip",
+      "file": "sfx/battle/DUN_Power_Whip.ogg",
+      "size_bytes": 15717
+    },
+    "DUN_Protect": {
+      "name": "DUN_Protect",
+      "file": "sfx/battle/DUN_Protect.ogg",
+      "size_bytes": 13841
+    },
+    "DUN_Psybeam": {
+      "name": "DUN_Psybeam",
+      "file": "sfx/battle/DUN_Psybeam.ogg",
+      "size_bytes": 14799
+    },
+    "DUN_Psych_Up": {
+      "name": "DUN_Psych_Up",
+      "file": "sfx/battle/DUN_Psych_Up.ogg",
+      "size_bytes": 13617
+    },
+    "DUN_Psycho_Boost": {
+      "name": "DUN_Psycho_Boost",
+      "file": "sfx/battle/DUN_Psycho_Boost.ogg",
+      "size_bytes": 9185
+    },
+    "DUN_Psycho_Shift": {
+      "name": "DUN_Psycho_Shift",
+      "file": "sfx/battle/DUN_Psycho_Shift.ogg",
+      "size_bytes": 21486
+    },
+    "DUN_Psycho_Shift_2": {
+      "name": "DUN_Psycho_Shift_2",
+      "file": "sfx/battle/DUN_Psycho_Shift_2.ogg",
+      "size_bytes": 20500
+    },
+    "DUN_Punch": {
+      "name": "DUN_Punch",
+      "file": "sfx/battle/DUN_Punch.ogg",
+      "size_bytes": 6885
+    },
+    "DUN_Punishment": {
+      "name": "DUN_Punishment",
+      "file": "sfx/battle/DUN_Punishment.ogg",
+      "size_bytes": 7264
+    },
+    "DUN_Radar_Orb": {
+      "name": "DUN_Radar_Orb",
+      "file": "sfx/battle/DUN_Radar_Orb.ogg",
+      "size_bytes": 10960
+    },
+    "DUN_Rage": {
+      "name": "DUN_Rage",
+      "file": "sfx/battle/DUN_Rage.ogg",
+      "size_bytes": 10019
+    },
+    "DUN_Rain_Dance": {
+      "name": "DUN_Rain_Dance",
+      "file": "sfx/battle/DUN_Rain_Dance.ogg",
+      "size_bytes": 31264
+    },
+    "DUN_Razor_Leaf": {
+      "name": "DUN_Razor_Leaf",
+      "file": "sfx/battle/DUN_Razor_Leaf.ogg",
+      "size_bytes": 15943
+    },
+    "DUN_Rest": {
+      "name": "DUN_Rest",
+      "file": "sfx/battle/DUN_Rest.ogg",
+      "size_bytes": 12796
+    },
+    "DUN_Revenge": {
+      "name": "DUN_Revenge",
+      "file": "sfx/battle/DUN_Revenge.ogg",
+      "size_bytes": 7905
+    },
+    "DUN_Reversal": {
+      "name": "DUN_Reversal",
+      "file": "sfx/battle/DUN_Reversal.ogg",
+      "size_bytes": 13201
+    },
+    "DUN_Roar_of_Time": {
+      "name": "DUN_Roar_of_Time",
+      "file": "sfx/battle/DUN_Roar_of_Time.ogg",
+      "size_bytes": 23401
+    },
+    "DUN_Roar_of_Time_2": {
+      "name": "DUN_Roar_of_Time_2",
+      "file": "sfx/battle/DUN_Roar_of_Time_2.ogg",
+      "size_bytes": 13317
+    },
+    "DUN_Rock_Climb": {
+      "name": "DUN_Rock_Climb",
+      "file": "sfx/battle/DUN_Rock_Climb.ogg",
+      "size_bytes": 13755
+    },
+    "DUN_Rock_Climb_2": {
+      "name": "DUN_Rock_Climb_2",
+      "file": "sfx/battle/DUN_Rock_Climb_2.ogg",
+      "size_bytes": 17676
+    },
+    "DUN_Rock_Polish": {
+      "name": "DUN_Rock_Polish",
+      "file": "sfx/battle/DUN_Rock_Polish.ogg",
+      "size_bytes": 22957
+    },
+    "DUN_Rock_Slide": {
+      "name": "DUN_Rock_Slide",
+      "file": "sfx/battle/DUN_Rock_Slide.ogg",
+      "size_bytes": 18103
+    },
+    "DUN_Rock_Smash": {
+      "name": "DUN_Rock_Smash",
+      "file": "sfx/battle/DUN_Rock_Smash.ogg",
+      "size_bytes": 9453
+    },
+    "DUN_Rock_Throw": {
+      "name": "DUN_Rock_Throw",
+      "file": "sfx/battle/DUN_Rock_Throw.ogg",
+      "size_bytes": 15391
+    },
+    "DUN_Rock_Tomb": {
+      "name": "DUN_Rock_Tomb",
+      "file": "sfx/battle/DUN_Rock_Tomb.ogg",
+      "size_bytes": 12832
+    },
+    "DUN_Rock_Wrecker": {
+      "name": "DUN_Rock_Wrecker",
+      "file": "sfx/battle/DUN_Rock_Wrecker.ogg",
+      "size_bytes": 13557
+    },
+    "DUN_Rollcall_Orb": {
+      "name": "DUN_Rollcall_Orb",
+      "file": "sfx/battle/DUN_Rollcall_Orb.ogg",
+      "size_bytes": 24313
+    },
+    "DUN_Rollout": {
+      "name": "DUN_Rollout",
+      "file": "sfx/battle/DUN_Rollout.ogg",
+      "size_bytes": 7471
+    },
+    "DUN_Roost": {
+      "name": "DUN_Roost",
+      "file": "sfx/battle/DUN_Roost.ogg",
+      "size_bytes": 23210
+    },
+    "DUN_Sacred_Fire": {
+      "name": "DUN_Sacred_Fire",
+      "file": "sfx/battle/DUN_Sacred_Fire.ogg",
+      "size_bytes": 11788
+    },
+    "DUN_Sacred_Fire_2": {
+      "name": "DUN_Sacred_Fire_2",
+      "file": "sfx/battle/DUN_Sacred_Fire_2.ogg",
+      "size_bytes": 12770
+    },
+    "DUN_Safeguard": {
+      "name": "DUN_Safeguard",
+      "file": "sfx/battle/DUN_Safeguard.ogg",
+      "size_bytes": 13720
+    },
+    "DUN_Sand_Tomb": {
+      "name": "DUN_Sand_Tomb",
+      "file": "sfx/battle/DUN_Sand_Tomb.ogg",
+      "size_bytes": 14055
+    },
+    "DUN_Sandstorm": {
+      "name": "DUN_Sandstorm",
+      "file": "sfx/battle/DUN_Sandstorm.ogg",
+      "size_bytes": 18276
+    },
+    "DUN_Scratch": {
+      "name": "DUN_Scratch",
+      "file": "sfx/battle/DUN_Scratch.ogg",
+      "size_bytes": 5727
+    },
+    "DUN_Screech": {
+      "name": "DUN_Screech",
+      "file": "sfx/battle/DUN_Screech.ogg",
+      "size_bytes": 14033
+    },
+    "DUN_Screen_Hit": {
+      "name": "DUN_Screen_Hit",
+      "file": "sfx/battle/DUN_Screen_Hit.ogg",
+      "size_bytes": 6275
+    },
+    "DUN_Sealed": {
+      "name": "DUN_Sealed",
+      "file": "sfx/battle/DUN_Sealed.ogg",
+      "size_bytes": 19623
+    },
+    "DUN_Secret_Power": {
+      "name": "DUN_Secret_Power",
+      "file": "sfx/battle/DUN_Secret_Power.ogg",
+      "size_bytes": 12873
+    },
+    "DUN_Seed": {
+      "name": "DUN_Seed",
+      "file": "sfx/battle/DUN_Seed.ogg",
+      "size_bytes": 8167
+    },
+    "DUN_Seed_Bomb": {
+      "name": "DUN_Seed_Bomb",
+      "file": "sfx/battle/DUN_Seed_Bomb.ogg",
+      "size_bytes": 13081
+    },
+    "DUN_Seed_Flare": {
+      "name": "DUN_Seed_Flare",
+      "file": "sfx/battle/DUN_Seed_Flare.ogg",
+      "size_bytes": 16424
+    },
+    "DUN_Seismic_Toss": {
+      "name": "DUN_Seismic_Toss",
+      "file": "sfx/battle/DUN_Seismic_Toss.ogg",
+      "size_bytes": 22170
+    },
+    "DUN_Self-Destruct": {
+      "name": "DUN_Self-Destruct",
+      "file": "sfx/battle/DUN_Self-Destruct.ogg",
+      "size_bytes": 15664
+    },
+    "DUN_Send_Home": {
+      "name": "DUN_Send_Home",
+      "file": "sfx/battle/DUN_Send_Home.ogg",
+      "size_bytes": 11378
+    },
+    "DUN_Shadow_Ball": {
+      "name": "DUN_Shadow_Ball",
+      "file": "sfx/battle/DUN_Shadow_Ball.ogg",
+      "size_bytes": 11985
+    },
+    "DUN_Shadow_Force": {
+      "name": "DUN_Shadow_Force",
+      "file": "sfx/battle/DUN_Shadow_Force.ogg",
+      "size_bytes": 16037
+    },
+    "DUN_Shadow_Sneak": {
+      "name": "DUN_Shadow_Sneak",
+      "file": "sfx/battle/DUN_Shadow_Sneak.ogg",
+      "size_bytes": 12455
+    },
+    "DUN_Sharpen": {
+      "name": "DUN_Sharpen",
+      "file": "sfx/battle/DUN_Sharpen.ogg",
+      "size_bytes": 19107
+    },
+    "DUN_Shock_Wave": {
+      "name": "DUN_Shock_Wave",
+      "file": "sfx/battle/DUN_Shock_Wave.ogg",
+      "size_bytes": 15819
+    },
+    "DUN_Shock_Wave_2": {
+      "name": "DUN_Shock_Wave_2",
+      "file": "sfx/battle/DUN_Shock_Wave_2.ogg",
+      "size_bytes": 9149
+    },
+    "DUN_Signal_Beam": {
+      "name": "DUN_Signal_Beam",
+      "file": "sfx/battle/DUN_Signal_Beam.ogg",
+      "size_bytes": 12630
+    },
+    "DUN_Silver_Wind": {
+      "name": "DUN_Silver_Wind",
+      "file": "sfx/battle/DUN_Silver_Wind.ogg",
+      "size_bytes": 22623
+    },
+    "DUN_Sing": {
+      "name": "DUN_Sing",
+      "file": "sfx/battle/DUN_Sing.ogg",
+      "size_bytes": 15980
+    },
+    "DUN_Sketch": {
+      "name": "DUN_Sketch",
+      "file": "sfx/battle/DUN_Sketch.ogg",
+      "size_bytes": 10774
+    },
+    "DUN_Sky_Attack": {
+      "name": "DUN_Sky_Attack",
+      "file": "sfx/battle/DUN_Sky_Attack.ogg",
+      "size_bytes": 16851
+    },
+    "DUN_Sky_Uppercut": {
+      "name": "DUN_Sky_Uppercut",
+      "file": "sfx/battle/DUN_Sky_Uppercut.ogg",
+      "size_bytes": 11619
+    },
+    "DUN_Slash": {
+      "name": "DUN_Slash",
+      "file": "sfx/battle/DUN_Slash.ogg",
+      "size_bytes": 6473
+    },
+    "DUN_Sleep": {
+      "name": "DUN_Sleep",
+      "file": "sfx/battle/DUN_Sleep.ogg",
+      "size_bytes": 10975
+    },
+    "DUN_Sludge": {
+      "name": "DUN_Sludge",
+      "file": "sfx/battle/DUN_Sludge.ogg",
+      "size_bytes": 7711
+    },
+    "DUN_Smelling_Salt": {
+      "name": "DUN_Smelling_Salt",
+      "file": "sfx/battle/DUN_Smelling_Salt.ogg",
+      "size_bytes": 12125
+    },
+    "DUN_Smokescreen": {
+      "name": "DUN_Smokescreen",
+      "file": "sfx/battle/DUN_Smokescreen.ogg",
+      "size_bytes": 11583
+    },
+    "DUN_Snadow_Sneak_2": {
+      "name": "DUN_Snadow_Sneak_2",
+      "file": "sfx/battle/DUN_Snadow_Sneak_2.ogg",
+      "size_bytes": 10560
+    },
+    "DUN_Snore": {
+      "name": "DUN_Snore",
+      "file": "sfx/battle/DUN_Snore.ogg",
+      "size_bytes": 11549
+    },
+    "DUN_Snowy_Weather": {
+      "name": "DUN_Snowy_Weather",
+      "file": "sfx/battle/DUN_Snowy_Weather.ogg",
+      "size_bytes": 22797
+    },
+    "DUN_Softboiled": {
+      "name": "DUN_Softboiled",
+      "file": "sfx/battle/DUN_Softboiled.ogg",
+      "size_bytes": 17461
+    },
+    "DUN_Softboiled_2": {
+      "name": "DUN_Softboiled_2",
+      "file": "sfx/battle/DUN_Softboiled_2.ogg",
+      "size_bytes": 13471
+    },
+    "DUN_SpAtk_Down": {
+      "name": "DUN_SpAtk_Down",
+      "file": "sfx/battle/DUN_SpAtk_Down.ogg",
+      "size_bytes": 9338
+    },
+    "DUN_SpAtk_Up": {
+      "name": "DUN_SpAtk_Up",
+      "file": "sfx/battle/DUN_SpAtk_Up.ogg",
+      "size_bytes": 15305
+    },
+    "DUN_SpDef_Down": {
+      "name": "DUN_SpDef_Down",
+      "file": "sfx/battle/DUN_SpDef_Down.ogg",
+      "size_bytes": 8174
+    },
+    "DUN_SpDef_Up": {
+      "name": "DUN_SpDef_Up",
+      "file": "sfx/battle/DUN_SpDef_Up.ogg",
+      "size_bytes": 11075
+    },
+    "DUN_Spacial_Rend": {
+      "name": "DUN_Spacial_Rend",
+      "file": "sfx/battle/DUN_Spacial_Rend.ogg",
+      "size_bytes": 11362
+    },
+    "DUN_Spark": {
+      "name": "DUN_Spark",
+      "file": "sfx/battle/DUN_Spark.ogg",
+      "size_bytes": 8196
+    },
+    "DUN_Speed_Down": {
+      "name": "DUN_Speed_Down",
+      "file": "sfx/battle/DUN_Speed_Down.ogg",
+      "size_bytes": 14069
+    },
+    "DUN_Speed_Up": {
+      "name": "DUN_Speed_Up",
+      "file": "sfx/battle/DUN_Speed_Up.ogg",
+      "size_bytes": 13982
+    },
+    "DUN_Spin_Trap": {
+      "name": "DUN_Spin_Trap",
+      "file": "sfx/battle/DUN_Spin_Trap.ogg",
+      "size_bytes": 11256
+    },
+    "DUN_Spit_Up": {
+      "name": "DUN_Spit_Up",
+      "file": "sfx/battle/DUN_Spit_Up.ogg",
+      "size_bytes": 15446
+    },
+    "DUN_Spite": {
+      "name": "DUN_Spite",
+      "file": "sfx/battle/DUN_Spite.ogg",
+      "size_bytes": 12826
+    },
+    "DUN_Spore": {
+      "name": "DUN_Spore",
+      "file": "sfx/battle/DUN_Spore.ogg",
+      "size_bytes": 9605
+    },
+    "DUN_Stairs_Down": {
+      "name": "DUN_Stairs_Down",
+      "file": "sfx/battle/DUN_Stairs_Down.ogg",
+      "size_bytes": 11514
+    },
+    "DUN_Stairs_Up": {
+      "name": "DUN_Stairs_Up",
+      "file": "sfx/battle/DUN_Stairs_Up.ogg",
+      "size_bytes": 11301
+    },
+    "DUN_Stat_Down": {
+      "name": "DUN_Stat_Down",
+      "file": "sfx/battle/DUN_Stat_Down.ogg",
+      "size_bytes": 8350
+    },
+    "DUN_Stat_Down_2": {
+      "name": "DUN_Stat_Down_2",
+      "file": "sfx/battle/DUN_Stat_Down_2.ogg",
+      "size_bytes": 9141
+    },
+    "DUN_Stat_Up": {
+      "name": "DUN_Stat_Up",
+      "file": "sfx/battle/DUN_Stat_Up.ogg",
+      "size_bytes": 12435
+    },
+    "DUN_Stat_Up_2": {
+      "name": "DUN_Stat_Up_2",
+      "file": "sfx/battle/DUN_Stat_Up_2.ogg",
+      "size_bytes": 13139
+    },
+    "DUN_Stat_Up_3": {
+      "name": "DUN_Stat_Up_3",
+      "file": "sfx/battle/DUN_Stat_Up_3.ogg",
+      "size_bytes": 13402
+    },
+    "DUN_Stayaway_Orb": {
+      "name": "DUN_Stayaway_Orb",
+      "file": "sfx/battle/DUN_Stayaway_Orb.ogg",
+      "size_bytes": 17596
+    },
+    "DUN_Step_On_Tile": {
+      "name": "DUN_Step_On_Tile",
+      "file": "sfx/battle/DUN_Step_On_Tile.ogg",
+      "size_bytes": 5952
+    },
+    "DUN_Sticky": {
+      "name": "DUN_Sticky",
+      "file": "sfx/battle/DUN_Sticky.ogg",
+      "size_bytes": 11115
+    },
+    "DUN_Sticky_Trap": {
+      "name": "DUN_Sticky_Trap",
+      "file": "sfx/battle/DUN_Sticky_Trap.ogg",
+      "size_bytes": 13320
+    },
+    "DUN_Stomp": {
+      "name": "DUN_Stomp",
+      "file": "sfx/battle/DUN_Stomp.ogg",
+      "size_bytes": 9486
+    },
+    "DUN_Stone_Edge": {
+      "name": "DUN_Stone_Edge",
+      "file": "sfx/battle/DUN_Stone_Edge.ogg",
+      "size_bytes": 20342
+    },
+    "DUN_String_Shot": {
+      "name": "DUN_String_Shot",
+      "file": "sfx/battle/DUN_String_Shot.ogg",
+      "size_bytes": 8840
+    },
+    "DUN_String_Shot_2": {
+      "name": "DUN_String_Shot_2",
+      "file": "sfx/battle/DUN_String_Shot_2.ogg",
+      "size_bytes": 14908
+    },
+    "DUN_Stun_Spore": {
+      "name": "DUN_Stun_Spore",
+      "file": "sfx/battle/DUN_Stun_Spore.ogg",
+      "size_bytes": 16825
+    },
+    "DUN_Stun_Spore_2": {
+      "name": "DUN_Stun_Spore_2",
+      "file": "sfx/battle/DUN_Stun_Spore_2.ogg",
+      "size_bytes": 16457
+    },
+    "DUN_Stun_Spore_3": {
+      "name": "DUN_Stun_Spore_3",
+      "file": "sfx/battle/DUN_Stun_Spore_3.ogg",
+      "size_bytes": 16072
+    },
+    "DUN_Stun_Spore_4": {
+      "name": "DUN_Stun_Spore_4",
+      "file": "sfx/battle/DUN_Stun_Spore_4.ogg",
+      "size_bytes": 17274
+    },
+    "DUN_Substitute": {
+      "name": "DUN_Substitute",
+      "file": "sfx/battle/DUN_Substitute.ogg",
+      "size_bytes": 10563
+    },
+    "DUN_Sucker_Punch": {
+      "name": "DUN_Sucker_Punch",
+      "file": "sfx/battle/DUN_Sucker_Punch.ogg",
+      "size_bytes": 8885
+    },
+    "DUN_Summon_Trap": {
+      "name": "DUN_Summon_Trap",
+      "file": "sfx/battle/DUN_Summon_Trap.ogg",
+      "size_bytes": 16695
+    },
+    "DUN_Summon_Trap_2": {
+      "name": "DUN_Summon_Trap_2",
+      "file": "sfx/battle/DUN_Summon_Trap_2.ogg",
+      "size_bytes": 15316
+    },
+    "DUN_Summon_Trap_Draw": {
+      "name": "DUN_Summon_Trap_Draw",
+      "file": "sfx/battle/DUN_Summon_Trap_Draw.ogg",
+      "size_bytes": 9486
+    },
+    "DUN_Sunny_Day": {
+      "name": "DUN_Sunny_Day",
+      "file": "sfx/battle/DUN_Sunny_Day.ogg",
+      "size_bytes": 22728
+    },
+    "DUN_Super_Fang": {
+      "name": "DUN_Super_Fang",
+      "file": "sfx/battle/DUN_Super_Fang.ogg",
+      "size_bytes": 9242
+    },
+    "DUN_Superpower": {
+      "name": "DUN_Superpower",
+      "file": "sfx/battle/DUN_Superpower.ogg",
+      "size_bytes": 19061
+    },
+    "DUN_Surf": {
+      "name": "DUN_Surf",
+      "file": "sfx/battle/DUN_Surf.ogg",
+      "size_bytes": 17554
+    },
+    "DUN_Swallow": {
+      "name": "DUN_Swallow",
+      "file": "sfx/battle/DUN_Swallow.ogg",
+      "size_bytes": 9235
+    },
+    "DUN_Sweet_Kiss": {
+      "name": "DUN_Sweet_Kiss",
+      "file": "sfx/battle/DUN_Sweet_Kiss.ogg",
+      "size_bytes": 20241
+    },
+    "DUN_Sweet_Scent": {
+      "name": "DUN_Sweet_Scent",
+      "file": "sfx/battle/DUN_Sweet_Scent.ogg",
+      "size_bytes": 22414
+    },
+    "DUN_Swift": {
+      "name": "DUN_Swift",
+      "file": "sfx/battle/DUN_Swift.ogg",
+      "size_bytes": 7783
+    },
+    "DUN_Switcher": {
+      "name": "DUN_Switcher",
+      "file": "sfx/battle/DUN_Switcher.ogg",
+      "size_bytes": 12780
+    },
+    "DUN_Swords_Dance_2": {
+      "name": "DUN_Swords_Dance_2",
+      "file": "sfx/battle/DUN_Swords_Dance_2.ogg",
+      "size_bytes": 20126
+    },
+    "DUN_Synthesis": {
+      "name": "DUN_Synthesis",
+      "file": "sfx/battle/DUN_Synthesis.ogg",
+      "size_bytes": 11933
+    },
+    "DUN_TM": {
+      "name": "DUN_TM",
+      "file": "sfx/battle/DUN_TM.ogg",
+      "size_bytes": 11755
+    },
+    "DUN_TM_2": {
+      "name": "DUN_TM_2",
+      "file": "sfx/battle/DUN_TM_2.ogg",
+      "size_bytes": 12172
+    },
+    "DUN_Tackle": {
+      "name": "DUN_Tackle",
+      "file": "sfx/battle/DUN_Tackle.ogg",
+      "size_bytes": 8551
+    },
+    "DUN_Tail_Glow": {
+      "name": "DUN_Tail_Glow",
+      "file": "sfx/battle/DUN_Tail_Glow.ogg",
+      "size_bytes": 20094
+    },
+    "DUN_Tail_Whip": {
+      "name": "DUN_Tail_Whip",
+      "file": "sfx/battle/DUN_Tail_Whip.ogg",
+      "size_bytes": 9697
+    },
+    "DUN_Tailwind": {
+      "name": "DUN_Tailwind",
+      "file": "sfx/battle/DUN_Tailwind.ogg",
+      "size_bytes": 13175
+    },
+    "DUN_Tailwind_2": {
+      "name": "DUN_Tailwind_2",
+      "file": "sfx/battle/DUN_Tailwind_2.ogg",
+      "size_bytes": 16265
+    },
+    "DUN_Taunt": {
+      "name": "DUN_Taunt",
+      "file": "sfx/battle/DUN_Taunt.ogg",
+      "size_bytes": 10362
+    },
+    "DUN_Teeter_Dance": {
+      "name": "DUN_Teeter_Dance",
+      "file": "sfx/battle/DUN_Teeter_Dance.ogg",
+      "size_bytes": 17951
+    },
+    "DUN_Terrified": {
+      "name": "DUN_Terrified",
+      "file": "sfx/battle/DUN_Terrified.ogg",
+      "size_bytes": 6249
+    },
+    "DUN_Thief": {
+      "name": "DUN_Thief",
+      "file": "sfx/battle/DUN_Thief.ogg",
+      "size_bytes": 8247
+    },
+    "DUN_Throw_Arc": {
+      "name": "DUN_Throw_Arc",
+      "file": "sfx/battle/DUN_Throw_Arc.ogg",
+      "size_bytes": 10511
+    },
+    "DUN_Throw_Something": {
+      "name": "DUN_Throw_Something",
+      "file": "sfx/battle/DUN_Throw_Something.ogg",
+      "size_bytes": 7056
+    },
+    "DUN_Throw_Spike": {
+      "name": "DUN_Throw_Spike",
+      "file": "sfx/battle/DUN_Throw_Spike.ogg",
+      "size_bytes": 6577
+    },
+    "DUN_Throw_Start": {
+      "name": "DUN_Throw_Start",
+      "file": "sfx/battle/DUN_Throw_Start.ogg",
+      "size_bytes": 8332
+    },
+    "DUN_Thunder_Fang": {
+      "name": "DUN_Thunder_Fang",
+      "file": "sfx/battle/DUN_Thunder_Fang.ogg",
+      "size_bytes": 10557
+    },
+    "DUN_Thunder_Shock": {
+      "name": "DUN_Thunder_Shock",
+      "file": "sfx/battle/DUN_Thunder_Shock.ogg",
+      "size_bytes": 11788
+    },
+    "DUN_Tickle": {
+      "name": "DUN_Tickle",
+      "file": "sfx/battle/DUN_Tickle.ogg",
+      "size_bytes": 7377
+    },
+    "DUN_Tile_Step": {
+      "name": "DUN_Tile_Step",
+      "file": "sfx/battle/DUN_Tile_Step.ogg",
+      "size_bytes": 6184
+    },
+    "DUN_Torment": {
+      "name": "DUN_Torment",
+      "file": "sfx/battle/DUN_Torment.ogg",
+      "size_bytes": 25238
+    },
+    "DUN_Toxic": {
+      "name": "DUN_Toxic",
+      "file": "sfx/battle/DUN_Toxic.ogg",
+      "size_bytes": 13691
+    },
+    "DUN_Trace": {
+      "name": "DUN_Trace",
+      "file": "sfx/battle/DUN_Trace.ogg",
+      "size_bytes": 11367
+    },
+    "DUN_Transform": {
+      "name": "DUN_Transform",
+      "file": "sfx/battle/DUN_Transform.ogg",
+      "size_bytes": 11606
+    },
+    "DUN_Trapbust_Orb": {
+      "name": "DUN_Trapbust_Orb",
+      "file": "sfx/battle/DUN_Trapbust_Orb.ogg",
+      "size_bytes": 9307
+    },
+    "DUN_Trawl_Orb": {
+      "name": "DUN_Trawl_Orb",
+      "file": "sfx/battle/DUN_Trawl_Orb.ogg",
+      "size_bytes": 11040
+    },
+    "DUN_Tri_Attack": {
+      "name": "DUN_Tri_Attack",
+      "file": "sfx/battle/DUN_Tri_Attack.ogg",
+      "size_bytes": 16765
+    },
+    "DUN_Tri_Attack_2": {
+      "name": "DUN_Tri_Attack_2",
+      "file": "sfx/battle/DUN_Tri_Attack_2.ogg",
+      "size_bytes": 6998
+    },
+    "DUN_Trump_Card": {
+      "name": "DUN_Trump_Card",
+      "file": "sfx/battle/DUN_Trump_Card.ogg",
+      "size_bytes": 20655
+    },
+    "DUN_Twister": {
+      "name": "DUN_Twister",
+      "file": "sfx/battle/DUN_Twister.ogg",
+      "size_bytes": 19191
+    },
+    "DUN_Two-Edge": {
+      "name": "DUN_Two-Edge",
+      "file": "sfx/battle/DUN_Two-Edge.ogg",
+      "size_bytes": 10281
+    },
+    "DUN_U-Turn": {
+      "name": "DUN_U-Turn",
+      "file": "sfx/battle/DUN_U-Turn.ogg",
+      "size_bytes": 7601
+    },
+    "DUN_U-Turn_2": {
+      "name": "DUN_U-Turn_2",
+      "file": "sfx/battle/DUN_U-Turn_2.ogg",
+      "size_bytes": 18187
+    },
+    "DUN_Uproar": {
+      "name": "DUN_Uproar",
+      "file": "sfx/battle/DUN_Uproar.ogg",
+      "size_bytes": 22618
+    },
+    "DUN_Vacuum_Cut": {
+      "name": "DUN_Vacuum_Cut",
+      "file": "sfx/battle/DUN_Vacuum_Cut.ogg",
+      "size_bytes": 12552
+    },
+    "DUN_Vice_Grip": {
+      "name": "DUN_Vice_Grip",
+      "file": "sfx/battle/DUN_Vice_Grip.ogg",
+      "size_bytes": 7823
+    },
+    "DUN_Vine_Whip": {
+      "name": "DUN_Vine_Whip",
+      "file": "sfx/battle/DUN_Vine_Whip.ogg",
+      "size_bytes": 7951
+    },
+    "DUN_Volt_Tackle": {
+      "name": "DUN_Volt_Tackle",
+      "file": "sfx/battle/DUN_Volt_Tackle.ogg",
+      "size_bytes": 7679
+    },
+    "DUN_Wake_Up_Slap": {
+      "name": "DUN_Wake_Up_Slap",
+      "file": "sfx/battle/DUN_Wake_Up_Slap.ogg",
+      "size_bytes": 14911
+    },
+    "DUN_Warp": {
+      "name": "DUN_Warp",
+      "file": "sfx/battle/DUN_Warp.ogg",
+      "size_bytes": 19174
+    },
+    "DUN_Water_Gun": {
+      "name": "DUN_Water_Gun",
+      "file": "sfx/battle/DUN_Water_Gun.ogg",
+      "size_bytes": 9693
+    },
+    "DUN_Water_Gun_2": {
+      "name": "DUN_Water_Gun_2",
+      "file": "sfx/battle/DUN_Water_Gun_2.ogg",
+      "size_bytes": 9672
+    },
+    "DUN_Water_Gun_3": {
+      "name": "DUN_Water_Gun_3",
+      "file": "sfx/battle/DUN_Water_Gun_3.ogg",
+      "size_bytes": 10013
+    },
+    "DUN_Water_Sport": {
+      "name": "DUN_Water_Sport",
+      "file": "sfx/battle/DUN_Water_Sport.ogg",
+      "size_bytes": 12938
+    },
+    "DUN_Water_Spout": {
+      "name": "DUN_Water_Spout",
+      "file": "sfx/battle/DUN_Water_Spout.ogg",
+      "size_bytes": 9509
+    },
+    "DUN_Water_Spout_2": {
+      "name": "DUN_Water_Spout_2",
+      "file": "sfx/battle/DUN_Water_Spout_2.ogg",
+      "size_bytes": 18071
+    },
+    "DUN_Waterfall": {
+      "name": "DUN_Waterfall",
+      "file": "sfx/battle/DUN_Waterfall.ogg",
+      "size_bytes": 12234
+    },
+    "DUN_Weather_Ball": {
+      "name": "DUN_Weather_Ball",
+      "file": "sfx/battle/DUN_Weather_Ball.ogg",
+      "size_bytes": 13473
+    },
+    "DUN_Weather_Ball_Fire": {
+      "name": "DUN_Weather_Ball_Fire",
+      "file": "sfx/battle/DUN_Weather_Ball_Fire.ogg",
+      "size_bytes": 11810
+    },
+    "DUN_Weather_Ball_Rock": {
+      "name": "DUN_Weather_Ball_Rock",
+      "file": "sfx/battle/DUN_Weather_Ball_Rock.ogg",
+      "size_bytes": 7641
+    },
+    "DUN_Weather_Ball_Water": {
+      "name": "DUN_Weather_Ball_Water",
+      "file": "sfx/battle/DUN_Weather_Ball_Water.ogg",
+      "size_bytes": 12142
+    },
+    "DUN_Whiffer": {
+      "name": "DUN_Whiffer",
+      "file": "sfx/battle/DUN_Whiffer.ogg",
+      "size_bytes": 8753
+    },
+    "DUN_Whirlpool": {
+      "name": "DUN_Whirlpool",
+      "file": "sfx/battle/DUN_Whirlpool.ogg",
+      "size_bytes": 15761
+    },
+    "DUN_Whirlwind": {
+      "name": "DUN_Whirlwind",
+      "file": "sfx/battle/DUN_Whirlwind.ogg",
+      "size_bytes": 19023
+    },
+    "DUN_Wide_Slash": {
+      "name": "DUN_Wide_Slash",
+      "file": "sfx/battle/DUN_Wide_Slash.ogg",
+      "size_bytes": 8957
+    },
+    "DUN_Will-O-Wisp": {
+      "name": "DUN_Will-O-Wisp",
+      "file": "sfx/battle/DUN_Will-O-Wisp.ogg",
+      "size_bytes": 12517
+    },
+    "DUN_Wind": {
+      "name": "DUN_Wind",
+      "file": "sfx/battle/DUN_Wind.ogg",
+      "size_bytes": 40284
+    },
+    "DUN_Wind_2": {
+      "name": "DUN_Wind_2",
+      "file": "sfx/battle/DUN_Wind_2.ogg",
+      "size_bytes": 57726
+    },
+    "DUN_Wing_Attack": {
+      "name": "DUN_Wing_Attack",
+      "file": "sfx/battle/DUN_Wing_Attack.ogg",
+      "size_bytes": 8539
+    },
+    "DUN_Wing_Attack_2": {
+      "name": "DUN_Wing_Attack_2",
+      "file": "sfx/battle/DUN_Wing_Attack_2.ogg",
+      "size_bytes": 11586
+    },
+    "DUN_Wish": {
+      "name": "DUN_Wish",
+      "file": "sfx/battle/DUN_Wish.ogg",
+      "size_bytes": 14647
+    },
+    "DUN_Wonder_Tile": {
+      "name": "DUN_Wonder_Tile",
+      "file": "sfx/battle/DUN_Wonder_Tile.ogg",
+      "size_bytes": 10545
+    },
+    "DUN_Wood_Hammer": {
+      "name": "DUN_Wood_Hammer",
+      "file": "sfx/battle/DUN_Wood_Hammer.ogg",
+      "size_bytes": 13432
+    },
+    "DUN_Worry_Seed": {
+      "name": "DUN_Worry_Seed",
+      "file": "sfx/battle/DUN_Worry_Seed.ogg",
+      "size_bytes": 10313
+    },
+    "DUN_Wrap": {
+      "name": "DUN_Wrap",
+      "file": "sfx/battle/DUN_Wrap.ogg",
+      "size_bytes": 11898
+    },
+    "DUN_Wring_Out": {
+      "name": "DUN_Wring_Out",
+      "file": "sfx/battle/DUN_Wring_Out.ogg",
+      "size_bytes": 17853
+    },
+    "DUN_X-Scissor": {
+      "name": "DUN_X-Scissor",
+      "file": "sfx/battle/DUN_X-Scissor.ogg",
+      "size_bytes": 10577
+    },
+    "DUN_Zap_Cannon": {
+      "name": "DUN_Zap_Cannon",
+      "file": "sfx/battle/DUN_Zap_Cannon.ogg",
+      "size_bytes": 14195
+    },
+    "DUN_Zen_Headbutt": {
+      "name": "DUN_Zen_Headbutt",
+      "file": "sfx/battle/DUN_Zen_Headbutt.ogg",
+      "size_bytes": 14511
+    },
+    "DUN_Zen_Headbutt_2": {
+      "name": "DUN_Zen_Headbutt_2",
+      "file": "sfx/battle/DUN_Zen_Headbutt_2.ogg",
+      "size_bytes": 12670
+    },
+    "EVT_Applause": {
+      "name": "EVT_Applause",
+      "file": "sfx/battle/EVT_Applause.ogg",
+      "size_bytes": 76736
+    },
+    "EVT_Applause_Cheer": {
+      "name": "EVT_Applause_Cheer",
+      "file": "sfx/battle/EVT_Applause_Cheer.ogg",
+      "size_bytes": 201151
+    },
+    "EVT_Assembly_Bell": {
+      "name": "EVT_Assembly_Bell",
+      "file": "sfx/battle/EVT_Assembly_Bell.ogg",
+      "size_bytes": 23669
+    },
+    "EVT_Battle_Flash": {
+      "name": "EVT_Battle_Flash",
+      "file": "sfx/battle/EVT_Battle_Flash.ogg",
+      "size_bytes": 10020
+    },
+    "EVT_Battle_Flash_Final": {
+      "name": "EVT_Battle_Flash_Final",
+      "file": "sfx/battle/EVT_Battle_Flash_Final.ogg",
+      "size_bytes": 11448
+    },
+    "EVT_Battle_Intro_Final": {
+      "name": "EVT_Battle_Intro_Final",
+      "file": "sfx/battle/EVT_Battle_Intro_Final.ogg",
+      "size_bytes": 14511
+    },
+    "EVT_Battle_Transition": {
+      "name": "EVT_Battle_Transition",
+      "file": "sfx/battle/EVT_Battle_Transition.ogg",
+      "size_bytes": 40948
+    },
+    "EVT_CH01_Thunder": {
+      "name": "EVT_CH01_Thunder",
+      "file": "sfx/battle/EVT_CH01_Thunder.ogg",
+      "size_bytes": 22589
+    },
+    "EVT_CH01_Thunder_2": {
+      "name": "EVT_CH01_Thunder_2",
+      "file": "sfx/battle/EVT_CH01_Thunder_2.ogg",
+      "size_bytes": 8571
+    },
+    "EVT_CH01_Transition": {
+      "name": "EVT_CH01_Transition",
+      "file": "sfx/battle/EVT_CH01_Transition.ogg",
+      "size_bytes": 47926
+    },
+    "EVT_CH02_Box_Open": {
+      "name": "EVT_CH02_Box_Open",
+      "file": "sfx/battle/EVT_CH02_Box_Open.ogg",
+      "size_bytes": 8121
+    },
+    "EVT_CH02_Guild_Gate_Open": {
+      "name": "EVT_CH02_Guild_Gate_Open",
+      "file": "sfx/battle/EVT_CH02_Guild_Gate_Open.ogg",
+      "size_bytes": 25386
+    },
+    "EVT_CH02_Item_Place": {
+      "name": "EVT_CH02_Item_Place",
+      "file": "sfx/battle/EVT_CH02_Item_Place.ogg",
+      "size_bytes": 6823
+    },
+    "EVT_CH03_Apple_Bounce": {
+      "name": "EVT_CH03_Apple_Bounce",
+      "file": "sfx/battle/EVT_CH03_Apple_Bounce.ogg",
+      "size_bytes": 38778
+    },
+    "EVT_CH03_Boss_Collapse": {
+      "name": "EVT_CH03_Boss_Collapse",
+      "file": "sfx/battle/EVT_CH03_Boss_Collapse.ogg",
+      "size_bytes": 10772
+    },
+    "EVT_CH03_Magnezone": {
+      "name": "EVT_CH03_Magnezone",
+      "file": "sfx/battle/EVT_CH03_Magnezone.ogg",
+      "size_bytes": 17282
+    },
+    "EVT_CH03_Message_Board_Alarm": {
+      "name": "EVT_CH03_Message_Board_Alarm",
+      "file": "sfx/battle/EVT_CH03_Message_Board_Alarm.ogg",
+      "size_bytes": 34605
+    },
+    "EVT_CH03_Message_Board_Flip": {
+      "name": "EVT_CH03_Message_Board_Flip",
+      "file": "sfx/battle/EVT_CH03_Message_Board_Flip.ogg",
+      "size_bytes": 8532
+    },
+    "EVT_CH03_Scurry": {
+      "name": "EVT_CH03_Scurry",
+      "file": "sfx/battle/EVT_CH03_Scurry.ogg",
+      "size_bytes": 76335
+    },
+    "EVT_CH05_Hot_Spring_Splash": {
+      "name": "EVT_CH05_Hot_Spring_Splash",
+      "file": "sfx/battle/EVT_CH05_Hot_Spring_Splash.ogg",
+      "size_bytes": 22132
+    },
+    "EVT_CH05_Tumble_Behind_Waterfall": {
+      "name": "EVT_CH05_Tumble_Behind_Waterfall",
+      "file": "sfx/battle/EVT_CH05_Tumble_Behind_Waterfall.ogg",
+      "size_bytes": 20348
+    },
+    "EVT_CH05_Waterfall_Cave_Geyser": {
+      "name": "EVT_CH05_Waterfall_Cave_Geyser",
+      "file": "sfx/battle/EVT_CH05_Waterfall_Cave_Geyser.ogg",
+      "size_bytes": 53010
+    },
+    "EVT_CH05_Waterfall_Gem_Click": {
+      "name": "EVT_CH05_Waterfall_Gem_Click",
+      "file": "sfx/battle/EVT_CH05_Waterfall_Gem_Click.ogg",
+      "size_bytes": 6405
+    },
+    "EVT_CH14_Eye_Glint": {
+      "name": "EVT_CH14_Eye_Glint",
+      "file": "sfx/battle/EVT_CH14_Eye_Glint.ogg",
+      "size_bytes": 17157
+    },
+    "EVT_CH14_Jail_Door_Opening": {
+      "name": "EVT_CH14_Jail_Door_Opening",
+      "file": "sfx/battle/EVT_CH14_Jail_Door_Opening.ogg",
+      "size_bytes": 18030
+    },
+    "EVT_CH19_Time_Gear_Scatter": {
+      "name": "EVT_CH19_Time_Gear_Scatter",
+      "file": "sfx/battle/EVT_CH19_Time_Gear_Scatter.ogg",
+      "size_bytes": 22615
+    },
+    "EVT_CH20_Tower_Cracks": {
+      "name": "EVT_CH20_Tower_Cracks",
+      "file": "sfx/battle/EVT_CH20_Tower_Cracks.ogg",
+      "size_bytes": 30453
+    },
+    "EVT_Chatot_Flutter": {
+      "name": "EVT_Chatot_Flutter",
+      "file": "sfx/battle/EVT_Chatot_Flutter.ogg",
+      "size_bytes": 10258
+    },
+    "EVT_Chest_Click": {
+      "name": "EVT_Chest_Click",
+      "file": "sfx/battle/EVT_Chest_Click.ogg",
+      "size_bytes": 7796
+    },
+    "EVT_Dimensional_Scream": {
+      "name": "EVT_Dimensional_Scream",
+      "file": "sfx/battle/EVT_Dimensional_Scream.ogg",
+      "size_bytes": 39082
+    },
+    "EVT_Dimensional_Scream_End": {
+      "name": "EVT_Dimensional_Scream_End",
+      "file": "sfx/battle/EVT_Dimensional_Scream_End.ogg",
+      "size_bytes": 27968
+    },
+    "EVT_Dimensional_Scream_Start": {
+      "name": "EVT_Dimensional_Scream_Start",
+      "file": "sfx/battle/EVT_Dimensional_Scream_Start.ogg",
+      "size_bytes": 22020
+    },
+    "EVT_Door_Open": {
+      "name": "EVT_Door_Open",
+      "file": "sfx/battle/EVT_Door_Open.ogg",
+      "size_bytes": 12444
+    },
+    "EVT_EP_Aegis_Cave_Marker_Activate": {
+      "name": "EVT_EP_Aegis_Cave_Marker_Activate",
+      "file": "sfx/battle/EVT_EP_Aegis_Cave_Marker_Activate.ogg",
+      "size_bytes": 64311
+    },
+    "EVT_EP_Aegis_Cave_Marker_Glow": {
+      "name": "EVT_EP_Aegis_Cave_Marker_Glow",
+      "file": "sfx/battle/EVT_EP_Aegis_Cave_Marker_Glow.ogg",
+      "size_bytes": 87858
+    },
+    "EVT_EP_Darkrai_Portal": {
+      "name": "EVT_EP_Darkrai_Portal",
+      "file": "sfx/battle/EVT_EP_Darkrai_Portal.ogg",
+      "size_bytes": 30029
+    },
+    "EVT_EP_Darkrai_Portal_Break": {
+      "name": "EVT_EP_Darkrai_Portal_Break",
+      "file": "sfx/battle/EVT_EP_Darkrai_Portal_Break.ogg",
+      "size_bytes": 45047
+    },
+    "EVT_EP_Into_Dream": {
+      "name": "EVT_EP_Into_Dream",
+      "file": "sfx/battle/EVT_EP_Into_Dream.ogg",
+      "size_bytes": 41514
+    },
+    "EVT_EP_Into_Dream_2": {
+      "name": "EVT_EP_Into_Dream_2",
+      "file": "sfx/battle/EVT_EP_Into_Dream_2.ogg",
+      "size_bytes": 38860
+    },
+    "EVT_EP_Nightmare_Break": {
+      "name": "EVT_EP_Nightmare_Break",
+      "file": "sfx/battle/EVT_EP_Nightmare_Break.ogg",
+      "size_bytes": 41436
+    },
+    "EVT_EP_Palkia_Capture": {
+      "name": "EVT_EP_Palkia_Capture",
+      "file": "sfx/battle/EVT_EP_Palkia_Capture.ogg",
+      "size_bytes": 63383
+    },
+    "EVT_EP_Palkia_Charge": {
+      "name": "EVT_EP_Palkia_Charge",
+      "file": "sfx/battle/EVT_EP_Palkia_Charge.ogg",
+      "size_bytes": 134804
+    },
+    "EVT_EP_Palkia_Shoot": {
+      "name": "EVT_EP_Palkia_Shoot",
+      "file": "sfx/battle/EVT_EP_Palkia_Shoot.ogg",
+      "size_bytes": 54674
+    },
+    "EVT_EP_Palkia_Transport": {
+      "name": "EVT_EP_Palkia_Transport",
+      "file": "sfx/battle/EVT_EP_Palkia_Transport.ogg",
+      "size_bytes": 117331
+    },
+    "EVT_EP_Palkia_Transport_Rift": {
+      "name": "EVT_EP_Palkia_Transport_Rift",
+      "file": "sfx/battle/EVT_EP_Palkia_Transport_Rift.ogg",
+      "size_bytes": 70126
+    },
+    "EVT_EP_Party_Poppers": {
+      "name": "EVT_EP_Party_Poppers",
+      "file": "sfx/battle/EVT_EP_Party_Poppers.ogg",
+      "size_bytes": 121255
+    },
+    "EVT_EP_Pitfall_Closed": {
+      "name": "EVT_EP_Pitfall_Closed",
+      "file": "sfx/battle/EVT_EP_Pitfall_Closed.ogg",
+      "size_bytes": 20478
+    },
+    "EVT_EP_Pitfall_Closing": {
+      "name": "EVT_EP_Pitfall_Closing",
+      "file": "sfx/battle/EVT_EP_Pitfall_Closing.ogg",
+      "size_bytes": 87649
+    },
+    "EVT_EP_Pitfall_Fall": {
+      "name": "EVT_EP_Pitfall_Fall",
+      "file": "sfx/battle/EVT_EP_Pitfall_Fall.ogg",
+      "size_bytes": 30007
+    },
+    "EVT_EP_Pitfall_Land": {
+      "name": "EVT_EP_Pitfall_Land",
+      "file": "sfx/battle/EVT_EP_Pitfall_Land.ogg",
+      "size_bytes": 13004
+    },
+    "EVT_EP_Pitfall_Reveal": {
+      "name": "EVT_EP_Pitfall_Reveal",
+      "file": "sfx/battle/EVT_EP_Pitfall_Reveal.ogg",
+      "size_bytes": 12042
+    },
+    "EVT_EP_Regi_Defeated": {
+      "name": "EVT_EP_Regi_Defeated",
+      "file": "sfx/battle/EVT_EP_Regi_Defeated.ogg",
+      "size_bytes": 193748
+    },
+    "EVT_EP_Regi_Permission": {
+      "name": "EVT_EP_Regi_Permission",
+      "file": "sfx/battle/EVT_EP_Regi_Permission.ogg",
+      "size_bytes": 35640
+    },
+    "EVT_EP_Regiggias_Awaken": {
+      "name": "EVT_EP_Regiggias_Awaken",
+      "file": "sfx/battle/EVT_EP_Regiggias_Awaken.ogg",
+      "size_bytes": 39710
+    },
+    "EVT_EP_Regigigas_Pound": {
+      "name": "EVT_EP_Regigigas_Pound",
+      "file": "sfx/battle/EVT_EP_Regigigas_Pound.ogg",
+      "size_bytes": 28893
+    },
+    "EVT_EP_Rummage_Key": {
+      "name": "EVT_EP_Rummage_Key",
+      "file": "sfx/battle/EVT_EP_Rummage_Key.ogg",
+      "size_bytes": 27773
+    },
+    "EVT_Egg": {
+      "name": "EVT_Egg",
+      "file": "sfx/battle/EVT_Egg.ogg",
+      "size_bytes": 120246
+    },
+    "EVT_Egg_Hatch": {
+      "name": "EVT_Egg_Hatch",
+      "file": "sfx/battle/EVT_Egg_Hatch.ogg",
+      "size_bytes": 52576
+    },
+    "EVT_Egg_Single": {
+      "name": "EVT_Egg_Single",
+      "file": "sfx/battle/EVT_Egg_Single.ogg",
+      "size_bytes": 5947
+    },
+    "EVT_Emote_Complain": {
+      "name": "EVT_Emote_Complain",
+      "file": "sfx/battle/EVT_Emote_Complain.ogg",
+      "size_bytes": 20052
+    },
+    "EVT_Emote_Complain_2": {
+      "name": "EVT_Emote_Complain_2",
+      "file": "sfx/battle/EVT_Emote_Complain_2.ogg",
+      "size_bytes": 10952
+    },
+    "EVT_Emote_Confused": {
+      "name": "EVT_Emote_Confused",
+      "file": "sfx/battle/EVT_Emote_Confused.ogg",
+      "size_bytes": 7014
+    },
+    "EVT_Emote_Confused_2": {
+      "name": "EVT_Emote_Confused_2",
+      "file": "sfx/battle/EVT_Emote_Confused_2.ogg",
+      "size_bytes": 9511
+    },
+    "EVT_Emote_Exclaim": {
+      "name": "EVT_Emote_Exclaim",
+      "file": "sfx/battle/EVT_Emote_Exclaim.ogg",
+      "size_bytes": 6401
+    },
+    "EVT_Emote_Exclaim_2": {
+      "name": "EVT_Emote_Exclaim_2",
+      "file": "sfx/battle/EVT_Emote_Exclaim_2.ogg",
+      "size_bytes": 7714
+    },
+    "EVT_Emote_Exclaim_Idea": {
+      "name": "EVT_Emote_Exclaim_Idea",
+      "file": "sfx/battle/EVT_Emote_Exclaim_Idea.ogg",
+      "size_bytes": 10669
+    },
+    "EVT_Emote_Exclaim_Realized": {
+      "name": "EVT_Emote_Exclaim_Realized",
+      "file": "sfx/battle/EVT_Emote_Exclaim_Realized.ogg",
+      "size_bytes": 15928
+    },
+    "EVT_Emote_Exclaim_Surprised": {
+      "name": "EVT_Emote_Exclaim_Surprised",
+      "file": "sfx/battle/EVT_Emote_Exclaim_Surprised.ogg",
+      "size_bytes": 8118
+    },
+    "EVT_Emote_Shock": {
+      "name": "EVT_Emote_Shock",
+      "file": "sfx/battle/EVT_Emote_Shock.ogg",
+      "size_bytes": 12609
+    },
+    "EVT_Emote_Shock_2": {
+      "name": "EVT_Emote_Shock_2",
+      "file": "sfx/battle/EVT_Emote_Shock_2.ogg",
+      "size_bytes": 8992
+    },
+    "EVT_Emote_Shock_Bad": {
+      "name": "EVT_Emote_Shock_Bad",
+      "file": "sfx/battle/EVT_Emote_Shock_Bad.ogg",
+      "size_bytes": 11651
+    },
+    "EVT_Emote_Startled": {
+      "name": "EVT_Emote_Startled",
+      "file": "sfx/battle/EVT_Emote_Startled.ogg",
+      "size_bytes": 5997
+    },
+    "EVT_Emote_Startled_2": {
+      "name": "EVT_Emote_Startled_2",
+      "file": "sfx/battle/EVT_Emote_Startled_2.ogg",
+      "size_bytes": 8462
+    },
+    "EVT_Emote_Sweatdrop": {
+      "name": "EVT_Emote_Sweatdrop",
+      "file": "sfx/battle/EVT_Emote_Sweatdrop.ogg",
+      "size_bytes": 8815
+    },
+    "EVT_Emote_Sweating": {
+      "name": "EVT_Emote_Sweating",
+      "file": "sfx/battle/EVT_Emote_Sweating.ogg",
+      "size_bytes": 8679
+    },
+    "EVT_Evolution_Start": {
+      "name": "EVT_Evolution_Start",
+      "file": "sfx/battle/EVT_Evolution_Start.ogg",
+      "size_bytes": 19467
+    },
+    "EVT_Fade_White": {
+      "name": "EVT_Fade_White",
+      "file": "sfx/battle/EVT_Fade_White.ogg",
+      "size_bytes": 37561
+    },
+    "EVT_Minigame_Correct": {
+      "name": "EVT_Minigame_Correct",
+      "file": "sfx/battle/EVT_Minigame_Correct.ogg",
+      "size_bytes": 13731
+    },
+    "EVT_Minigame_Wrong": {
+      "name": "EVT_Minigame_Wrong",
+      "file": "sfx/battle/EVT_Minigame_Wrong.ogg",
+      "size_bytes": 11536
+    },
+    "EVT_Roar": {
+      "name": "EVT_Roar",
+      "file": "sfx/battle/EVT_Roar.ogg",
+      "size_bytes": 33523
+    },
+    "EVT_Seven_Treasures": {
+      "name": "EVT_Seven_Treasures",
+      "file": "sfx/battle/EVT_Seven_Treasures.ogg",
+      "size_bytes": 63286
+    },
+    "EVT_Tackle": {
+      "name": "EVT_Tackle",
+      "file": "sfx/battle/EVT_Tackle.ogg",
+      "size_bytes": 9171
+    },
+    "EVT_Title_Intro": {
+      "name": "EVT_Title_Intro",
+      "file": "sfx/battle/EVT_Title_Intro.ogg",
+      "size_bytes": 37250
+    },
+    "EVT_Tower_Quake": {
+      "name": "EVT_Tower_Quake",
+      "file": "sfx/battle/EVT_Tower_Quake.ogg",
+      "size_bytes": 22396
+    },
+    "EVT_Tower_Tremor_Strong": {
+      "name": "EVT_Tower_Tremor_Strong",
+      "file": "sfx/battle/EVT_Tower_Tremor_Strong.ogg",
+      "size_bytes": 69679
+    },
+    "EVT_Tower_Tremor_Weak": {
+      "name": "EVT_Tower_Tremor_Weak",
+      "file": "sfx/battle/EVT_Tower_Tremor_Weak.ogg",
+      "size_bytes": 87371
+    },
+    "_UNK_DUN_Attack_Charge": {
+      "name": "_UNK_DUN_Attack_Charge",
+      "file": "sfx/battle/_UNK_DUN_Attack_Charge.ogg",
+      "size_bytes": 9712
+    },
+    "_UNK_DUN_Break": {
+      "name": "_UNK_DUN_Break",
+      "file": "sfx/battle/_UNK_DUN_Break.ogg",
+      "size_bytes": 12424
+    },
+    "_UNK_DUN_Bright": {
+      "name": "_UNK_DUN_Bright",
+      "file": "sfx/battle/_UNK_DUN_Bright.ogg",
+      "size_bytes": 14343
+    },
+    "_UNK_DUN_Charge": {
+      "name": "_UNK_DUN_Charge",
+      "file": "sfx/battle/_UNK_DUN_Charge.ogg",
+      "size_bytes": 9395
+    },
+    "_UNK_DUN_Charge_2": {
+      "name": "_UNK_DUN_Charge_2",
+      "file": "sfx/battle/_UNK_DUN_Charge_2.ogg",
+      "size_bytes": 13216
+    },
+    "_UNK_DUN_Clank": {
+      "name": "_UNK_DUN_Clank",
+      "file": "sfx/battle/_UNK_DUN_Clank.ogg",
+      "size_bytes": 17723
+    },
+    "_UNK_DUN_Drill": {
+      "name": "_UNK_DUN_Drill",
+      "file": "sfx/battle/_UNK_DUN_Drill.ogg",
+      "size_bytes": 15291
+    },
+    "_UNK_DUN_Dusty": {
+      "name": "_UNK_DUN_Dusty",
+      "file": "sfx/battle/_UNK_DUN_Dusty.ogg",
+      "size_bytes": 12493
+    },
+    "_UNK_DUN_Echo_Hit": {
+      "name": "_UNK_DUN_Echo_Hit",
+      "file": "sfx/battle/_UNK_DUN_Echo_Hit.ogg",
+      "size_bytes": 14051
+    },
+    "_UNK_DUN_Electric": {
+      "name": "_UNK_DUN_Electric",
+      "file": "sfx/battle/_UNK_DUN_Electric.ogg",
+      "size_bytes": 9930
+    },
+    "_UNK_DUN_Energy": {
+      "name": "_UNK_DUN_Energy",
+      "file": "sfx/battle/_UNK_DUN_Energy.ogg",
+      "size_bytes": 12422
+    },
+    "_UNK_DUN_Error_Beep": {
+      "name": "_UNK_DUN_Error_Beep",
+      "file": "sfx/battle/_UNK_DUN_Error_Beep.ogg",
+      "size_bytes": 8180
+    },
+    "_UNK_DUN_Flash": {
+      "name": "_UNK_DUN_Flash",
+      "file": "sfx/battle/_UNK_DUN_Flash.ogg",
+      "size_bytes": 21766
+    },
+    "_UNK_DUN_Harden": {
+      "name": "_UNK_DUN_Harden",
+      "file": "sfx/battle/_UNK_DUN_Harden.ogg",
+      "size_bytes": 6451
+    },
+    "_UNK_DUN_Heave_Up": {
+      "name": "_UNK_DUN_Heave_Up",
+      "file": "sfx/battle/_UNK_DUN_Heave_Up.ogg",
+      "size_bytes": 8875
+    },
+    "_UNK_DUN_Hurl_2": {
+      "name": "_UNK_DUN_Hurl_2",
+      "file": "sfx/battle/_UNK_DUN_Hurl_2.ogg",
+      "size_bytes": 11436
+    },
+    "_UNK_DUN_Mecha": {
+      "name": "_UNK_DUN_Mecha",
+      "file": "sfx/battle/_UNK_DUN_Mecha.ogg",
+      "size_bytes": 15246
+    },
+    "_UNK_DUN_Mist": {
+      "name": "_UNK_DUN_Mist",
+      "file": "sfx/battle/_UNK_DUN_Mist.ogg",
+      "size_bytes": 17250
+    },
+    "_UNK_DUN_Mud": {
+      "name": "_UNK_DUN_Mud",
+      "file": "sfx/battle/_UNK_DUN_Mud.ogg",
+      "size_bytes": 7590
+    },
+    "_UNK_DUN_Mud_2": {
+      "name": "_UNK_DUN_Mud_2",
+      "file": "sfx/battle/_UNK_DUN_Mud_2.ogg",
+      "size_bytes": 7867
+    },
+    "_UNK_DUN_Punch": {
+      "name": "_UNK_DUN_Punch",
+      "file": "sfx/battle/_UNK_DUN_Punch.ogg",
+      "size_bytes": 6193
+    },
+    "_UNK_DUN_Revenge": {
+      "name": "_UNK_DUN_Revenge",
+      "file": "sfx/battle/_UNK_DUN_Revenge.ogg",
+      "size_bytes": 7238
+    },
+    "_UNK_DUN_Rustle": {
+      "name": "_UNK_DUN_Rustle",
+      "file": "sfx/battle/_UNK_DUN_Rustle.ogg",
+      "size_bytes": 10651
+    },
+    "_UNK_DUN_Rustle_2": {
+      "name": "_UNK_DUN_Rustle_2",
+      "file": "sfx/battle/_UNK_DUN_Rustle_2.ogg",
+      "size_bytes": 9120
+    },
+    "_UNK_DUN_Rustle_3": {
+      "name": "_UNK_DUN_Rustle_3",
+      "file": "sfx/battle/_UNK_DUN_Rustle_3.ogg",
+      "size_bytes": 10481
+    },
+    "_UNK_DUN_Sand": {
+      "name": "_UNK_DUN_Sand",
+      "file": "sfx/battle/_UNK_DUN_Sand.ogg",
+      "size_bytes": 9408
+    },
+    "_UNK_DUN_Sand_2": {
+      "name": "_UNK_DUN_Sand_2",
+      "file": "sfx/battle/_UNK_DUN_Sand_2.ogg",
+      "size_bytes": 8643
+    },
+    "_UNK_DUN_Scratch": {
+      "name": "_UNK_DUN_Scratch",
+      "file": "sfx/battle/_UNK_DUN_Scratch.ogg",
+      "size_bytes": 6415
+    },
+    "_UNK_DUN_Scratch_2": {
+      "name": "_UNK_DUN_Scratch_2",
+      "file": "sfx/battle/_UNK_DUN_Scratch_2.ogg",
+      "size_bytes": 6611
+    },
+    "_UNK_DUN_Seismic": {
+      "name": "_UNK_DUN_Seismic",
+      "file": "sfx/battle/_UNK_DUN_Seismic.ogg",
+      "size_bytes": 40037
+    },
+    "_UNK_DUN_Shatter": {
+      "name": "_UNK_DUN_Shatter",
+      "file": "sfx/battle/_UNK_DUN_Shatter.ogg",
+      "size_bytes": 8133
+    },
+    "_UNK_DUN_Shatter_2": {
+      "name": "_UNK_DUN_Shatter_2",
+      "file": "sfx/battle/_UNK_DUN_Shatter_2.ogg",
+      "size_bytes": 13317
+    },
+    "_UNK_DUN_Shot": {
+      "name": "_UNK_DUN_Shot",
+      "file": "sfx/battle/_UNK_DUN_Shot.ogg",
+      "size_bytes": 7948
+    },
+    "_UNK_DUN_Shuffle": {
+      "name": "_UNK_DUN_Shuffle",
+      "file": "sfx/battle/_UNK_DUN_Shuffle.ogg",
+      "size_bytes": 12082
+    },
+    "_UNK_DUN_Slip": {
+      "name": "_UNK_DUN_Slip",
+      "file": "sfx/battle/_UNK_DUN_Slip.ogg",
+      "size_bytes": 6330
+    },
+    "_UNK_DUN_Sneeze": {
+      "name": "_UNK_DUN_Sneeze",
+      "file": "sfx/battle/_UNK_DUN_Sneeze.ogg",
+      "size_bytes": 7894
+    },
+    "_UNK_DUN_Splash": {
+      "name": "_UNK_DUN_Splash",
+      "file": "sfx/battle/_UNK_DUN_Splash.ogg",
+      "size_bytes": 14693
+    },
+    "_UNK_DUN_Spray": {
+      "name": "_UNK_DUN_Spray",
+      "file": "sfx/battle/_UNK_DUN_Spray.ogg",
+      "size_bytes": 9930
+    },
+    "_UNK_DUN_Spray_2": {
+      "name": "_UNK_DUN_Spray_2",
+      "file": "sfx/battle/_UNK_DUN_Spray_2.ogg",
+      "size_bytes": 9657
+    },
+    "_UNK_DUN_Spray_Hit": {
+      "name": "_UNK_DUN_Spray_Hit",
+      "file": "sfx/battle/_UNK_DUN_Spray_Hit.ogg",
+      "size_bytes": 11731
+    },
+    "_UNK_DUN_Spray_Soft": {
+      "name": "_UNK_DUN_Spray_Soft",
+      "file": "sfx/battle/_UNK_DUN_Spray_Soft.ogg",
+      "size_bytes": 10652
+    },
+    "_UNK_DUN_Spreading_Light": {
+      "name": "_UNK_DUN_Spreading_Light",
+      "file": "sfx/battle/_UNK_DUN_Spreading_Light.ogg",
+      "size_bytes": 24419
+    },
+    "_UNK_DUN_Suspense": {
+      "name": "_UNK_DUN_Suspense",
+      "file": "sfx/battle/_UNK_DUN_Suspense.ogg",
+      "size_bytes": 24412
+    },
+    "_UNK_DUN_Taunt": {
+      "name": "_UNK_DUN_Taunt",
+      "file": "sfx/battle/_UNK_DUN_Taunt.ogg",
+      "size_bytes": 9969
+    },
+    "_UNK_DUN_Throw": {
+      "name": "_UNK_DUN_Throw",
+      "file": "sfx/battle/_UNK_DUN_Throw.ogg",
+      "size_bytes": 9464
+    },
+    "_UNK_DUN_Throw_Card": {
+      "name": "_UNK_DUN_Throw_Card",
+      "file": "sfx/battle/_UNK_DUN_Throw_Card.ogg",
+      "size_bytes": 8791
+    },
+    "_UNK_DUN_Twinkle": {
+      "name": "_UNK_DUN_Twinkle",
+      "file": "sfx/battle/_UNK_DUN_Twinkle.ogg",
+      "size_bytes": 12212
+    },
+    "_UNK_DUN_Water_Charge": {
+      "name": "_UNK_DUN_Water_Charge",
+      "file": "sfx/battle/_UNK_DUN_Water_Charge.ogg",
+      "size_bytes": 12452
+    },
+    "_UNK_DUN_Water_Drop": {
+      "name": "_UNK_DUN_Water_Drop",
+      "file": "sfx/battle/_UNK_DUN_Water_Drop.ogg",
+      "size_bytes": 9470
+    },
+    "_UNK_DUN_Water_Echo": {
+      "name": "_UNK_DUN_Water_Echo",
+      "file": "sfx/battle/_UNK_DUN_Water_Echo.ogg",
+      "size_bytes": 11490
+    },
+    "_UNK_DUN_Water_Echo_2": {
+      "name": "_UNK_DUN_Water_Echo_2",
+      "file": "sfx/battle/_UNK_DUN_Water_Echo_2.ogg",
+      "size_bytes": 11677
+    },
+    "_UNK_DUN_Water_Up_2": {
+      "name": "_UNK_DUN_Water_Up_2",
+      "file": "sfx/battle/_UNK_DUN_Water_Up_2.ogg",
+      "size_bytes": 6701
+    },
+    "_UNK_DUN_Water_Up_3": {
+      "name": "_UNK_DUN_Water_Up_3",
+      "file": "sfx/battle/_UNK_DUN_Water_Up_3.ogg",
+      "size_bytes": 10208
+    },
+    "_UNK_DUN_Whip": {
+      "name": "_UNK_DUN_Whip",
+      "file": "sfx/battle/_UNK_DUN_Whip.ogg",
+      "size_bytes": 7842
+    },
+    "_UNK_DUN_Whip_2": {
+      "name": "_UNK_DUN_Whip_2",
+      "file": "sfx/battle/_UNK_DUN_Whip_2.ogg",
+      "size_bytes": 7406
+    },
+    "_UNK_DUN_Wrap": {
+      "name": "_UNK_DUN_Wrap",
+      "file": "sfx/battle/_UNK_DUN_Wrap.ogg",
+      "size_bytes": 16409
+    },
+    "_UNK_EVT_001": {
+      "name": "_UNK_EVT_001",
+      "file": "sfx/battle/_UNK_EVT_001.ogg",
+      "size_bytes": 7412
+    },
+    "_UNK_EVT_002": {
+      "name": "_UNK_EVT_002",
+      "file": "sfx/battle/_UNK_EVT_002.ogg",
+      "size_bytes": 9970
+    },
+    "_UNK_EVT_003": {
+      "name": "_UNK_EVT_003",
+      "file": "sfx/battle/_UNK_EVT_003.ogg",
+      "size_bytes": 25058
+    },
+    "_UNK_EVT_004": {
+      "name": "_UNK_EVT_004",
+      "file": "sfx/battle/_UNK_EVT_004.ogg",
+      "size_bytes": 53886
+    },
+    "_UNK_EVT_005": {
+      "name": "_UNK_EVT_005",
+      "file": "sfx/battle/_UNK_EVT_005.ogg",
+      "size_bytes": 17112
+    },
+    "_UNK_EVT_006": {
+      "name": "_UNK_EVT_006",
+      "file": "sfx/battle/_UNK_EVT_006.ogg",
+      "size_bytes": 18868
+    },
+    "_UNK_EVT_007": {
+      "name": "_UNK_EVT_007",
+      "file": "sfx/battle/_UNK_EVT_007.ogg",
+      "size_bytes": 65949
+    },
+    "_UNK_EVT_008": {
+      "name": "_UNK_EVT_008",
+      "file": "sfx/battle/_UNK_EVT_008.ogg",
+      "size_bytes": 6242
+    },
+    "_UNK_EVT_009": {
+      "name": "_UNK_EVT_009",
+      "file": "sfx/battle/_UNK_EVT_009.ogg",
+      "size_bytes": 6874
+    },
+    "_UNK_EVT_010": {
+      "name": "_UNK_EVT_010",
+      "file": "sfx/battle/_UNK_EVT_010.ogg",
+      "size_bytes": 7119
+    },
+    "_UNK_EVT_011": {
+      "name": "_UNK_EVT_011",
+      "file": "sfx/battle/_UNK_EVT_011.ogg",
+      "size_bytes": 7134
+    },
+    "_UNK_EVT_012": {
+      "name": "_UNK_EVT_012",
+      "file": "sfx/battle/_UNK_EVT_012.ogg",
+      "size_bytes": 9356
+    },
+    "_UNK_EVT_013": {
+      "name": "_UNK_EVT_013",
+      "file": "sfx/battle/_UNK_EVT_013.ogg",
+      "size_bytes": 8593
+    },
+    "_UNK_EVT_014": {
+      "name": "_UNK_EVT_014",
+      "file": "sfx/battle/_UNK_EVT_014.ogg",
+      "size_bytes": 8402
+    },
+    "_UNK_EVT_015": {
+      "name": "_UNK_EVT_015",
+      "file": "sfx/battle/_UNK_EVT_015.ogg",
+      "size_bytes": 7042
+    },
+    "_UNK_EVT_016": {
+      "name": "_UNK_EVT_016",
+      "file": "sfx/battle/_UNK_EVT_016.ogg",
+      "size_bytes": 15609
+    },
+    "_UNK_EVT_017": {
+      "name": "_UNK_EVT_017",
+      "file": "sfx/battle/_UNK_EVT_017.ogg",
+      "size_bytes": 21826
+    },
+    "_UNK_EVT_018": {
+      "name": "_UNK_EVT_018",
+      "file": "sfx/battle/_UNK_EVT_018.ogg",
+      "size_bytes": 8084
+    },
+    "_UNK_EVT_019": {
+      "name": "_UNK_EVT_019",
+      "file": "sfx/battle/_UNK_EVT_019.ogg",
+      "size_bytes": 9256
+    },
+    "_UNK_EVT_020": {
+      "name": "_UNK_EVT_020",
+      "file": "sfx/battle/_UNK_EVT_020.ogg",
+      "size_bytes": 40544
+    },
+    "_UNK_EVT_021": {
+      "name": "_UNK_EVT_021",
+      "file": "sfx/battle/_UNK_EVT_021.ogg",
+      "size_bytes": 47399
+    },
+    "_UNK_EVT_022": {
+      "name": "_UNK_EVT_022",
+      "file": "sfx/battle/_UNK_EVT_022.ogg",
+      "size_bytes": 109179
+    },
+    "_UNK_EVT_023": {
+      "name": "_UNK_EVT_023",
+      "file": "sfx/battle/_UNK_EVT_023.ogg",
+      "size_bytes": 12950
+    },
+    "_UNK_EVT_024": {
+      "name": "_UNK_EVT_024",
+      "file": "sfx/battle/_UNK_EVT_024.ogg",
+      "size_bytes": 20633
+    },
+    "_UNK_EVT_025": {
+      "name": "_UNK_EVT_025",
+      "file": "sfx/battle/_UNK_EVT_025.ogg",
+      "size_bytes": 21904
+    },
+    "_UNK_EVT_026": {
+      "name": "_UNK_EVT_026",
+      "file": "sfx/battle/_UNK_EVT_026.ogg",
+      "size_bytes": 76620
+    },
+    "_UNK_EVT_027": {
+      "name": "_UNK_EVT_027",
+      "file": "sfx/battle/_UNK_EVT_027.ogg",
+      "size_bytes": 52381
+    },
+    "_UNK_EVT_028": {
+      "name": "_UNK_EVT_028",
+      "file": "sfx/battle/_UNK_EVT_028.ogg",
+      "size_bytes": 17235
+    },
+    "_UNK_EVT_029": {
+      "name": "_UNK_EVT_029",
+      "file": "sfx/battle/_UNK_EVT_029.ogg",
+      "size_bytes": 13296
+    },
+    "_UNK_EVT_030": {
+      "name": "_UNK_EVT_030",
+      "file": "sfx/battle/_UNK_EVT_030.ogg",
+      "size_bytes": 127063
+    },
+    "_UNK_EVT_031": {
+      "name": "_UNK_EVT_031",
+      "file": "sfx/battle/_UNK_EVT_031.ogg",
+      "size_bytes": 22995
+    },
+    "_UNK_EVT_032": {
+      "name": "_UNK_EVT_032",
+      "file": "sfx/battle/_UNK_EVT_032.ogg",
+      "size_bytes": 7745
+    },
+    "_UNK_EVT_033": {
+      "name": "_UNK_EVT_033",
+      "file": "sfx/battle/_UNK_EVT_033.ogg",
+      "size_bytes": 21968
+    },
+    "_UNK_EVT_034": {
+      "name": "_UNK_EVT_034",
+      "file": "sfx/battle/_UNK_EVT_034.ogg",
+      "size_bytes": 31428
+    },
+    "_UNK_EVT_035": {
+      "name": "_UNK_EVT_035",
+      "file": "sfx/battle/_UNK_EVT_035.ogg",
+      "size_bytes": 56400
+    },
+    "_UNK_EVT_036": {
+      "name": "_UNK_EVT_036",
+      "file": "sfx/battle/_UNK_EVT_036.ogg",
+      "size_bytes": 24776
+    },
+    "_UNK_EVT_037": {
+      "name": "_UNK_EVT_037",
+      "file": "sfx/battle/_UNK_EVT_037.ogg",
+      "size_bytes": 31252
+    },
+    "_UNK_EVT_038": {
+      "name": "_UNK_EVT_038",
+      "file": "sfx/battle/_UNK_EVT_038.ogg",
+      "size_bytes": 16696
+    },
+    "_UNK_EVT_039": {
+      "name": "_UNK_EVT_039",
+      "file": "sfx/battle/_UNK_EVT_039.ogg",
+      "size_bytes": 17172
+    },
+    "_UNK_EVT_040": {
+      "name": "_UNK_EVT_040",
+      "file": "sfx/battle/_UNK_EVT_040.ogg",
+      "size_bytes": 10126
+    },
+    "_UNK_EVT_041": {
+      "name": "_UNK_EVT_041",
+      "file": "sfx/battle/_UNK_EVT_041.ogg",
+      "size_bytes": 18758
+    },
+    "_UNK_EVT_042": {
+      "name": "_UNK_EVT_042",
+      "file": "sfx/battle/_UNK_EVT_042.ogg",
+      "size_bytes": 131800
+    },
+    "_UNK_EVT_043": {
+      "name": "_UNK_EVT_043",
+      "file": "sfx/battle/_UNK_EVT_043.ogg",
+      "size_bytes": 15906
+    },
+    "_UNK_EVT_044": {
+      "name": "_UNK_EVT_044",
+      "file": "sfx/battle/_UNK_EVT_044.ogg",
+      "size_bytes": 31385
+    },
+    "_UNK_EVT_045": {
+      "name": "_UNK_EVT_045",
+      "file": "sfx/battle/_UNK_EVT_045.ogg",
+      "size_bytes": 102700
+    },
+    "_UNK_EVT_046": {
+      "name": "_UNK_EVT_046",
+      "file": "sfx/battle/_UNK_EVT_046.ogg",
+      "size_bytes": 18030
+    },
+    "_UNK_EVT_047": {
+      "name": "_UNK_EVT_047",
+      "file": "sfx/battle/_UNK_EVT_047.ogg",
+      "size_bytes": 13513
+    },
+    "_UNK_EVT_048": {
+      "name": "_UNK_EVT_048",
+      "file": "sfx/battle/_UNK_EVT_048.ogg",
+      "size_bytes": 19472
+    },
+    "_UNK_EVT_049": {
+      "name": "_UNK_EVT_049",
+      "file": "sfx/battle/_UNK_EVT_049.ogg",
+      "size_bytes": 53358
+    },
+    "_UNK_EVT_050": {
+      "name": "_UNK_EVT_050",
+      "file": "sfx/battle/_UNK_EVT_050.ogg",
+      "size_bytes": 16903
+    },
+    "_UNK_EVT_051": {
+      "name": "_UNK_EVT_051",
+      "file": "sfx/battle/_UNK_EVT_051.ogg",
+      "size_bytes": 81613
+    },
+    "_UNK_EVT_052": {
+      "name": "_UNK_EVT_052",
+      "file": "sfx/battle/_UNK_EVT_052.ogg",
+      "size_bytes": 8093
+    },
+    "_UNK_EVT_053": {
+      "name": "_UNK_EVT_053",
+      "file": "sfx/battle/_UNK_EVT_053.ogg",
+      "size_bytes": 110983
+    },
+    "_UNK_EVT_054": {
+      "name": "_UNK_EVT_054",
+      "file": "sfx/battle/_UNK_EVT_054.ogg",
+      "size_bytes": 10701
+    },
+    "_UNK_EVT_055": {
+      "name": "_UNK_EVT_055",
+      "file": "sfx/battle/_UNK_EVT_055.ogg",
+      "size_bytes": 14264
+    },
+    "_UNK_EVT_056": {
+      "name": "_UNK_EVT_056",
+      "file": "sfx/battle/_UNK_EVT_056.ogg",
+      "size_bytes": 7973
+    },
+    "_UNK_EVT_057": {
+      "name": "_UNK_EVT_057",
+      "file": "sfx/battle/_UNK_EVT_057.ogg",
+      "size_bytes": 41577
+    },
+    "_UNK_EVT_058": {
+      "name": "_UNK_EVT_058",
+      "file": "sfx/battle/_UNK_EVT_058.ogg",
+      "size_bytes": 10140
+    },
+    "_UNK_EVT_059": {
+      "name": "_UNK_EVT_059",
+      "file": "sfx/battle/_UNK_EVT_059.ogg",
+      "size_bytes": 127164
+    },
+    "_UNK_EVT_060": {
+      "name": "_UNK_EVT_060",
+      "file": "sfx/battle/_UNK_EVT_060.ogg",
+      "size_bytes": 9531
+    },
+    "_UNK_EVT_061": {
+      "name": "_UNK_EVT_061",
+      "file": "sfx/battle/_UNK_EVT_061.ogg",
+      "size_bytes": 15566
+    },
+    "_UNK_EVT_062": {
+      "name": "_UNK_EVT_062",
+      "file": "sfx/battle/_UNK_EVT_062.ogg",
+      "size_bytes": 93323
+    },
+    "_UNK_EVT_063": {
+      "name": "_UNK_EVT_063",
+      "file": "sfx/battle/_UNK_EVT_063.ogg",
+      "size_bytes": 30503
+    },
+    "_UNK_EVT_064": {
+      "name": "_UNK_EVT_064",
+      "file": "sfx/battle/_UNK_EVT_064.ogg",
+      "size_bytes": 16695
+    },
+    "_UNK_EVT_065": {
+      "name": "_UNK_EVT_065",
+      "file": "sfx/battle/_UNK_EVT_065.ogg",
+      "size_bytes": 6764
+    },
+    "_UNK_EVT_066": {
+      "name": "_UNK_EVT_066",
+      "file": "sfx/battle/_UNK_EVT_066.ogg",
+      "size_bytes": 22165
+    },
+    "_UNK_EVT_067": {
+      "name": "_UNK_EVT_067",
+      "file": "sfx/battle/_UNK_EVT_067.ogg",
+      "size_bytes": 47125
+    },
+    "_UNK_EVT_068": {
+      "name": "_UNK_EVT_068",
+      "file": "sfx/battle/_UNK_EVT_068.ogg",
+      "size_bytes": 12461
+    },
+    "_UNK_EVT_069": {
+      "name": "_UNK_EVT_069",
+      "file": "sfx/battle/_UNK_EVT_069.ogg",
+      "size_bytes": 15698
+    },
+    "_UNK_EVT_070": {
+      "name": "_UNK_EVT_070",
+      "file": "sfx/battle/_UNK_EVT_070.ogg",
+      "size_bytes": 44824
+    },
+    "_UNK_EVT_071": {
+      "name": "_UNK_EVT_071",
+      "file": "sfx/battle/_UNK_EVT_071.ogg",
+      "size_bytes": 15721
+    },
+    "_UNK_EVT_072": {
+      "name": "_UNK_EVT_072",
+      "file": "sfx/battle/_UNK_EVT_072.ogg",
+      "size_bytes": 47103
+    },
+    "_UNK_EVT_073": {
+      "name": "_UNK_EVT_073",
+      "file": "sfx/battle/_UNK_EVT_073.ogg",
+      "size_bytes": 25864
+    },
+    "_UNK_EVT_074": {
+      "name": "_UNK_EVT_074",
+      "file": "sfx/battle/_UNK_EVT_074.ogg",
+      "size_bytes": 23220
+    },
+    "_UNK_EVT_075": {
+      "name": "_UNK_EVT_075",
+      "file": "sfx/battle/_UNK_EVT_075.ogg",
+      "size_bytes": 10588
+    },
+    "_UNK_EVT_076": {
+      "name": "_UNK_EVT_076",
+      "file": "sfx/battle/_UNK_EVT_076.ogg",
+      "size_bytes": 106248
+    },
+    "_UNK_EVT_077": {
+      "name": "_UNK_EVT_077",
+      "file": "sfx/battle/_UNK_EVT_077.ogg",
+      "size_bytes": 29672
+    },
+    "_UNK_EVT_078": {
+      "name": "_UNK_EVT_078",
+      "file": "sfx/battle/_UNK_EVT_078.ogg",
+      "size_bytes": 35052
+    },
+    "_UNK_EVT_079": {
+      "name": "_UNK_EVT_079",
+      "file": "sfx/battle/_UNK_EVT_079.ogg",
+      "size_bytes": 58234
+    },
+    "_UNK_EVT_080": {
+      "name": "_UNK_EVT_080",
+      "file": "sfx/battle/_UNK_EVT_080.ogg",
+      "size_bytes": 13492
+    },
+    "_UNK_EVT_081": {
+      "name": "_UNK_EVT_081",
+      "file": "sfx/battle/_UNK_EVT_081.ogg",
+      "size_bytes": 96679
+    },
+    "_UNK_EVT_082": {
+      "name": "_UNK_EVT_082",
+      "file": "sfx/battle/_UNK_EVT_082.ogg",
+      "size_bytes": 24461
+    },
+    "_UNK_EVT_083": {
+      "name": "_UNK_EVT_083",
+      "file": "sfx/battle/_UNK_EVT_083.ogg",
+      "size_bytes": 102574
+    },
+    "_UNK_EVT_084": {
+      "name": "_UNK_EVT_084",
+      "file": "sfx/battle/_UNK_EVT_084.ogg",
+      "size_bytes": 41188
+    },
+    "_UNK_EVT_085": {
+      "name": "_UNK_EVT_085",
+      "file": "sfx/battle/_UNK_EVT_085.ogg",
+      "size_bytes": 9654
+    },
+    "_UNK_EVT_086": {
+      "name": "_UNK_EVT_086",
+      "file": "sfx/battle/_UNK_EVT_086.ogg",
+      "size_bytes": 22446
+    },
+    "_UNK_EVT_087": {
+      "name": "_UNK_EVT_087",
+      "file": "sfx/battle/_UNK_EVT_087.ogg",
+      "size_bytes": 29606
+    },
+    "_UNK_EVT_088": {
+      "name": "_UNK_EVT_088",
+      "file": "sfx/battle/_UNK_EVT_088.ogg",
+      "size_bytes": 156212
+    },
+    "_UNK_EVT_089": {
+      "name": "_UNK_EVT_089",
+      "file": "sfx/battle/_UNK_EVT_089.ogg",
+      "size_bytes": 21853
+    },
+    "_UNK_EVT_090": {
+      "name": "_UNK_EVT_090",
+      "file": "sfx/battle/_UNK_EVT_090.ogg",
+      "size_bytes": 120225
+    },
+    "_UNK_EVT_091": {
+      "name": "_UNK_EVT_091",
+      "file": "sfx/battle/_UNK_EVT_091.ogg",
+      "size_bytes": 23861
+    },
+    "_UNK_EVT_092": {
+      "name": "_UNK_EVT_092",
+      "file": "sfx/battle/_UNK_EVT_092.ogg",
+      "size_bytes": 44004
+    },
+    "_UNK_EVT_093": {
+      "name": "_UNK_EVT_093",
+      "file": "sfx/battle/_UNK_EVT_093.ogg",
+      "size_bytes": 12335
+    },
+    "_UNK_EVT_094": {
+      "name": "_UNK_EVT_094",
+      "file": "sfx/battle/_UNK_EVT_094.ogg",
+      "size_bytes": 7244
+    },
+    "_UNK_EVT_095": {
+      "name": "_UNK_EVT_095",
+      "file": "sfx/battle/_UNK_EVT_095.ogg",
+      "size_bytes": 21331
+    },
+    "_UNK_EVT_096": {
+      "name": "_UNK_EVT_096",
+      "file": "sfx/battle/_UNK_EVT_096.ogg",
+      "size_bytes": 34901
+    },
+    "_UNK_EVT_097": {
+      "name": "_UNK_EVT_097",
+      "file": "sfx/battle/_UNK_EVT_097.ogg",
+      "size_bytes": 51308
+    },
+    "_UNK_EVT_098": {
+      "name": "_UNK_EVT_098",
+      "file": "sfx/battle/_UNK_EVT_098.ogg",
+      "size_bytes": 21541
+    },
+    "_UNK_EVT_099": {
+      "name": "_UNK_EVT_099",
+      "file": "sfx/battle/_UNK_EVT_099.ogg",
+      "size_bytes": 118149
+    },
+    "_UNK_EVT_100": {
+      "name": "_UNK_EVT_100",
+      "file": "sfx/battle/_UNK_EVT_100.ogg",
+      "size_bytes": 39546
+    },
+    "_UNK_EVT_101": {
+      "name": "_UNK_EVT_101",
+      "file": "sfx/battle/_UNK_EVT_101.ogg",
+      "size_bytes": 19349
+    },
+    "_UNK_EVT_102": {
+      "name": "_UNK_EVT_102",
+      "file": "sfx/battle/_UNK_EVT_102.ogg",
+      "size_bytes": 18863
+    },
+    "_UNK_EVT_103": {
+      "name": "_UNK_EVT_103",
+      "file": "sfx/battle/_UNK_EVT_103.ogg",
+      "size_bytes": 16357
+    },
+    "_UNK_EVT_104": {
+      "name": "_UNK_EVT_104",
+      "file": "sfx/battle/_UNK_EVT_104.ogg",
+      "size_bytes": 7561
+    },
+    "_UNK_EVT_105": {
+      "name": "_UNK_EVT_105",
+      "file": "sfx/battle/_UNK_EVT_105.ogg",
+      "size_bytes": 8853
+    },
+    "_UNK_EVT_106": {
+      "name": "_UNK_EVT_106",
+      "file": "sfx/battle/_UNK_EVT_106.ogg",
+      "size_bytes": 135816
+    },
+    "_UNK_EVT_107": {
+      "name": "_UNK_EVT_107",
+      "file": "sfx/battle/_UNK_EVT_107.ogg",
+      "size_bytes": 22925
+    },
+    "_UNK_EVT_108": {
+      "name": "_UNK_EVT_108",
+      "file": "sfx/battle/_UNK_EVT_108.ogg",
+      "size_bytes": 37621
+    },
+    "_UNK_EVT_109": {
+      "name": "_UNK_EVT_109",
+      "file": "sfx/battle/_UNK_EVT_109.ogg",
+      "size_bytes": 39116
+    },
+    "_UNK_EVT_110": {
+      "name": "_UNK_EVT_110",
+      "file": "sfx/battle/_UNK_EVT_110.ogg",
+      "size_bytes": 43732
+    },
+    "_UNK_EVT_111": {
+      "name": "_UNK_EVT_111",
+      "file": "sfx/battle/_UNK_EVT_111.ogg",
+      "size_bytes": 9725
+    },
+    "_UNK_EVT_112": {
+      "name": "_UNK_EVT_112",
+      "file": "sfx/battle/_UNK_EVT_112.ogg",
+      "size_bytes": 39301
+    },
+    "_UNK_EVT_113": {
+      "name": "_UNK_EVT_113",
+      "file": "sfx/battle/_UNK_EVT_113.ogg",
+      "size_bytes": 54755
+    },
+    "_UNK_EVT_114": {
+      "name": "_UNK_EVT_114",
+      "file": "sfx/battle/_UNK_EVT_114.ogg",
+      "size_bytes": 28070
+    },
+    "_UNK_EVT_115": {
+      "name": "_UNK_EVT_115",
+      "file": "sfx/battle/_UNK_EVT_115.ogg",
+      "size_bytes": 9547
+    },
+    "_UNK_EVT_116": {
+      "name": "_UNK_EVT_116",
+      "file": "sfx/battle/_UNK_EVT_116.ogg",
+      "size_bytes": 7984
+    },
+    "_UNK_EVT_117": {
+      "name": "_UNK_EVT_117",
+      "file": "sfx/battle/_UNK_EVT_117.ogg",
+      "size_bytes": 101260
+    },
+    "_UNK_EVT_118": {
+      "name": "_UNK_EVT_118",
+      "file": "sfx/battle/_UNK_EVT_118.ogg",
+      "size_bytes": 6990
+    },
+    "_UNK_EVT_119": {
+      "name": "_UNK_EVT_119",
+      "file": "sfx/battle/_UNK_EVT_119.ogg",
+      "size_bytes": 25180
+    },
+    "_UNK_EVT_120": {
+      "name": "_UNK_EVT_120",
+      "file": "sfx/battle/_UNK_EVT_120.ogg",
+      "size_bytes": 10198
+    },
+    "_UNK_EVT_121": {
+      "name": "_UNK_EVT_121",
+      "file": "sfx/battle/_UNK_EVT_121.ogg",
+      "size_bytes": 24176
+    },
+    "_UNK_EVT_124": {
+      "name": "_UNK_EVT_124",
+      "file": "sfx/battle/_UNK_EVT_124.ogg",
+      "size_bytes": 14376
+    },
+    "_UNK_EVT_126": {
+      "name": "_UNK_EVT_126",
+      "file": "sfx/battle/_UNK_EVT_126.ogg",
+      "size_bytes": 36361
+    },
+    "_UNK_EVT_127": {
+      "name": "_UNK_EVT_127",
+      "file": "sfx/battle/_UNK_EVT_127.ogg",
+      "size_bytes": 13093
+    },
+    "_UNK_EVT_128": {
+      "name": "_UNK_EVT_128",
+      "file": "sfx/battle/_UNK_EVT_128.ogg",
+      "size_bytes": 7923
+    },
+    "_UNK_EVT_129": {
+      "name": "_UNK_EVT_129",
+      "file": "sfx/battle/_UNK_EVT_129.ogg",
+      "size_bytes": 132807
+    },
+    "_UNK_EVT_130": {
+      "name": "_UNK_EVT_130",
+      "file": "sfx/battle/_UNK_EVT_130.ogg",
+      "size_bytes": 20819
+    },
+    "_UNK_EVT_131": {
+      "name": "_UNK_EVT_131",
+      "file": "sfx/battle/_UNK_EVT_131.ogg",
+      "size_bytes": 13103
+    },
+    "_UNK_EVT_132": {
+      "name": "_UNK_EVT_132",
+      "file": "sfx/battle/_UNK_EVT_132.ogg",
+      "size_bytes": 17799
+    }
+  }
+}

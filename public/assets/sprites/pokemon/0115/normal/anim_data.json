@@ -1,0 +1,134 @@
+{
+  "sprite_id": "0115",
+  "variant": "normal",
+  "dex_id": 115,
+  "name": "Kangaskhan",
+  "form": null,
+  "shadow_size": 2,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 56,
+      "SheetWidth": 200,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 5,
+      "Durations": [
+        30,
+        3,
+        4,
+        3,
+        20
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 56,
+      "SheetWidth": 160,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 96,
+      "SheetWidth": 936,
+      "SheetHeight": 768,
+      "Directions": 8,
+      "FrameCount": 13,
+      "Durations": [
+        1,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 6,
+      "ReturnFrame": 9
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 64,
+      "SheetWidth": 80,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Rotate-Anim.png",
+      "SourceAnim": "Rotate",
+      "CopyOf": "Rotate",
+      "FrameWidth": 32,
+      "FrameHeight": 48,
+      "SheetWidth": 288,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 9,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 8,
+      "ReturnFrame": null
+    }
+  }
+}

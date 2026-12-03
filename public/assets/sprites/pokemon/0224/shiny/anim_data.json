@@ -1,0 +1,128 @@
+{
+  "sprite_id": "0224",
+  "variant": "shiny",
+  "dex_id": 224,
+  "name": "Octillery",
+  "form": null,
+  "shadow_size": 2,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 64,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        24,
+        20
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 40,
+      "SheetWidth": 200,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 5,
+      "Durations": [
+        10,
+        12,
+        8,
+        16,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 72,
+      "SheetWidth": 720,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 64,
+      "SheetWidth": 96,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 56,
+      "FrameHeight": 48,
+      "SheetWidth": 448,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 8,
+      "Durations": [
+        2,
+        3,
+        8,
+        1,
+        1,
+        1,
+        8,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 2,
+      "ReturnFrame": 3
+    }
+  }
+}

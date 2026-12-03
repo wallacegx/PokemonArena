@@ -1,0 +1,140 @@
+{
+  "sprite_id": "0068",
+  "variant": "normal",
+  "dex_id": 68,
+  "name": "Machamp",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 400,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        40,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        12
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 48,
+      "SheetWidth": 128,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        8,
+        10,
+        8,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 72,
+      "FrameHeight": 88,
+      "SheetWidth": 936,
+      "SheetHeight": 704,
+      "Directions": 8,
+      "FrameCount": 13,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 6,
+      "ReturnFrame": 9
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 64,
+      "SheetWidth": 96,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Charge-Anim.png",
+      "SourceAnim": "Charge",
+      "CopyOf": "Charge",
+      "FrameWidth": 40,
+      "FrameHeight": 48,
+      "SheetWidth": 400,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 5,
+      "ReturnFrame": 9
+    }
+  }
+}

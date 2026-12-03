@@ -1,0 +1,129 @@
+{
+  "sprite_id": "0001",
+  "variant": "normal",
+  "dex_id": 1,
+  "name": "Bulbasaur",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 40,
+      "SheetWidth": 96,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 3,
+      "Durations": [
+        40,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 40,
+      "SheetWidth": 240,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 6,
+      "Durations": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 72,
+      "SheetWidth": 704,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 11,
+      "Durations": [
+        4,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "RushFrame": 2,
+      "HitFrame": 5,
+      "ReturnFrame": 7
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 40,
+      "FrameHeight": 56,
+      "SheetWidth": 80,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 32,
+      "FrameHeight": 32,
+      "SheetWidth": 192,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 6,
+      "Durations": [
+        12,
+        4,
+        4,
+        4,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 2,
+      "ReturnFrame": 4
+    }
+  }
+}

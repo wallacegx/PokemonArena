@@ -1,0 +1,141 @@
+{
+  "sprite_id": "0150",
+  "variant": "shiny",
+  "dex_id": 150,
+  "name": "Mewtwo",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 64,
+      "SheetWidth": 256,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 8,
+      "Durations": [
+        40,
+        2,
+        4,
+        6,
+        8,
+        6,
+        4,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 56,
+      "SheetWidth": 288,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 6,
+      "Durations": [
+        12,
+        6,
+        6,
+        12,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 80,
+      "FrameHeight": 88,
+      "SheetWidth": 880,
+      "SheetHeight": 704,
+      "Directions": 8,
+      "FrameCount": 11,
+      "Durations": [
+        2,
+        3,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 2,
+      "HitFrame": 4,
+      "ReturnFrame": 7
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 72,
+      "SheetWidth": 96,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Hover-Anim.png",
+      "SourceAnim": "Hover",
+      "CopyOf": "Hover",
+      "FrameWidth": 48,
+      "FrameHeight": 72,
+      "SheetWidth": 624,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 13,
+      "Durations": [
+        2,
+        2,
+        2,
+        6,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        6,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 4,
+      "ReturnFrame": 9
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "sprite_id": "0585",
+  "variant": "shiny",
+  "dex_id": 585,
+  "name": "Deerling",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 48,
+      "SheetWidth": 168,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        30,
+        6,
+        4,
+        8,
+        5,
+        4,
+        5
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 32,
+      "FrameHeight": 56,
+      "SheetWidth": 192,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 6,
+      "Durations": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 72,
+      "SheetWidth": 704,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 11,
+      "Durations": [
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 2,
+      "HitFrame": 4,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 64,
+      "SheetWidth": 96,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Shoot-Anim.png",
+      "SourceAnim": "Shoot",
+      "CopyOf": "Shoot",
+      "FrameWidth": 48,
+      "FrameHeight": 48,
+      "SheetWidth": 576,
+      "SheetHeight": 384,
+      "Directions": 8,
+      "FrameCount": 12,
+      "Durations": [
+        2,
+        2,
+        6,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": null,
+      "HitFrame": 2,
+      "ReturnFrame": 5
+    }
+  }
+}

@@ -1,0 +1,4000 @@
+{
+  "eggs": [
+    {
+      "id": "Amorphous_Egg_Epic",
+      "name": "Amorphous Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Amorphous_Egg.png",
+      "description": "An egg pulsing with a strange and toxic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Grimer, Gastly, or Koffing) to your team.",
+      "hatchPoolDexIds": [
+        88,
+        92,
+        109
+      ]
+    },
+    {
+      "id": "Amorphous_Egg_Good",
+      "name": "Amorphous Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Amorphous_Egg.png",
+      "description": "An egg pulsing with a strange and toxic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Grimer, Gastly, or Koffing) to your team.",
+      "hatchPoolDexIds": [
+        88,
+        92,
+        109
+      ]
+    },
+    {
+      "id": "Amorphous_Egg_Legendary",
+      "name": "Amorphous Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Amorphous_Egg.png",
+      "description": "An egg pulsing with a strange and toxic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Grimer, Gastly, or Koffing) to your team.",
+      "hatchPoolDexIds": [
+        88,
+        92,
+        109
+      ]
+    },
+    {
+      "id": "Amorphous_Egg_Normal",
+      "name": "Amorphous Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Amorphous_Egg.png",
+      "description": "An egg pulsing with a strange and toxic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Grimer, Gastly, or Koffing) to your team.",
+      "hatchPoolDexIds": [
+        88,
+        92,
+        109
+      ]
+    },
+    {
+      "id": "Amorphous_Egg_Rare",
+      "name": "Amorphous Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Amorphous_Egg.png",
+      "description": "An egg pulsing with a strange and toxic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Grimer, Gastly, or Koffing) to your team.",
+      "hatchPoolDexIds": [
+        88,
+        92,
+        109
+      ]
+    },
+    {
+      "id": "Bug2_Egg_Epic",
+      "name": "Bug2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "An egg covered by a tough, chitinous shell; clicking and buzzing sounds emanate from within.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, Venonat, Scyther, or Pinsir) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48,
+        123,
+        127
+      ]
+    },
+    {
+      "id": "Bug2_Egg_Good",
+      "name": "Bug2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "An egg covered by a tough, chitinous shell; clicking and buzzing sounds emanate from within.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, Venonat, Scyther, or Pinsir) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48,
+        123,
+        127
+      ]
+    },
+    {
+      "id": "Bug2_Egg_Legendary",
+      "name": "Bug2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "An egg covered by a tough, chitinous shell; clicking and buzzing sounds emanate from within.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, Venonat, Scyther, or Pinsir) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48,
+        123,
+        127
+      ]
+    },
+    {
+      "id": "Bug2_Egg_Normal",
+      "name": "Bug2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "An egg covered by a tough, chitinous shell; clicking and buzzing sounds emanate from within.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, Venonat, Scyther, or Pinsir) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48,
+        123,
+        127
+      ]
+    },
+    {
+      "id": "Bug2_Egg_Rare",
+      "name": "Bug2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "An egg covered by a tough, chitinous shell; clicking and buzzing sounds emanate from within.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, Venonat, Scyther, or Pinsir) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48,
+        123,
+        127
+      ]
+    },
+    {
+      "id": "Bug_Egg_Epic",
+      "name": "Bug Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "A small egg emitting a low, constant hum, characteristic of young Bug-type Pokémon.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, or Venonat) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "Bug_Egg_Good",
+      "name": "Bug Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "A small egg emitting a low, constant hum, characteristic of young Bug-type Pokémon.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, or Venonat) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "Bug_Egg_Legendary",
+      "name": "Bug Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "A small egg emitting a low, constant hum, characteristic of young Bug-type Pokémon.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, or Venonat) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "Bug_Egg_Normal",
+      "name": "Bug Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "A small egg emitting a low, constant hum, characteristic of young Bug-type Pokémon.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, or Venonat) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "Bug_Egg_Rare",
+      "name": "Bug Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Bug_Egg.png",
+      "description": "A small egg emitting a low, constant hum, characteristic of young Bug-type Pokémon.\n\nUpon use, consumes the item and adds a random Pokémon (Caterpie, Weedle, Paras, or Venonat) to your team.",
+      "hatchPoolDexIds": [
+        10,
+        13,
+        46,
+        48
+      ]
+    },
+    {
+      "id": "Dragon2_Egg_Epic",
+      "name": "Dragon2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "This egg is heavy and radiates a gentle warmth, pulsing with ancient dragonic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Charmander, Ekans, Horsea, Magikarp, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        4,
+        23,
+        116,
+        129,
+        147
+      ]
+    },
+    {
+      "id": "Dragon2_Egg_Good",
+      "name": "Dragon2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "This egg is heavy and radiates a gentle warmth, pulsing with ancient dragonic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Charmander, Ekans, Horsea, Magikarp, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        4,
+        23,
+        116,
+        129,
+        147
+      ]
+    },
+    {
+      "id": "Dragon2_Egg_Legendary",
+      "name": "Dragon2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "This egg is heavy and radiates a gentle warmth, pulsing with ancient dragonic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Charmander, Ekans, Horsea, Magikarp, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        4,
+        23,
+        116,
+        129,
+        147
+      ]
+    },
+    {
+      "id": "Dragon2_Egg_Normal",
+      "name": "Dragon2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "This egg is heavy and radiates a gentle warmth, pulsing with ancient dragonic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Charmander, Ekans, Horsea, Magikarp, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        4,
+        23,
+        116,
+        129,
+        147
+      ]
+    },
+    {
+      "id": "Dragon2_Egg_Rare",
+      "name": "Dragon2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "This egg is heavy and radiates a gentle warmth, pulsing with ancient dragonic energy.\n\nUpon use, consumes the item and adds a random Pokémon (Charmander, Ekans, Horsea, Magikarp, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        4,
+        23,
+        116,
+        129,
+        147
+      ]
+    },
+    {
+      "id": "Dragon_Egg_Epic",
+      "name": "Dragon Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "The shell of this egg is smooth and moist, and its contents move in a serpentine manner.\n\nUpon use, consumes the item and adds a random Pokémon (Ekans, Horsea, or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        23,
+        116,
+        129
+      ]
+    },
+    {
+      "id": "Dragon_Egg_Good",
+      "name": "Dragon Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "The shell of this egg is smooth and moist, and its contents move in a serpentine manner.\n\nUpon use, consumes the item and adds a random Pokémon (Ekans, Horsea, or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        23,
+        116,
+        129
+      ]
+    },
+    {
+      "id": "Dragon_Egg_Legendary",
+      "name": "Dragon Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "The shell of this egg is smooth and moist, and its contents move in a serpentine manner.\n\nUpon use, consumes the item and adds a random Pokémon (Ekans, Horsea, or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        23,
+        116,
+        129
+      ]
+    },
+    {
+      "id": "Dragon_Egg_Normal",
+      "name": "Dragon Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "The shell of this egg is smooth and moist, and its contents move in a serpentine manner.\n\nUpon use, consumes the item and adds a random Pokémon (Ekans, Horsea, or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        23,
+        116,
+        129
+      ]
+    },
+    {
+      "id": "Dragon_Egg_Rare",
+      "name": "Dragon Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Dragon_Egg.png",
+      "description": "The shell of this egg is smooth and moist, and its contents move in a serpentine manner.\n\nUpon use, consumes the item and adds a random Pokémon (Ekans, Horsea, or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        23,
+        116,
+        129
+      ]
+    },
+    {
+      "id": "Fairy2_Egg_Epic",
+      "name": "Fairy2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "A lovely egg, warm to the touch, emitting sparks of gentle, magical energy.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, Jigglypuff, or Chansey) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39,
+        113
+      ]
+    },
+    {
+      "id": "Fairy2_Egg_Good",
+      "name": "Fairy2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "A lovely egg, warm to the touch, emitting sparks of gentle, magical energy.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, Jigglypuff, or Chansey) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39,
+        113
+      ]
+    },
+    {
+      "id": "Fairy2_Egg_Legendary",
+      "name": "Fairy2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "A lovely egg, warm to the touch, emitting sparks of gentle, magical energy.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, Jigglypuff, or Chansey) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39,
+        113
+      ]
+    },
+    {
+      "id": "Fairy2_Egg_Normal",
+      "name": "Fairy2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "A lovely egg, warm to the touch, emitting sparks of gentle, magical energy.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, Jigglypuff, or Chansey) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39,
+        113
+      ]
+    },
+    {
+      "id": "Fairy2_Egg_Rare",
+      "name": "Fairy2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "A lovely egg, warm to the touch, emitting sparks of gentle, magical energy.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, Jigglypuff, or Chansey) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39,
+        113
+      ]
+    },
+    {
+      "id": "Fairy_Egg_Epic",
+      "name": "Fairy Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "This egg emits a pinkish glow and a low hum, like an electric lullaby.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, or Jigglypuff) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39
+      ]
+    },
+    {
+      "id": "Fairy_Egg_Good",
+      "name": "Fairy Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "This egg emits a pinkish glow and a low hum, like an electric lullaby.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, or Jigglypuff) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39
+      ]
+    },
+    {
+      "id": "Fairy_Egg_Legendary",
+      "name": "Fairy Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "This egg emits a pinkish glow and a low hum, like an electric lullaby.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, or Jigglypuff) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39
+      ]
+    },
+    {
+      "id": "Fairy_Egg_Normal",
+      "name": "Fairy Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "This egg emits a pinkish glow and a low hum, like an electric lullaby.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, or Jigglypuff) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39
+      ]
+    },
+    {
+      "id": "Fairy_Egg_Rare",
+      "name": "Fairy Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Fairy_Egg.png",
+      "description": "This egg emits a pinkish glow and a low hum, like an electric lullaby.\n\nUpon use, consumes the item and adds a random Pokémon (Pikachu, Clefairy, or Jigglypuff) to your team.",
+      "hatchPoolDexIds": [
+        25,
+        35,
+        39
+      ]
+    },
+    {
+      "id": "Field2_Egg_Epic",
+      "name": "Field2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "A robust egg pulsing with the wild instinct of Pokémon that inhabit fields and forests.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, Farfetch'd, Seel, Rhyhorn, Tauros, or Eevee) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        83,
+        86,
+        111,
+        128,
+        133
+      ]
+    },
+    {
+      "id": "Field2_Egg_Good",
+      "name": "Field2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "A robust egg pulsing with the wild instinct of Pokémon that inhabit fields and forests.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, Farfetch'd, Seel, Rhyhorn, Tauros, or Eevee) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        83,
+        86,
+        111,
+        128,
+        133
+      ]
+    },
+    {
+      "id": "Field2_Egg_Legendary",
+      "name": "Field2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "A robust egg pulsing with the wild instinct of Pokémon that inhabit fields and forests.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, Farfetch'd, Seel, Rhyhorn, Tauros, or Eevee) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        83,
+        86,
+        111,
+        128,
+        133
+      ]
+    },
+    {
+      "id": "Field2_Egg_Normal",
+      "name": "Field2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "A robust egg pulsing with the wild instinct of Pokémon that inhabit fields and forests.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, Farfetch'd, Seel, Rhyhorn, Tauros, or Eevee) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        83,
+        86,
+        111,
+        128,
+        133
+      ]
+    },
+    {
+      "id": "Field2_Egg_Rare",
+      "name": "Field2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "A robust egg pulsing with the wild instinct of Pokémon that inhabit fields and forests.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, Farfetch'd, Seel, Rhyhorn, Tauros, or Eevee) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        83,
+        86,
+        111,
+        128,
+        133
+      ]
+    },
+    {
+      "id": "Field_Egg_Epic",
+      "name": "Field Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "An egg vibrating with the fertile energy of the earth, containing a Pokémon with a strong animal instinct.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, or Seel) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        86
+      ]
+    },
+    {
+      "id": "Field_Egg_Good",
+      "name": "Field Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "An egg vibrating with the fertile energy of the earth, containing a Pokémon with a strong animal instinct.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, or Seel) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        86
+      ]
+    },
+    {
+      "id": "Field_Egg_Legendary",
+      "name": "Field Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "An egg vibrating with the fertile energy of the earth, containing a Pokémon with a strong animal instinct.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, or Seel) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        86
+      ]
+    },
+    {
+      "id": "Field_Egg_Normal",
+      "name": "Field Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "An egg vibrating with the fertile energy of the earth, containing a Pokémon with a strong animal instinct.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, or Seel) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        86
+      ]
+    },
+    {
+      "id": "Field_Egg_Rare",
+      "name": "Field Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Field_Egg.png",
+      "description": "An egg vibrating with the fertile energy of the earth, containing a Pokémon with a strong animal instinct.\n\nUpon use, consumes the item and adds a random Pokémon (Rattata, Ekans, Pikachu, Sandshrew, Nidoran-F, Nidoran-M, Vulpix, Diglett, Meowth, Psyduck, Mankey, Growlithe, Ponyta, or Seel) to your team.",
+      "hatchPoolDexIds": [
+        19,
+        23,
+        25,
+        27,
+        29,
+        32,
+        37,
+        50,
+        52,
+        54,
+        56,
+        58,
+        77,
+        86
+      ]
+    },
+    {
+      "id": "Flying2_Egg_Epic",
+      "name": "Flying2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "A surprisingly light egg, but with a shell as hard as rock.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, Farfetch'd, Doduo, or Aerodactyl) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        83,
+        84,
+        142
+      ]
+    },
+    {
+      "id": "Flying2_Egg_Good",
+      "name": "Flying2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "A surprisingly light egg, but with a shell as hard as rock.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, Farfetch'd, Doduo, or Aerodactyl) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        83,
+        84,
+        142
+      ]
+    },
+    {
+      "id": "Flying2_Egg_Legendary",
+      "name": "Flying2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "A surprisingly light egg, but with a shell as hard as rock.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, Farfetch'd, Doduo, or Aerodactyl) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        83,
+        84,
+        142
+      ]
+    },
+    {
+      "id": "Flying2_Egg_Normal",
+      "name": "Flying2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "A surprisingly light egg, but with a shell as hard as rock.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, Farfetch'd, Doduo, or Aerodactyl) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        83,
+        84,
+        142
+      ]
+    },
+    {
+      "id": "Flying2_Egg_Rare",
+      "name": "Flying2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "A surprisingly light egg, but with a shell as hard as rock.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, Farfetch'd, Doduo, or Aerodactyl) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        83,
+        84,
+        142
+      ]
+    },
+    {
+      "id": "Flying_Egg_Epic",
+      "name": "Flying Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "An incredibly light egg, which seems to be carried by the gentlest of breezes.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, or Doduo) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        84
+      ]
+    },
+    {
+      "id": "Flying_Egg_Good",
+      "name": "Flying Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "An incredibly light egg, which seems to be carried by the gentlest of breezes.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, or Doduo) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        84
+      ]
+    },
+    {
+      "id": "Flying_Egg_Legendary",
+      "name": "Flying Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "An incredibly light egg, which seems to be carried by the gentlest of breezes.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, or Doduo) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        84
+      ]
+    },
+    {
+      "id": "Flying_Egg_Normal",
+      "name": "Flying Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "An incredibly light egg, which seems to be carried by the gentlest of breezes.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, or Doduo) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        84
+      ]
+    },
+    {
+      "id": "Flying_Egg_Rare",
+      "name": "Flying Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Flying_Egg.png",
+      "description": "An incredibly light egg, which seems to be carried by the gentlest of breezes.\n\nUpon use, consumes the item and adds a random Pokémon (Pidgey, Spearow, Zubat, or Doduo) to your team.",
+      "hatchPoolDexIds": [
+        16,
+        21,
+        41,
+        84
+      ]
+    },
+    {
+      "id": "Grass2_Egg_Epic",
+      "name": "Grass2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "Small sprouts and vines seem to want to break through the shell of this egg, which pulses with natural energy.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Oddish, Paras, Bellsprout, Exeggcute, or Tangela) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        43,
+        46,
+        69,
+        102,
+        114
+      ]
+    },
+    {
+      "id": "Grass2_Egg_Good",
+      "name": "Grass2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "Small sprouts and vines seem to want to break through the shell of this egg, which pulses with natural energy.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Oddish, Paras, Bellsprout, Exeggcute, or Tangela) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        43,
+        46,
+        69,
+        102,
+        114
+      ]
+    },
+    {
+      "id": "Grass2_Egg_Legendary",
+      "name": "Grass2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "Small sprouts and vines seem to want to break through the shell of this egg, which pulses with natural energy.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Oddish, Paras, Bellsprout, Exeggcute, or Tangela) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        43,
+        46,
+        69,
+        102,
+        114
+      ]
+    },
+    {
+      "id": "Grass2_Egg_Normal",
+      "name": "Grass2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "Small sprouts and vines seem to want to break through the shell of this egg, which pulses with natural energy.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Oddish, Paras, Bellsprout, Exeggcute, or Tangela) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        43,
+        46,
+        69,
+        102,
+        114
+      ]
+    },
+    {
+      "id": "Grass2_Egg_Rare",
+      "name": "Grass2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "Small sprouts and vines seem to want to break through the shell of this egg, which pulses with natural energy.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Oddish, Paras, Bellsprout, Exeggcute, or Tangela) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        43,
+        46,
+        69,
+        102,
+        114
+      ]
+    },
+    {
+      "id": "Grass_Egg_Epic",
+      "name": "Grass Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "An organic egg whose shell is like that of a seed, common in forests and fertile fields.\n\nUpon use, consumes the item and adds a random Pokémon (Oddish, Paras, Bellsprout, or Exeggcute) to your team.",
+      "hatchPoolDexIds": [
+        43,
+        46,
+        69,
+        102
+      ]
+    },
+    {
+      "id": "Grass_Egg_Good",
+      "name": "Grass Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "An organic egg whose shell is like that of a seed, common in forests and fertile fields.\n\nUpon use, consumes the item and adds a random Pokémon (Oddish, Paras, Bellsprout, or Exeggcute) to your team.",
+      "hatchPoolDexIds": [
+        43,
+        46,
+        69,
+        102
+      ]
+    },
+    {
+      "id": "Grass_Egg_Legendary",
+      "name": "Grass Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "An organic egg whose shell is like that of a seed, common in forests and fertile fields.\n\nUpon use, consumes the item and adds a random Pokémon (Oddish, Paras, Bellsprout, or Exeggcute) to your team.",
+      "hatchPoolDexIds": [
+        43,
+        46,
+        69,
+        102
+      ]
+    },
+    {
+      "id": "Grass_Egg_Normal",
+      "name": "Grass Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "An organic egg whose shell is like that of a seed, common in forests and fertile fields.\n\nUpon use, consumes the item and adds a random Pokémon (Oddish, Paras, Bellsprout, or Exeggcute) to your team.",
+      "hatchPoolDexIds": [
+        43,
+        46,
+        69,
+        102
+      ]
+    },
+    {
+      "id": "Grass_Egg_Rare",
+      "name": "Grass Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Grass_Egg.png",
+      "description": "An organic egg whose shell is like that of a seed, common in forests and fertile fields.\n\nUpon use, consumes the item and adds a random Pokémon (Oddish, Paras, Bellsprout, or Exeggcute) to your team.",
+      "hatchPoolDexIds": [
+        43,
+        46,
+        69,
+        102
+      ]
+    },
+    {
+      "id": "Humanlike2_Egg_Epic",
+      "name": "Humanlike2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg with a strangely familiar shape, pulsing with focused and intelligent power.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, Drowzee, Hitmonlee, Hitmonchan, Mr. Mime, Jynx, Electabuzz, or Magmar) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96,
+        106,
+        107,
+        122,
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "id": "Humanlike2_Egg_Good",
+      "name": "Humanlike2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg with a strangely familiar shape, pulsing with focused and intelligent power.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, Drowzee, Hitmonlee, Hitmonchan, Mr. Mime, Jynx, Electabuzz, or Magmar) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96,
+        106,
+        107,
+        122,
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "id": "Humanlike2_Egg_Legendary",
+      "name": "Humanlike2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg with a strangely familiar shape, pulsing with focused and intelligent power.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, Drowzee, Hitmonlee, Hitmonchan, Mr. Mime, Jynx, Electabuzz, or Magmar) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96,
+        106,
+        107,
+        122,
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "id": "Humanlike2_Egg_Normal",
+      "name": "Humanlike2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg with a strangely familiar shape, pulsing with focused and intelligent power.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, Drowzee, Hitmonlee, Hitmonchan, Mr. Mime, Jynx, Electabuzz, or Magmar) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96,
+        106,
+        107,
+        122,
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "id": "Humanlike2_Egg_Rare",
+      "name": "Humanlike2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg with a strangely familiar shape, pulsing with focused and intelligent power.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, Drowzee, Hitmonlee, Hitmonchan, Mr. Mime, Jynx, Electabuzz, or Magmar) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96,
+        106,
+        107,
+        122,
+        124,
+        125,
+        126
+      ]
+    },
+    {
+      "id": "Humanlike_Egg_Epic",
+      "name": "Humanlike Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg emanating an aura of discipline and concentration, preparing the mind or body.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, or Drowzee) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96
+      ]
+    },
+    {
+      "id": "Humanlike_Egg_Good",
+      "name": "Humanlike Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg emanating an aura of discipline and concentration, preparing the mind or body.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, or Drowzee) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96
+      ]
+    },
+    {
+      "id": "Humanlike_Egg_Legendary",
+      "name": "Humanlike Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg emanating an aura of discipline and concentration, preparing the mind or body.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, or Drowzee) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96
+      ]
+    },
+    {
+      "id": "Humanlike_Egg_Normal",
+      "name": "Humanlike Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg emanating an aura of discipline and concentration, preparing the mind or body.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, or Drowzee) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96
+      ]
+    },
+    {
+      "id": "Humanlike_Egg_Rare",
+      "name": "Humanlike Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Humanlike_Egg.png",
+      "description": "An egg emanating an aura of discipline and concentration, preparing the mind or body.\n\nUpon use, consumes the item and adds a random Pokémon (Abra, Machop, or Drowzee) to your team.",
+      "hatchPoolDexIds": [
+        63,
+        66,
+        96
+      ]
+    },
+    {
+      "id": "Mineral2_Egg_Epic",
+      "name": "Mineral2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "An incredibly heavy and dense egg, with a shell as hard as stone and cold as metal.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, Voltorb, or Porygon) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100,
+        137
+      ]
+    },
+    {
+      "id": "Mineral2_Egg_Good",
+      "name": "Mineral2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "An incredibly heavy and dense egg, with a shell as hard as stone and cold as metal.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, Voltorb, or Porygon) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100,
+        137
+      ]
+    },
+    {
+      "id": "Mineral2_Egg_Legendary",
+      "name": "Mineral2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "An incredibly heavy and dense egg, with a shell as hard as stone and cold as metal.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, Voltorb, or Porygon) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100,
+        137
+      ]
+    },
+    {
+      "id": "Mineral2_Egg_Normal",
+      "name": "Mineral2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "An incredibly heavy and dense egg, with a shell as hard as stone and cold as metal.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, Voltorb, or Porygon) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100,
+        137
+      ]
+    },
+    {
+      "id": "Mineral2_Egg_Rare",
+      "name": "Mineral2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "An incredibly heavy and dense egg, with a shell as hard as stone and cold as metal.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, Voltorb, or Porygon) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100,
+        137
+      ]
+    },
+    {
+      "id": "Mineral_Egg_Epic",
+      "name": "Mineral Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "A heavy egg of mineral composition, generating a slight magnetic and static field around it.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, or Voltorb) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100
+      ]
+    },
+    {
+      "id": "Mineral_Egg_Good",
+      "name": "Mineral Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "A heavy egg of mineral composition, generating a slight magnetic and static field around it.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, or Voltorb) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100
+      ]
+    },
+    {
+      "id": "Mineral_Egg_Legendary",
+      "name": "Mineral Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "A heavy egg of mineral composition, generating a slight magnetic and static field around it.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, or Voltorb) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100
+      ]
+    },
+    {
+      "id": "Mineral_Egg_Normal",
+      "name": "Mineral Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "A heavy egg of mineral composition, generating a slight magnetic and static field around it.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, or Voltorb) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100
+      ]
+    },
+    {
+      "id": "Mineral_Egg_Rare",
+      "name": "Mineral Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Mineral_Egg.png",
+      "description": "A heavy egg of mineral composition, generating a slight magnetic and static field around it.\n\nUpon use, consumes the item and adds a random Pokémon (Geodude, Magnemite, Onix, or Voltorb) to your team.",
+      "hatchPoolDexIds": [
+        74,
+        81,
+        95,
+        100
+      ]
+    },
+    {
+      "id": "Monster2_Egg_Epic",
+      "name": "Monster2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "A large and heavy egg with a thick shell, emanating a primal and elemental power.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Charmander, Squirtle, Nidoran-F, Nidoran-M, Slowpoke, Cubone, Lickitung, Rhyhorn, Kangaskhan, Lapras, or Snorlax) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        29,
+        32,
+        79,
+        104,
+        108,
+        111,
+        115,
+        131,
+        143
+      ]
+    },
+    {
+      "id": "Monster2_Egg_Good",
+      "name": "Monster2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "A large and heavy egg with a thick shell, emanating a primal and elemental power.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Charmander, Squirtle, Nidoran-F, Nidoran-M, Slowpoke, Cubone, Lickitung, Rhyhorn, Kangaskhan, Lapras, or Snorlax) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        29,
+        32,
+        79,
+        104,
+        108,
+        111,
+        115,
+        131,
+        143
+      ]
+    },
+    {
+      "id": "Monster2_Egg_Legendary",
+      "name": "Monster2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "A large and heavy egg with a thick shell, emanating a primal and elemental power.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Charmander, Squirtle, Nidoran-F, Nidoran-M, Slowpoke, Cubone, Lickitung, Rhyhorn, Kangaskhan, Lapras, or Snorlax) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        29,
+        32,
+        79,
+        104,
+        108,
+        111,
+        115,
+        131,
+        143
+      ]
+    },
+    {
+      "id": "Monster2_Egg_Normal",
+      "name": "Monster2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "A large and heavy egg with a thick shell, emanating a primal and elemental power.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Charmander, Squirtle, Nidoran-F, Nidoran-M, Slowpoke, Cubone, Lickitung, Rhyhorn, Kangaskhan, Lapras, or Snorlax) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        29,
+        32,
+        79,
+        104,
+        108,
+        111,
+        115,
+        131,
+        143
+      ]
+    },
+    {
+      "id": "Monster2_Egg_Rare",
+      "name": "Monster2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "A large and heavy egg with a thick shell, emanating a primal and elemental power.\n\nUpon use, consumes the item and adds a random Pokémon (Bulbasaur, Charmander, Squirtle, Nidoran-F, Nidoran-M, Slowpoke, Cubone, Lickitung, Rhyhorn, Kangaskhan, Lapras, or Snorlax) to your team.",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        29,
+        32,
+        79,
+        104,
+        108,
+        111,
+        115,
+        131,
+        143
+      ]
+    },
+    {
+      "id": "Monster_Egg_Epic",
+      "name": "Monster Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "An egg with a rugged and stubborn appearance, with a shell resembling rock or bone.\n\nUpon use, consumes the item and adds a random Pokémon (Nidoran♀, Nidoran♂, Slowpoke, Cubone, or Rhyhorn) to your team.",
+      "hatchPoolDexIds": [
+        29,
+        32,
+        79,
+        104,
+        111
+      ]
+    },
+    {
+      "id": "Monster_Egg_Good",
+      "name": "Monster Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "An egg with a rugged and stubborn appearance, with a shell resembling rock or bone.\n\nUpon use, consumes the item and adds a random Pokémon (Nidoran♀, Nidoran♂, Slowpoke, Cubone, or Rhyhorn) to your team.",
+      "hatchPoolDexIds": [
+        29,
+        32,
+        79,
+        104,
+        111
+      ]
+    },
+    {
+      "id": "Monster_Egg_Legendary",
+      "name": "Monster Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "An egg with a rugged and stubborn appearance, with a shell resembling rock or bone.\n\nUpon use, consumes the item and adds a random Pokémon (Nidoran♀, Nidoran♂, Slowpoke, Cubone, or Rhyhorn) to your team.",
+      "hatchPoolDexIds": [
+        29,
+        32,
+        79,
+        104,
+        111
+      ]
+    },
+    {
+      "id": "Monster_Egg_Normal",
+      "name": "Monster Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "An egg with a rugged and stubborn appearance, with a shell resembling rock or bone.\n\nUpon use, consumes the item and adds a random Pokémon (Nidoran♀, Nidoran♂, Slowpoke, Cubone, or Rhyhorn) to your team.",
+      "hatchPoolDexIds": [
+        29,
+        32,
+        79,
+        104,
+        111
+      ]
+    },
+    {
+      "id": "Monster_Egg_Rare",
+      "name": "Monster Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Monster_Egg.png",
+      "description": "An egg with a rugged and stubborn appearance, with a shell resembling rock or bone.\n\nUpon use, consumes the item and adds a random Pokémon (Nidoran♀, Nidoran♂, Slowpoke, Cubone, or Rhyhorn) to your team.",
+      "hatchPoolDexIds": [
+        29,
+        32,
+        79,
+        104,
+        111
+      ]
+    },
+    {
+      "id": "Mystery_Egg_Epic",
+      "name": "Mystery Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.2,
+      "icon": "Mystery_Egg.png",
+      "description": "An epic mystery egg, vibrating with powerful, dormant energy.\nConsuming this item grants a random Pokémon, with a 25% chance of hatching a Legendary Pokémon.\nIf a Legendary hatches: Articuno (30%), Zapdos (30%), Moltres (30%), Mewtwo (8%), Mew (2%).",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63,
+        66,
+        69,
+        72,
+        74,
+        77,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        95,
+        96,
+        92,
+        98,
+        100,
+        102,
+        104,
+        106,
+        107,
+        108,
+        109,
+        111,
+        113,
+        114,
+        115,
+        116,
+        118,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        131,
+        133,
+        132,
+        137,
+        138,
+        140,
+        142,
+        143
+      ]
+    },
+    {
+      "id": "Mystery_Egg_Good",
+      "name": "Mystery Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.2,
+      "icon": "Mystery_Egg.png",
+      "description": "A mysterious egg of good quality. It hums with faint potential.\nConsuming this item grants a random Pokémon, with a 5% chance of hatching a Legendary Pokémon.\nIf a Legendary hatches: Articuno (30%), Zapdos (30%), Moltres (30%), Mewtwo (8%), Mew (2%).",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63,
+        66,
+        69,
+        72,
+        74,
+        77,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        95,
+        96,
+        92,
+        98,
+        100,
+        102,
+        104,
+        106,
+        107,
+        108,
+        109,
+        111,
+        113,
+        114,
+        115,
+        116,
+        118,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        131,
+        133,
+        132,
+        137,
+        138,
+        140,
+        142,
+        143
+      ]
+    },
+    {
+      "id": "Mystery_Egg_Legendary",
+      "name": "Mystery Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.2,
+      "icon": "Mystery_Egg.png",
+      "description": "A legendary mystery egg, radiating an awe-inspiring aura.\nConsuming this item grants a random Pokémon, with a 50% chance of hatching a Legendary Pokémon.\nIf a Legendary hatches: Articuno (30%), Zapdos (30%), Moltres (30%), Mewtwo (8%), Mew (2%).",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63,
+        66,
+        69,
+        72,
+        74,
+        77,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        95,
+        96,
+        92,
+        98,
+        100,
+        102,
+        104,
+        106,
+        107,
+        108,
+        109,
+        111,
+        113,
+        114,
+        115,
+        116,
+        118,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        131,
+        133,
+        132,
+        137,
+        138,
+        140,
+        142,
+        143
+      ]
+    },
+    {
+      "id": "Mystery_Egg_Normal",
+      "name": "Mystery Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.2,
+      "icon": "Mystery_Egg.png",
+      "description": "A perfectly smooth and mysterious egg, showing no traits of its contents.\nConsuming this item grants a random Pokémon, with a 1% chance of hatching a Legendary Pokémon.\nIf a Legendary hatches: Articuno (30%), Zapdos (30%), Moltres (30%), Mewtwo (8%), Mew (2%).",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63,
+        66,
+        69,
+        72,
+        74,
+        77,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        95,
+        96,
+        92,
+        98,
+        100,
+        102,
+        104,
+        106,
+        107,
+        108,
+        109,
+        111,
+        113,
+        114,
+        115,
+        116,
+        118,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        131,
+        133,
+        132,
+        137,
+        138,
+        140,
+        142,
+        143
+      ]
+    },
+    {
+      "id": "Mystery_Egg_Rare",
+      "name": "Mystery Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.2,
+      "icon": "Mystery_Egg.png",
+      "description": "A rare and intriguing mystery egg, emitting a soft, warm glow.\nConsuming this item grants a random Pokémon, with a 15% chance of hatching a Legendary Pokémon.\nIf a Legendary hatches: Articuno (30%), Zapdos (30%), Moltres (30%), Mewtwo (8%), Mew (2%).",
+      "hatchPoolDexIds": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        16,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        32,
+        35,
+        37,
+        39,
+        41,
+        43,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        63,
+        66,
+        69,
+        72,
+        74,
+        77,
+        79,
+        81,
+        83,
+        84,
+        86,
+        88,
+        90,
+        95,
+        96,
+        92,
+        98,
+        100,
+        102,
+        104,
+        106,
+        107,
+        108,
+        109,
+        111,
+        113,
+        114,
+        115,
+        116,
+        118,
+        120,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        131,
+        133,
+        132,
+        137,
+        138,
+        140,
+        142,
+        143
+      ]
+    },
+    {
+      "id": "Water12_Egg_Epic",
+      "name": "Water12 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "An egg with an ancient, fossilized shell, emanating the mysterious power of the deep ocean.\n\nUpon use, consumes the item and adds a random Pokémon (Squirtle, Psyduck, Poliwag, Slowpoke, Seel, Horsea, Lapras, Omanyte, Kabuto, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        7,
+        54,
+        60,
+        79,
+        86,
+        116,
+        131,
+        138,
+        140,
+        147
+      ]
+    },
+    {
+      "id": "Water12_Egg_Good",
+      "name": "Water12 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "An egg with an ancient, fossilized shell, emanating the mysterious power of the deep ocean.\n\nUpon use, consumes the item and adds a random Pokémon (Squirtle, Psyduck, Poliwag, Slowpoke, Seel, Horsea, Lapras, Omanyte, Kabuto, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        7,
+        54,
+        60,
+        79,
+        86,
+        116,
+        131,
+        138,
+        140,
+        147
+      ]
+    },
+    {
+      "id": "Water12_Egg_Legendary",
+      "name": "Water12 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "An egg with an ancient, fossilized shell, emanating the mysterious power of the deep ocean.\n\nUpon use, consumes the item and adds a random Pokémon (Squirtle, Psyduck, Poliwag, Slowpoke, Seel, Horsea, Lapras, Omanyte, Kabuto, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        7,
+        54,
+        60,
+        79,
+        86,
+        116,
+        131,
+        138,
+        140,
+        147
+      ]
+    },
+    {
+      "id": "Water12_Egg_Normal",
+      "name": "Water12 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "An egg with an ancient, fossilized shell, emanating the mysterious power of the deep ocean.\n\nUpon use, consumes the item and adds a random Pokémon (Squirtle, Psyduck, Poliwag, Slowpoke, Seel, Horsea, Lapras, Omanyte, Kabuto, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        7,
+        54,
+        60,
+        79,
+        86,
+        116,
+        131,
+        138,
+        140,
+        147
+      ]
+    },
+    {
+      "id": "Water12_Egg_Rare",
+      "name": "Water12 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "An egg with an ancient, fossilized shell, emanating the mysterious power of the deep ocean.\n\nUpon use, consumes the item and adds a random Pokémon (Squirtle, Psyduck, Poliwag, Slowpoke, Seel, Horsea, Lapras, Omanyte, Kabuto, or Dratini) to your team.",
+      "hatchPoolDexIds": [
+        7,
+        54,
+        60,
+        79,
+        86,
+        116,
+        131,
+        138,
+        140,
+        147
+      ]
+    },
+    {
+      "id": "Water1_Egg_Epic",
+      "name": "Water1 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "The shell of this egg is smooth and always moist, as if it had just come out of the water.\n\nUpon use, consumes the item and adds a random Pokémon (Psyduck, Poliwag, Slowpoke, Seel, or Horsea) to your team.",
+      "hatchPoolDexIds": [
+        54,
+        60,
+        79,
+        86,
+        116
+      ]
+    },
+    {
+      "id": "Water1_Egg_Good",
+      "name": "Water1 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "The shell of this egg is smooth and always moist, as if it had just come out of the water.\n\nUpon use, consumes the item and adds a random Pokémon (Psyduck, Poliwag, Slowpoke, Seel, or Horsea) to your team.",
+      "hatchPoolDexIds": [
+        54,
+        60,
+        79,
+        86,
+        116
+      ]
+    },
+    {
+      "id": "Water1_Egg_Legendary",
+      "name": "Water1 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "The shell of this egg is smooth and always moist, as if it had just come out of the water.\n\nUpon use, consumes the item and adds a random Pokémon (Psyduck, Poliwag, Slowpoke, Seel, or Horsea) to your team.",
+      "hatchPoolDexIds": [
+        54,
+        60,
+        79,
+        86,
+        116
+      ]
+    },
+    {
+      "id": "Water1_Egg_Normal",
+      "name": "Water1 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "The shell of this egg is smooth and always moist, as if it had just come out of the water.\n\nUpon use, consumes the item and adds a random Pokémon (Psyduck, Poliwag, Slowpoke, Seel, or Horsea) to your team.",
+      "hatchPoolDexIds": [
+        54,
+        60,
+        79,
+        86,
+        116
+      ]
+    },
+    {
+      "id": "Water1_Egg_Rare",
+      "name": "Water1 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Water1_Egg.png",
+      "description": "The shell of this egg is smooth and always moist, as if it had just come out of the water.\n\nUpon use, consumes the item and adds a random Pokémon (Psyduck, Poliwag, Slowpoke, Seel, or Horsea) to your team.",
+      "hatchPoolDexIds": [
+        54,
+        60,
+        79,
+        86,
+        116
+      ]
+    },
+    {
+      "id": "Water2_Egg_Epic",
+      "name": "Water2 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Water2_Egg.png",
+      "description": "This egg keeps bouncing and splashing. Its shell is covered with delicate fish scales.\n\nUpon use, consumes the item and adds a random Pokémon (Goldeen or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        118,
+        129
+      ]
+    },
+    {
+      "id": "Water2_Egg_Good",
+      "name": "Water2 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Water2_Egg.png",
+      "description": "This egg keeps bouncing and splashing. Its shell is covered with delicate fish scales.\n\nUpon use, consumes the item and adds a random Pokémon (Goldeen or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        118,
+        129
+      ]
+    },
+    {
+      "id": "Water2_Egg_Legendary",
+      "name": "Water2 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Water2_Egg.png",
+      "description": "This egg keeps bouncing and splashing. Its shell is covered with delicate fish scales.\n\nUpon use, consumes the item and adds a random Pokémon (Goldeen or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        118,
+        129
+      ]
+    },
+    {
+      "id": "Water2_Egg_Normal",
+      "name": "Water2 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Water2_Egg.png",
+      "description": "This egg keeps bouncing and splashing. Its shell is covered with delicate fish scales.\n\nUpon use, consumes the item and adds a random Pokémon (Goldeen or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        118,
+        129
+      ]
+    },
+    {
+      "id": "Water2_Egg_Rare",
+      "name": "Water2 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Water2_Egg.png",
+      "description": "This egg keeps bouncing and splashing. Its shell is covered with delicate fish scales.\n\nUpon use, consumes the item and adds a random Pokémon (Goldeen or Magikarp) to your team.",
+      "hatchPoolDexIds": [
+        118,
+        129
+      ]
+    },
+    {
+      "id": "Water32_Egg_Epic",
+      "name": "Water32 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "The shell of this egg is hard and fossilized, like that of a bizarre prehistoric sea creature.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, Staryu, Omanyte, or Kabuto) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120,
+        138,
+        140
+      ]
+    },
+    {
+      "id": "Water32_Egg_Good",
+      "name": "Water32 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "The shell of this egg is hard and fossilized, like that of a bizarre prehistoric sea creature.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, Staryu, Omanyte, or Kabuto) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120,
+        138,
+        140
+      ]
+    },
+    {
+      "id": "Water32_Egg_Legendary",
+      "name": "Water32 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "The shell of this egg is hard and fossilized, like that of a bizarre prehistoric sea creature.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, Staryu, Omanyte, or Kabuto) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120,
+        138,
+        140
+      ]
+    },
+    {
+      "id": "Water32_Egg_Normal",
+      "name": "Water32 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "The shell of this egg is hard and fossilized, like that of a bizarre prehistoric sea creature.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, Staryu, Omanyte, or Kabuto) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120,
+        138,
+        140
+      ]
+    },
+    {
+      "id": "Water32_Egg_Rare",
+      "name": "Water32 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "The shell of this egg is hard and fossilized, like that of a bizarre prehistoric sea creature.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, Staryu, Omanyte, or Kabuto) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120,
+        138,
+        140
+      ]
+    },
+    {
+      "id": "Water3_Egg_Epic",
+      "name": "Water3 Egg Epic",
+      "rarity": 3,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "This egg has a bizarre and asymmetrical shape, and its surface is as hard as a marine exoskeleton.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, or Staryu) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120
+      ]
+    },
+    {
+      "id": "Water3_Egg_Good",
+      "name": "Water3 Egg Good",
+      "rarity": 1,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "This egg has a bizarre and asymmetrical shape, and its surface is as hard as a marine exoskeleton.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, or Staryu) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120
+      ]
+    },
+    {
+      "id": "Water3_Egg_Legendary",
+      "name": "Water3 Egg Legendary",
+      "rarity": 4,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "This egg has a bizarre and asymmetrical shape, and its surface is as hard as a marine exoskeleton.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, or Staryu) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120
+      ]
+    },
+    {
+      "id": "Water3_Egg_Normal",
+      "name": "Water3 Egg Normal",
+      "rarity": 0,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "This egg has a bizarre and asymmetrical shape, and its surface is as hard as a marine exoskeleton.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, or Staryu) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120
+      ]
+    },
+    {
+      "id": "Water3_Egg_Rare",
+      "name": "Water3 Egg Rare",
+      "rarity": 2,
+      "upgradeChance": 0.25,
+      "icon": "Water3_Egg.png",
+      "description": "This egg has a bizarre and asymmetrical shape, and its surface is as hard as a marine exoskeleton.\n\nUpon use, consumes the item and adds a random Pokémon (Tentacool, Shellder, Krabby, or Staryu) to your team.",
+      "hatchPoolDexIds": [
+        72,
+        90,
+        98,
+        120
+      ]
+    }
+  ],
+  "speciesDrops": {
+    "63": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "142": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "65": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "24": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "59": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "144": [
+      {
+        "itemId": "Mystery_Egg_Legendary",
+        "baseChance": 0.02
+      }
+    ],
+    "15": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "69": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "9": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "1": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "12": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "10": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "113": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Fairy2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "6": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "4": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "5": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "36": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Fairy2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "35": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Fairy_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "91": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water32_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "104": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "87": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "50": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "132": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.12
+      }
+    ],
+    "85": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "84": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "148": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "149": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Dragon2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "147": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "96": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "51": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "133": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "23": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "125": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "101": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "102": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "103": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "83": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Flying2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "22": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "136": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "92": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "94": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "74": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "44": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "42": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "118": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "55": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "76": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "75": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "88": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "58": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "130": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "93": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "107": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "106": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "116": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "97": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "2": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "39": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Fairy_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "135": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "124": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "140": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "141": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water32_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "64": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "14": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "115": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "99": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "109": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "98": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "131": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "108": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "68": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "67": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "66": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "129": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "126": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "81": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "82": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "56": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "105": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "52": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "11": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "151": [
+      {
+        "itemId": "Mystery_Egg_Legendary",
+        "baseChance": 0.02
+      }
+    ],
+    "150": [
+      {
+        "itemId": "Mystery_Egg_Legendary",
+        "baseChance": 0.02
+      }
+    ],
+    "146": [
+      {
+        "itemId": "Mystery_Egg_Legendary",
+        "baseChance": 0.02
+      }
+    ],
+    "122": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Humanlike2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "89": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "34": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "31": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "29": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "32": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "30": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "33": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "38": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "43": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "138": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "139": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water32_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "95": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "46": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "47": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "53": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "18": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "17": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "16": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "25": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Fairy_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "127": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "60": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "61": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "62": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "77": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "137": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "57": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "54": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "26": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Fairy2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "78": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "20": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "19": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "112": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "111": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "27": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "28": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "123": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "117": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Dragon_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "119": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "86": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "90": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "80": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water12_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "79": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "143": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "21": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "7": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "121": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water32_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "120": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "114": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "128": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "72": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water3_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "73": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water32_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "134": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "49": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "48": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "3": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass2_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster2_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "71": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "45": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass2_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "100": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Mineral_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "37": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Field_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "8": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Water1_Egg_Normal",
+        "baseChance": 0.03
+      },
+      {
+        "itemId": "Monster_Egg_Normal",
+        "baseChance": 0.03
+      }
+    ],
+    "13": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Bug_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "70": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Grass_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "110": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Amorphous_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "40": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Fairy_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ],
+    "145": [
+      {
+        "itemId": "Mystery_Egg_Legendary",
+        "baseChance": 0.02
+      }
+    ],
+    "41": [
+      {
+        "itemId": "Mystery_Egg_Normal",
+        "baseChance": 0.002
+      },
+      {
+        "itemId": "Flying_Egg_Normal",
+        "baseChance": 0.06
+      }
+    ]
+  }
+}

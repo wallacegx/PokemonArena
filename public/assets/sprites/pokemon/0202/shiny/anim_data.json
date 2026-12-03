@@ -1,0 +1,133 @@
+{
+  "sprite_id": "0202",
+  "variant": "shiny",
+  "dex_id": 202,
+  "name": "Wobbuffet",
+  "form": null,
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 40,
+      "SheetWidth": 216,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 9,
+      "Durations": [
+        40,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 32,
+      "SheetWidth": 96,
+      "SheetHeight": 256,
+      "Directions": 8,
+      "FrameCount": 4,
+      "Durations": [
+        8,
+        10,
+        8,
+        10
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Attack": {
+      "Sheet": "Attack-Anim.png",
+      "SourceAnim": "Attack",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 72,
+      "SheetWidth": 640,
+      "SheetHeight": 576,
+      "Directions": 8,
+      "FrameCount": 10,
+      "Durations": [
+        2,
+        4,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "RushFrame": 1,
+      "HitFrame": 3,
+      "ReturnFrame": 6
+    },
+    "Hurt": {
+      "Sheet": "Hurt-Anim.png",
+      "SourceAnim": "Hurt",
+      "CopyOf": null,
+      "FrameWidth": 48,
+      "FrameHeight": 56,
+      "SheetWidth": 96,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 2,
+      "Durations": [
+        2,
+        8
+      ],
+      "RushFrame": null,
+      "HitFrame": null,
+      "ReturnFrame": null
+    },
+    "Special": {
+      "Sheet": "Withdraw-Anim.png",
+      "SourceAnim": "Withdraw",
+      "CopyOf": "Withdraw",
+      "FrameWidth": 40,
+      "FrameHeight": 40,
+      "SheetWidth": 280,
+      "SheetHeight": 320,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        2,
+        2,
+        2,
+        2,
+        8,
+        16,
+        12
+      ],
+      "RushFrame": null,
+      "HitFrame": 6,
+      "ReturnFrame": null
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "source": "pmdo",
+  "repository": "audinowho/DumpAsset",
+  "generated_at": "2026-11-28T19:12:56+00:00",
+  "count": 12,
+  "tilesets": {
+    "AmpPlains": {
+      "name": "AmpPlains",
+      "image": "tilesets/pmdo/AmpPlains.png",
+      "tile_size": 24,
+      "tile_count": 1271,
+      "columns": 50,
+      "rows": 200,
+      "width": 1200,
+      "height": 4800
+    },
+    "AppleWoods": {
+      "name": "AppleWoods",
+      "image": "tilesets/pmdo/AppleWoods.png",
+      "tile_size": 24,
+      "tile_count": 1233,
+      "columns": 50,
+      "rows": 200,
+      "width": 1200,
+      "height": 4800
+    },
+    "BarrenValley": {
+      "name": "BarrenValley",
+      "image": "tilesets/pmdo/BarrenValley.png",
+      "tile_size": 24,
+      "tile_count": 155,
+      "columns": 50,
+      "rows": 8,
+      "width": 1200,
+      "height": 192
+    },
+    "BaseCamp": {
+      "name": "BaseCamp",
+      "image": "tilesets/pmdo/BaseCamp.png",
+      "tile_size": 24,
+      "tile_count": 404,
+      "columns": 21,
+      "rows": 21,
+      "width": 504,
+      "height": 504
+    },
+    "BeachCave": {
+      "name": "BeachCave",
+      "image": "tilesets/pmdo/BeachCave.png",
+      "tile_size": 24,
+      "tile_count": 1596,
+      "columns": 50,
+      "rows": 248,
+      "width": 1200,
+      "height": 5952
+    },
+    "BeachWaves": {
+      "name": "BeachWaves",
+      "image": "tilesets/pmdo/BeachWaves.png",
+      "tile_size": 24,
+      "tile_count": 1260,
+      "columns": 21,
+      "rows": 60,
+      "width": 504,
+      "height": 1440
+    },
+    "BrineCave": {
+      "name": "BrineCave",
+      "image": "tilesets/pmdo/BrineCave.png",
+      "tile_size": 24,
+      "tile_count": 1269,
+      "columns": 50,
+      "rows": 200,
+      "width": 1200,
+      "height": 4800
+    },
+    "BuriedRelic1": {
+      "name": "BuriedRelic1",
+      "image": "tilesets/pmdo/BuriedRelic1.png",
+      "tile_size": 24,
+      "tile_count": 798,
+      "columns": 50,
+      "rows": 104,
+      "width": 1200,
+      "height": 2496
+    },
+    "BuriedRelic2": {
+      "name": "BuriedRelic2",
+      "image": "tilesets/pmdo/BuriedRelic2.png",
+      "tile_size": 24,
+      "tile_count": 1696,
+      "columns": 50,
+      "rows": 264,
+      "width": 1200,
+      "height": 6336
+    },
+    "BuriedRelic2SkySecondary": {
+      "name": "BuriedRelic2SkySecondary",
+      "image": "tilesets/pmdo/BuriedRelic2SkySecondary.png",
+      "tile_size": 24,
+      "tile_count": 987,
+      "columns": 6,
+      "rows": 168,
+      "width": 144,
+      "height": 4032
+    },
+    "BuriedRelic3": {
+      "name": "BuriedRelic3",
+      "image": "tilesets/pmdo/BuriedRelic3.png",
+      "tile_size": 24,
+      "tile_count": 1682,
+      "columns": 50,
+      "rows": 264,
+      "width": 1200,
+      "height": 6336
+    },
+    "CanyonCamp": {
+      "name": "CanyonCamp",
+      "image": "tilesets/pmdo/CanyonCamp.png",
+      "tile_size": 8,
+      "tile_count": 11248,
+      "columns": 144,
+      "rows": 81,
+      "width": 1152,
+      "height": 648
+    }
+  }
+}
