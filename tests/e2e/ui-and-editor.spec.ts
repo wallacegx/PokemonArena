@@ -198,4 +198,61 @@ test.describe("UI, Modais Principais, Editor de Mapas & Preview Tático", () => 
     await expect(mapModal).toBeHidden();
     mon.assertClean();
   });
+
+  test("6. Banco: clique abre StatusModal (sem menu ⋮), barrinha de XP visível e Vender com confirmação", async ({
+    page,
+  }) => {
+    const mon = attachHealthMonitors(page);
+    await bootApp(page);
+
+    // Prepara 2 Pokémon no banco (1 com 50% de XP e 1 extra para liberar venda)
+    await page.evaluate(() => {
+      const raw = localStorage.getItem("pokemon_arena_pmd_save_v1");
+      const data = raw ? JSON.parse(raw) : {};
+      const baseMon = data.roster?.[0] ?? {
+        uniqueId: "mon_1",
+        dexId: 25,
+        currentLevel: 5,
+        currentXp: 0,
+        nature: "Hardy",
+        ivs: { hp: 15, atk: 15, def: 15, spa: 15, spd: 15, spe: 15 },
+        basicMoveSlug: "quick_attack",
+        unlockedMoves: ["quick_attack"],
+        heldItemIds: [],
+      };
+      data.roster = [
+        { ...baseMon, uniqueId: "test_mon_fav", isFavorite: true, currentXp: 250 },
+        { ...baseMon, uniqueId: "test_mon_sell", dexId: 1, isFavorite: false, currentXp: 120 },
+      ];
+      localStorage.setItem("pokemon_arena_pmd_save_v1", JSON.stringify(data));
+    });
+    await bootApp(page);
+
+    await expect(page.locator(".slot-menu-btn")).toHaveCount(0);
+    await expect(page.locator(".roster-slot .slot-xp-track")).toHaveCount(2);
+
+    // Clique no primeiro slot (favorito) abre StatusModal e protege venda
+    await page.locator(".roster-slot").first().click();
+    const statusWin = page.locator(".status-float-win").last();
+    await expect(statusWin).toBeVisible();
+    const sellBtn = statusWin.locator(".status-sell-btn");
+    await expect(sellBtn).toBeDisabled();
+    await expect(sellBtn).toHaveText(/Favorito/);
+
+    // Desfavorita no ♥ dentro do StatusModal -> libera botão Vender
+    await statusWin.locator(".status-top-fav-btn").click();
+    await expect(sellBtn).toBeEnabled();
+    await expect(sellBtn).toHaveText(/Vender/);
+
+    // Vender abre modal de confirmação e remove do banco ao confirmar
+    await sellBtn.click();
+    const confirmCard = page.locator(".modal-card").last();
+    await expect(confirmCard).toBeVisible();
+    await expect(confirmCard.getByText("Vender Pokémon")).toBeVisible();
+    await confirmCard.getByRole("button", { name: "Sim, Vender" }).click();
+
+    await expect(statusWin).toBeHidden();
+    await expect(page.locator(".roster-slot")).toHaveCount(1);
+    mon.assertClean();
+  });
 });

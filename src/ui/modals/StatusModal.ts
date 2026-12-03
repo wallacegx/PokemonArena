@@ -23,7 +23,7 @@ import {
 import type { StatStageKey } from "../../types/assets";
 import { createPmdPortrait } from "../spriteThumb";
 import { openHeldItemPickerForPokemon } from "./HeldItemsModal";
-import { renderTypeBadges } from "./modalUtils";
+import { openConfirmModal, renderTypeBadges } from "./modalUtils";
 import { openPokedexModal } from "./PokedexModal";
 
 const GEN_ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
@@ -96,6 +96,12 @@ export function closeAllStatusWindows(): void {
   openStatusWindows.clear();
 }
 
+export interface StatusSellConfig {
+  inArena: boolean;
+  isBattleActive: boolean;
+  onSold: () => void;
+}
+
 export function openStatusModal(
   instance: PokemonInstance,
   isAlly: boolean,
@@ -107,7 +113,8 @@ export function openStatusModal(
   externalHeldItems?: HeldItemInstance[],
   getLiveSnapshot?: () => LiveUnitCombatSnapshot | null,
   onClosed?: () => void,
-  toggleIfOpen = false
+  toggleIfOpen = false,
+  sellConfig?: StatusSellConfig
 ): void {
   const requestedTab: StatusTab = initialTab === "moves" ? "moves" : "status";
   const existing = openStatusWindows.get(instance.uniqueId);
@@ -327,6 +334,8 @@ export function openStatusModal(
   nameTxt.textContent = species.name;
   nameLine.append(nameTxt, renderTypeBadges(species.types));
 
+  let syncSellBtn: (() => void) | null = null;
+
   if (isAlly) {
     const favBtn = document.createElement("button");
     favBtn.type = "button";
@@ -342,6 +351,7 @@ export function openStatusModal(
       favBtn.title = nextFav
         ? "Remover dos Favoritos (libera venda)"
         : "Favoritar Pokémon (protege contra venda)";
+      syncSellBtn?.();
       onUpdated?.();
     });
     nameLine.append(favBtn);
@@ -360,7 +370,7 @@ export function openStatusModal(
   xpTrack.className = "progress-track status-top-xp-track";
   const xpFill = document.createElement("div");
   xpFill.className = "progress-fill";
-  xpFill.style.background = "#338cd9";
+  xpFill.style.background = "var(--xp-bar-fill)";
   xpFill.style.width = `${Math.min(100, (instance.currentXp / Math.max(1, instance.getXpRequired())) * 100)}%`;
   xpTrack.append(xpFill);
 
@@ -910,13 +920,11 @@ export function openStatusModal(
   });
 
   const bottomRow = document.createElement("div");
-  bottomRow.style.display = "flex";
-  bottomRow.style.gap = "8px";
+  bottomRow.className = "status-bottom-actions";
 
   const dexBtn = document.createElement("button");
+  dexBtn.type = "button";
   dexBtn.className = "btn btn-accent";
-  dexBtn.style.flex = "1";
-  dexBtn.style.fontSize = "12px";
   dexBtn.innerHTML = `<img src="./assets/ui/pokedex.png" class="tab-icon" alt="" /> Pokédex`;
   dexBtn.addEventListener("click", () => {
     playerData.registerSeen(instance.dexId, instance.isShiny);
@@ -924,13 +932,62 @@ export function openStatusModal(
   });
 
   const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
   closeBtn.className = "btn btn-secondary";
-  closeBtn.style.flex = "1";
-  closeBtn.style.fontSize = "12px";
   closeBtn.textContent = "Fechar";
   closeBtn.addEventListener("click", closeWindow);
 
-  bottomRow.append(dexBtn, closeBtn);
+  if (isAlly && sellConfig) {
+    const totalStats = stats.hp + stats.atk + stats.def + stats.spa + stats.spd + stats.spe;
+    const sellPrice = Math.max(
+      1,
+      Math.floor((totalStats / 10) * (1.0 + instance.currentLevel * 0.01))
+    );
+
+    const sellBtn = document.createElement("button");
+    sellBtn.type = "button";
+    sellBtn.className = "btn btn-secondary status-sell-btn";
+
+    syncSellBtn = () => {
+      const blockedReason = sellConfig.isBattleActive
+        ? "Em batalha"
+        : sellConfig.inArena
+          ? "Retire da arena antes de vender"
+          : instance.isFavorite
+            ? "Protegido (Favorito) — desfavorite no ♥ para vender"
+            : playerData.roster.length <= 1
+              ? "Você precisa manter pelo menos 1 Pokémon"
+              : "";
+      sellBtn.disabled = Boolean(blockedReason);
+      sellBtn.title = blockedReason || `Vender ${species.name} por ${sellPrice} G`;
+      sellBtn.textContent = instance.isFavorite
+        ? "🔒 Favorito"
+        : sellConfig.inArena
+          ? "💰 Na Arena"
+          : `💰 Vender (${sellPrice}G)`;
+    };
+
+    sellBtn.addEventListener("click", () => {
+      if (sellBtn.disabled) return;
+      openConfirmModal(
+        "Vender Pokémon",
+        `Vender ${species.name} (Lv.${instance.currentLevel}) por ${sellPrice} G?`,
+        "Sim, Vender",
+        () => {
+          if (instance.isFavorite || playerData.roster.length <= 1) return;
+          playerData.addMoney(sellPrice);
+          playerData.removePokemonFromRoster(instance.uniqueId);
+          closeWindow();
+          sellConfig.onSold();
+        }
+      );
+    });
+
+    syncSellBtn();
+    bottomRow.append(dexBtn, sellBtn, closeBtn);
+  } else {
+    bottomRow.append(dexBtn, closeBtn);
+  }
 
   if (isAlly) {
     body.append(tabStrip, tabPanel);
@@ -960,7 +1017,10 @@ export function openStatusModal(
           { left: Math.round(rect.left), top: Math.round(rect.top) },
           onRemoveFromArena,
           externalHeldItems,
-          getLiveSnapshot
+          getLiveSnapshot,
+          onClosed,
+          false,
+          sellConfig
         );
       });
       body.append(evoBtn);

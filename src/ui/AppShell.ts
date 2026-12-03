@@ -68,7 +68,6 @@ export class AppShell {
   private speedBtn!: HTMLButtonElement;
   private fusionBtn!: HTMLButtonElement;
   private towerBtn!: HTMLButtonElement;
-  private activeContextMenu: HTMLElement | null = null;
   private activeFusion: FusionOverlayController | null = null;
   private isArenaDragging = false;
   private dragGhostEl: HTMLElement | null = null;
@@ -77,7 +76,6 @@ export class AppShell {
 
   constructor(root: HTMLElement) {
     this.root = root;
-    window.addEventListener("click", () => this.closeContextMenu());
   }
 
   private updateWeatherBadge(snap: WeatherSnapshot): void {
@@ -117,13 +115,6 @@ export class AppShell {
     if (this.dragGhostEl) {
       this.dragGhostEl.remove();
       this.dragGhostEl = null;
-    }
-  }
-
-  private closeContextMenu(): void {
-    if (this.activeContextMenu) {
-      this.activeContextMenu.remove();
-      this.activeContextMenu = null;
     }
   }
 
@@ -187,7 +178,6 @@ export class AppShell {
       openPokedexModal();
     });
     this.fusionBtn = this.makeTabBtn("./assets/ui/fusion.png", "Fusão", () => {
-      this.closeContextMenu();
       if (this.activeFusion) {
         this.closeFusionOverlay();
         return;
@@ -545,6 +535,7 @@ export class AppShell {
         if (isAlly && !this.arenaScene.isBattleActive()) {
           this.arenaScene.setPinnedPrepUnit(instance.uniqueId);
         }
+        const inArena = isAlly && this.arenaScene.isInstanceInArena(instance.uniqueId);
         openStatusModal(
           instance,
           isAlly,
@@ -564,7 +555,14 @@ export class AppShell {
           this.arenaScene.getUnitHeldItems(instance.uniqueId),
           () => this.arenaScene.getLiveUnitSnapshot(instance.uniqueId),
           () => this.arenaScene.setPinnedPrepUnit(null),
-          true
+          true,
+          isAlly
+            ? {
+                inArena,
+                isBattleActive: this.arenaScene.isBattleActive(),
+                onSold: () => this.renderRoster(),
+              }
+            : undefined
         );
       },
       onArenaDragStart: (inst) => {
@@ -937,102 +935,38 @@ export class AppShell {
     });
   }
 
-  private openRosterContextMenu(
-    mon: PokemonInstance,
-    inArena: boolean,
-    clientX: number,
-    clientY: number
-  ): void {
-    this.closeContextMenu();
-    const sp = mon.getSpecies(gameDb);
-    const st = mon.getCalculatedStats(gameDb);
-    const totalStats = st.hp + st.atk + st.def + st.spa + st.spd + st.spe;
-    const sellPrice = Math.max(
-      1,
-      Math.floor((totalStats / 10) * (1.0 + mon.currentLevel * 0.01))
-    );
-
-    const menu = document.createElement("div");
-    menu.className = "context-menu";
-    menu.style.left = `${Math.min(window.innerWidth - 180, clientX)}px`;
-    menu.style.top = `${Math.min(window.innerHeight - 130, clientY)}px`;
-    menu.addEventListener("click", (e) => e.stopPropagation());
-
-    const makeItem = (label: string, disabled: boolean, onClick: () => void) => {
-      const btn = document.createElement("button");
-      btn.className = "context-menu-item";
-      btn.textContent = label;
-      btn.disabled = disabled;
-      btn.addEventListener("click", () => {
-        this.closeContextMenu();
-        onClick();
-      });
-      return btn;
-    };
-
-    const makeRemoveCb = () =>
-      inArena && !this.arenaScene.isBattleActive()
+  private openBenchPokemonStatus(mon: PokemonInstance, inArena: boolean): void {
+    const isBattle = this.arenaScene.isBattleActive();
+    const canRemove = inArena && !isBattle;
+    if (inArena && !isBattle) {
+      this.arenaScene.setPinnedPrepUnit(mon.uniqueId);
+    }
+    openStatusModal(
+      mon,
+      true,
+      false,
+      () => {
+        this.arenaScene.syncAllyHeldItems();
+        this.renderRoster();
+      },
+      "status",
+      undefined,
+      canRemove
         ? () => {
             this.arenaScene.removeAlly(mon.uniqueId);
             this.renderRoster();
           }
-        : undefined;
-
-    menu.append(
-      makeItem("📊 Status & IVs", false, () =>
-        openStatusModal(
-          mon,
-          true,
-          false,
-          () => this.renderRoster(),
-          "status",
-          undefined,
-          makeRemoveCb(),
-          undefined,
-          () => this.arenaScene.getLiveUnitSnapshot(mon.uniqueId)
-        )
-      ),
-      makeItem("⚔️ Golpes", false, () =>
-        openStatusModal(
-          mon,
-          true,
-          false,
-          () => this.renderRoster(),
-          "moves",
-          undefined,
-          makeRemoveCb(),
-          undefined,
-          () => this.arenaScene.getLiveUnitSnapshot(mon.uniqueId)
-        )
-      ),
-      makeItem(
-        mon.isFavorite ? "💔 Desfavoritar" : "♥ Favoritar",
-        false,
-        () => {
-          playerData.togglePokemonFavorite(mon.uniqueId);
-          this.renderRoster();
-        }
-      ),
-      makeItem(
-        mon.isFavorite ? "🔒 Protegido (Favorito)" : `💰 Vender (+${sellPrice} G)`,
-        inArena || playerData.roster.length <= 1 || mon.isFavorite,
-        () => {
-          openConfirmModal(
-            "Vender Pokémon",
-            `Vender ${sp.name} (Lv.${mon.currentLevel}) por ${sellPrice} G?`,
-            "Sim, Vender",
-            () => {
-              playerData.addMoney(sellPrice);
-              playerData.removePokemonFromRoster(mon.uniqueId);
-              this.renderRoster();
-            }
-          );
-        }
-      )
+        : undefined,
+      undefined,
+      () => this.arenaScene.getLiveUnitSnapshot(mon.uniqueId),
+      inArena && !isBattle ? () => this.arenaScene.setPinnedPrepUnit(null) : undefined,
+      true,
+      {
+        inArena,
+        isBattleActive: isBattle,
+        onSold: () => this.renderRoster(),
+      }
     );
-
-    document.body.append(menu);
-    this.activeContextMenu = menu;
   }
 
   private syncFilterControls(): void {
@@ -1115,7 +1049,7 @@ export class AppShell {
       const empty = document.createElement("div");
       empty.className = "roster-empty-hint";
       empty.textContent = playerData.activeFavFilter
-        ? "Nenhum favorito ainda. Use ⋮ em um Pokémon → ♥ Favoritar."
+        ? "Nenhum favorito ainda. Toque em um Pokémon → ♥ para favoritar."
         : "Nenhum Pokémon corresponde aos filtros.";
       this.rosterGridEl.append(empty);
       return;
@@ -1143,8 +1077,8 @@ export class AppShell {
           ? `${sp.name} (Indisponível para esta fusão)`
           : `${sp.name} Lv.${mon.currentLevel} • Clique ou arraste para a Fusão`
         : inArena
-          ? `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Na arena — arraste da arena ou clique em ⋮ para retirar)`
-          : `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Arraste para a arena ou clique em ⋮)`;
+          ? `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Na arena — clique para Status ou arraste da arena)`
+          : `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Clique para Status/Golpes ou arraste para a arena)`;
 
       if (isFusionBase || isFusionSac) {
         const fTag = document.createElement("span");
@@ -1196,23 +1130,10 @@ export class AppShell {
         }
       }
 
-      const menuBtn = document.createElement("button");
-      menuBtn.className = "slot-menu-btn";
-      menuBtn.textContent = "⋮";
-      menuBtn.title = "Menu do Pokémon (Status / Golpes / Vender)";
-      menuBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
-      menuBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const r = menuBtn.getBoundingClientRect();
-        this.openRosterContextMenu(mon, inArena, r.left, r.bottom + 4);
-      });
-      slot.append(menuBtn);
-
       const evo = gameDb.getLevelEvolution(mon.dexId);
       if (evo && mon.currentLevel >= evo.minLevel) {
         const dot = document.createElement("span");
         dot.className = "slot-evo-dot";
-        dot.style.right = "22px";
         dot.title = `Pronto para evoluir para ${evo.targetName}!`;
         slot.append(dot);
       }
@@ -1226,7 +1147,19 @@ export class AppShell {
       lvl.className = "slot-lvl";
       lvl.textContent = `Lv ${mon.getVirtualLevel()}`;
 
-      slot.append(portrait, lvl);
+      const xpReq = Math.max(1, mon.getXpRequired());
+      const xpPct =
+        mon.currentLevel >= 100
+          ? 100
+          : Math.max(0, Math.min(100, (mon.currentXp / xpReq) * 100));
+      const xpTrack = document.createElement("div");
+      xpTrack.className = "slot-xp-track";
+      const xpFill = document.createElement("div");
+      xpFill.className = "slot-xp-fill";
+      xpFill.style.width = `${xpPct.toFixed(1)}%`;
+      xpTrack.append(xpFill);
+
+      slot.append(portrait, lvl, xpTrack);
 
       slot.addEventListener("pointerdown", (e) => {
         if (fusion) {
@@ -1235,7 +1168,6 @@ export class AppShell {
           return;
         }
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        if ((e.target as Element | null)?.closest(".slot-menu-btn")) return;
 
         this.cleanupRosterDrag?.();
         const isTouch = e.pointerType === "touch";
@@ -1318,13 +1250,9 @@ export class AppShell {
         if (performance.now() < this.suppressSlotClickUntil) return;
         if (this.activeFusion) {
           this.activeFusion.handleRosterClick(mon);
+          return;
         }
-      });
-
-      slot.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        this.openRosterContextMenu(mon, inArena, e.clientX, e.clientY);
+        this.openBenchPokemonStatus(mon, inArena);
       });
 
       this.rosterGridEl.append(slot);

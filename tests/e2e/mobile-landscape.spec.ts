@@ -98,6 +98,20 @@ test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
     await mapModal.getByRole("button", { name: "Voltar" }).click();
     await expect(mapModal).toBeHidden();
 
+    // Banco no Mobile Landscape: barrinha de XP visível e clique no slot abre gaveta StatusModal com Vender
+    await expect(page.locator(".slot-menu-btn")).toHaveCount(0);
+    await expect(page.locator(".roster-slot .slot-xp-track").first()).toBeVisible();
+    await page.locator(".roster-slot").first().click();
+    const benchWin = page.locator(".status-float-win").last();
+    await expect(benchWin).toBeVisible();
+    const sellBox = await benchWin.locator(".status-sell-btn").boundingBox();
+    const drawerBox = await benchWin.boundingBox();
+    expect(sellBox).not.toBeNull();
+    expect(drawerBox).not.toBeNull();
+    expect(sellBox!.x + sellBox!.width).toBeLessThanOrEqual(drawerBox!.x + drawerBox!.width + 1);
+    await benchWin.locator(".status-float-close").click();
+    await expect(benchWin).toBeHidden();
+
     mon.assertClean();
   });
 });

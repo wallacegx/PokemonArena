@@ -279,7 +279,7 @@ export function openPostBattleModal(
       timeEl.innerHTML = `⏱️ <strong style="color:#fff">${summary.durationSeconds.toFixed(2)}s</strong>`;
 
       const xpEl = document.createElement("span");
-      xpEl.innerHTML = `<strong style="color:#4fc3f7">+${xpGranted} XP</strong>`;
+      xpEl.innerHTML = `<strong style="color:var(--xp-bar-accent)">+${xpGranted} XP</strong>`;
 
       const goldEl = document.createElement("span");
       goldEl.style.display = "inline-flex";
