@@ -79,6 +79,12 @@ class CustomMapsStore {
     this.save();
   }
 
+  public clearAll(): void {
+    this.overrides.clear();
+    this.customStages = [];
+    this.save();
+  }
+
   public upsertCustomStage(stage: MapStageDef): void {
     const idx = this.customStages.findIndex((s) => s.id === stage.id);
     if (idx >= 0) {

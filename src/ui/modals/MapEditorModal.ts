@@ -808,6 +808,24 @@ export function openMapEditorModal(
     resetBtn.style.padding = "6px 9px";
     resetBtn.textContent = "Restaurar Original";
 
+    const saveContinueBtn = document.createElement("button");
+    saveContinueBtn.className = "btn btn-card";
+    saveContinueBtn.style.fontSize = "11px";
+    saveContinueBtn.style.padding = "6px 10px";
+    saveContinueBtn.textContent = "Salvar (Continuar)";
+    saveContinueBtn.title = "Salva o mapa atual no rascunho local sem fechar o editor";
+
+    let saveDiskBtn: HTMLButtonElement | null = null;
+    if (import.meta.env.DEV) {
+      saveDiskBtn = document.createElement("button");
+      saveDiskBtn.className = "btn btn-accent";
+      saveDiskBtn.style.fontSize = "11px";
+      saveDiskBtn.style.padding = "6px 10px";
+      saveDiskBtn.textContent = "💾 Gravar Tudo no Projeto";
+      saveDiskBtn.title =
+        "Grava o mapa atual e todas as edições salvas direto em kanto_maps.json e public/assets/maps/*.png";
+    }
+
     const saveApplyBtn = document.createElement("button");
     saveApplyBtn.className = "btn btn-primary";
     saveApplyBtn.style.fontSize = "12px";
@@ -822,6 +840,8 @@ export function openMapEditorModal(
       deleteDiffBtn,
       deleteMapBtn,
       resetBtn,
+      saveContinueBtn,
+      ...(saveDiskBtn ? [saveDiskBtn] : []),
       saveApplyBtn
     );
     footer.append(statusInfo, btnGroup);
@@ -2929,6 +2949,51 @@ export function openMapEditorModal(
       customMapsStore.applyOverrides(stages);
       return { st, diffNum: diff.difficulty };
     };
+
+    saveContinueBtn.addEventListener("click", () => {
+      const { st, diffNum } = persistCurrentDraft();
+      refreshStageSelect();
+      updateStatusBar();
+      statusInfo.textContent = `✅ "${st.name}" (Dif. ${diffNum}) salvo! Pode trocar para o próximo mapa.`;
+    });
+
+    saveDiskBtn?.addEventListener("click", async () => {
+      if (!saveDiskBtn) return;
+      persistCurrentDraft();
+      customMapsStore.applyOverrides(stages);
+      const prevText = saveDiskBtn.textContent;
+      saveDiskBtn.disabled = true;
+      saveDiskBtn.textContent = "⏳ Gravando...";
+      try {
+        const res = await fetch("/__dev/save-maps", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stages }),
+        });
+        const result = (await res.json()) as {
+          ok?: boolean;
+          stageCount?: number;
+          savedImages?: number;
+          error?: string;
+        };
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || `HTTP ${res.status}`);
+        }
+        customMapsStore.clearAll();
+        await gameDb.load();
+        const reloaded = getKantoMaps();
+        stages.length = 0;
+        stages.push(...reloaded);
+        refreshStageSelect();
+        updateStatusBar();
+        statusInfo.textContent = `✅ Gravado no projeto (${result.stageCount ?? stages.length} mapas, ${result.savedImages ?? 0} PNGs)! Agora rode Publicar_GitHub.bat.`;
+      } catch (err) {
+        statusInfo.textContent = `❌ Erro ao gravar no disco: ${err instanceof Error ? err.message : String(err)}`;
+      } finally {
+        saveDiskBtn.disabled = false;
+        saveDiskBtn.textContent = prevText ?? "💾 Gravar Tudo no Projeto";
+      }
+    });
 
     saveApplyBtn.addEventListener("click", () => {
       const { st, diffNum } = persistCurrentDraft();
