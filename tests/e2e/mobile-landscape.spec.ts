@@ -9,7 +9,7 @@ import {
 test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
   test.use({ viewport: { width: 844, height: 390 }, hasTouch: true });
 
-  test("13. Mobile Landscape: rail lateral, PWA manifest, gaveta StatusModal e arena expande na batalha", async ({
+  test("13. Mobile Landscape: rail lateral, PWA manifest, gaveta StatusModal e layout estável na batalha", async ({
     page,
   }) => {
     const mon = attachHealthMonitors(page);
@@ -48,18 +48,18 @@ test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
     await statusWin.locator(".status-float-close").click();
     await expect(statusWin).toBeHidden();
 
-    // Iniciar Batalha recolhe o banco lateral e expande a arena
+    // Iniciar Batalha mantém o layout estável (sem ocultar o banco nem criar faixas pretas laterais)
     await page.getByRole("button", { name: "Iniciar Batalha" }).click();
     await expect(page.locator(".app-shell")).toHaveClass(/is-battle-active/);
-    await expect(page.locator(".roster-panel")).toBeHidden();
+    await expect(page.locator(".roster-panel")).toBeVisible();
     await expect(page.getByRole("button", { name: /Speed:/ })).toBeVisible();
 
-    await expect
-      .poll(
-        async () => (await page.locator("#phaser-mount canvas").boundingBox())?.width ?? 0,
-        { timeout: 5_000 }
-      )
-      .toBeGreaterThan(prepCanvasBox!.width);
+    const battleCanvasBox = await page.locator("#phaser-mount canvas").boundingBox();
+    const arenaWrapperBox = await page.locator(".arena-wrapper").boundingBox();
+    expect(battleCanvasBox).not.toBeNull();
+    expect(arenaWrapperBox).not.toBeNull();
+    expect(Math.abs(battleCanvasBox!.width - prepCanvasBox!.width)).toBeLessThanOrEqual(4);
+    expect(arenaWrapperBox!.width - battleCanvasBox!.width).toBeLessThanOrEqual(24);
 
     mon.assertClean();
   });

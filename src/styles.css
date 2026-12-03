@@ -2321,34 +2321,8 @@ body,
   }
 
   .sidebar {
-    width: clamp(205px, 31vw, 265px);
+    width: clamp(205px, 31vw, 290px);
     gap: 4px;
-  }
-
-  .app-shell.is-battle-active .sidebar {
-    position: fixed;
-    right: max(8px, env(safe-area-inset-right));
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: auto;
-    height: auto;
-    z-index: 35;
-    pointer-events: none;
-  }
-
-  .app-shell.is-battle-active .roster-panel,
-  .app-shell.is-battle-active .sidebar-actions > :not(:last-child) {
-    display: none !important;
-  }
-
-  .app-shell.is-battle-active .sidebar-actions {
-    pointer-events: auto;
-  }
-
-  .app-shell.is-battle-active .sidebar-actions .btn {
-    height: 36px;
-    min-height: 36px;
-    padding: 0 12px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
   }
 
   .roster-panel {
