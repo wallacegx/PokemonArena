@@ -128,6 +128,7 @@ export interface ResolveHitboxParams {
   spec: GridRangeSpec;
   allUnits: BattleUnitView[];
   isWalkable: (x: number, y: number) => boolean;
+  isProjectilePassable?: (x: number, y: number) => boolean;
   gridWidth: number;
   gridHeight: number;
   battleTimeSec?: number;
@@ -139,6 +140,7 @@ export interface ResolveHitboxParams {
  */
 export function resolveMoveHitbox(params: ResolveHitboxParams): ResolvedMoveHit {
   const { attacker, primaryTarget, move, spec, allUnits, isWalkable, gridWidth, gridHeight } = params;
+  const isProjPassable = params.isProjectilePassable ?? isWalkable;
   const ax = params.attackerPos?.x ?? attacker.gridX;
   const ay = params.attackerPos?.y ?? attacker.gridY;
   const tx = primaryTarget.gridX;
@@ -262,7 +264,7 @@ export function resolveMoveHitbox(params: ResolveHitboxParams): ResolvedMoveHit 
       const nx = ax + stepX * s;
       const ny = ay + stepY * s;
       if (!inBounds(nx, ny)) break;
-      if (stopAtWall && !isWalkable(nx, ny)) break;
+      if (stopAtWall && !isProjPassable(nx, ny)) break;
       lastTile = { x: nx, y: ny };
       const u = getUnitAtSim(nx, ny);
       if (u && u.uniqueId !== attacker.uniqueId) {

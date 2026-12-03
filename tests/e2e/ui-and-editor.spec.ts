@@ -107,6 +107,31 @@ test.describe("UI, Modais Principais, Editor de Mapas & Preview Tático", () => 
       return canvases.some((c) => c.width === 384 && c.height >= 192);
     });
 
+    // Aba Paredes & Obstáculos -> alterna pincel ciano, pinta no grid e persiste obstacles
+    await editorCard.getByRole("button", { name: "🧱 Paredes & Obst." }).click();
+    await expect(editorCard.getByRole("button", { name: /Parede \(Vermelho\)/ })).toBeVisible();
+    const obsBrushBtn = editorCard.getByRole("button", { name: /Obstáculo \(Ciano\)/ });
+    await expect(obsBrushBtn).toBeVisible();
+    await obsBrushBtn.click();
+    await expect(obsBrushBtn).toHaveClass(/btn-accent/);
+
+    const arenaCanvas = editorCard.locator("canvas").first();
+    const cBox = await arenaCanvas.boundingBox();
+    expect(cBox).not.toBeNull();
+    if (cBox) {
+      await page.mouse.click(cBox.x + cBox.width * (7.5 / 15), cBox.y + cBox.height * (5.5 / 11));
+    }
+    await expect(editorCard.getByText(/1 obst\./)).toBeVisible();
+    await editorCard.getByRole("button", { name: "Salvar & Aplicar" }).click();
+
+    const savedHasObstacle = await page.evaluate(() => {
+      const raw = localStorage.getItem("pokemon_arena_custom_maps_v1");
+      if (!raw) return false;
+      const parsed = JSON.parse(raw) as Record<string, { obstacles?: Array<{ x: number; y: number }> }>;
+      return Object.values(parsed).some((ov) => Array.isArray(ov.obstacles) && ov.obstacles.length >= 1);
+    });
+    expect(savedHasObstacle).toBe(true);
+
     mon.assertClean();
   });
 

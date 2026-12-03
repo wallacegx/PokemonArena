@@ -1337,6 +1337,11 @@ function buildDamagingUltimateSpec(
   }
   const rawPow = Math.max(40, mv.base_power || 60);
   const isAreaMove = mv.range === "ROOM" || mv.range === "AROUND" || mv.range === "FLOOR";
+  const isMultiMove =
+    isAreaMove ||
+    mv.range === "TRHEE_IN_FRONT" ||
+    (mv.pmdo_hitbox.explosion_range ?? 0) > 0 ||
+    mv.pmdo_hitbox.stop_at_hit === false;
   const autoManaRaw = isFinalStage
     ? rawPow >= 95
       ? 120
@@ -1349,21 +1354,21 @@ function buildDamagingUltimateSpec(
   const autoMana = maxAutoMana !== undefined ? Math.min(autoManaRaw, maxAutoMana) : autoManaRaw;
   const manaCost = manaCostOverride ?? autoMana;
 
-  let damageMult = 1.45;
-  let extraRadius = 0;
+  let damageMult = isMultiMove ? 1.25 : 1.6;
+  let extraRadius = isMultiMove ? 1 : 0;
   let vfxScale = 1.35;
   if (manaCost > 120) {
-    damageMult = 2.3;
-    extraRadius = 1;
+    damageMult = isMultiMove ? 1.7 : 2.5;
+    extraRadius = isMultiMove ? 2 : 0;
     vfxScale = 2.0;
   } else if (manaCost >= 110) {
-    damageMult = 2.05;
-    extraRadius = 1;
-    vfxScale = 1.8;
+    damageMult = isMultiMove ? 1.55 : 2.25;
+    extraRadius = isMultiMove ? 2 : 0;
+    vfxScale = 1.85;
   } else if (manaCost >= 95) {
-    damageMult = 1.75;
-    extraRadius = 1;
-    vfxScale = 1.55;
+    damageMult = isMultiMove ? 1.4 : 1.95;
+    extraRadius = isMultiMove ? 1 : 0;
+    vfxScale = 1.6;
   }
 
   let targetMode: UltimateTargetMode = targetModeOverride ?? "nearest";
@@ -1374,7 +1379,7 @@ function buildDamagingUltimateSpec(
   }
 
   const pctBonus = Math.round((damageMult - 1) * 100);
-  const areaLabel = extraRadius > 0 ? " + Área Ampliada" : "";
+  const areaLabel = extraRadius > 0 ? ` + Área Ampliada (+${extraRadius})` : "";
   let description = `Supremo (${mv.type}): +${pctBonus}% de poder (${mv.category})${areaLabel}, acerto garantido e efeito dobrado.`;
   if (mv.slug === "super_fang") {
     description = `Supremo (${mv.type}): corta 50% do HP atual dos alvos${areaLabel} (25% em Boss), acerto garantido.`;

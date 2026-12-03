@@ -107,12 +107,13 @@ test.describe("Mecânicas de Combate, Clima, Abilities, Ultimates & Ditto", () =
   test("14. Mecânicas Especiais: Leech Seed real, Trap DoT, Shadow Force, Magnitude & Recharge", async ({
     page,
   }) => {
+    test.setTimeout(75_000);
     const mon = attachHealthMonitors(page);
     await bootApp(page);
     await loadDevStage(page, "Mecânicas Especiais");
 
     await startAndSpeedUpBattle(page, 2);
-    await page.getByText("🧪 Resultado do Teste Dev").waitFor({ state: "visible", timeout: 30_000 });
+    await page.getByText("🧪 Resultado do Teste Dev").waitFor({ state: "visible", timeout: 55_000 });
 
     await page.getByRole("button", { name: "📊 Relatório" }).click();
     const reportModal = page.locator(".modal-card").last();

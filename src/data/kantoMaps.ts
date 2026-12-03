@@ -28,6 +28,7 @@ export interface StageDifficulty {
   gridWidth: number;
   gridHeight: number;
   walls: GridPoint[];
+  obstacles?: GridPoint[];
   presetEnemies: PresetEnemy[];
   encounters: EncounterSlot[];
 }

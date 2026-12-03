@@ -8,6 +8,7 @@ export interface CustomMapOverride {
   sceneKey: string;
   imageDataUrl?: string;
   walls?: GridPoint[];
+  obstacles?: GridPoint[];
   presetEnemies?: PresetEnemy[];
   encounters?: EncounterSlot[];
   isGym?: boolean;
@@ -173,6 +174,9 @@ class CustomMapsStore {
         }
         if (ov.walls) {
           diff.walls = ov.walls.map((w) => ({ ...w }));
+        }
+        if (ov.obstacles) {
+          diff.obstacles = ov.obstacles.map((o) => ({ ...o }));
         }
         if (ov.presetEnemies) {
           diff.presetEnemies = ov.presetEnemies.map((e) => ({ ...e }));

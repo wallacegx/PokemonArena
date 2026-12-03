@@ -57,6 +57,7 @@ interface UndoSnapshot {
   ground: ImageData;
   overlay: ImageData;
   walls: Set<string>;
+  obstacles: Set<string>;
 }
 
 function formatMoveOption(slug: string): string {
@@ -440,6 +441,8 @@ export function openMapEditorModal(
     let workingSubtitle = "";
     let workingDiffLabel = "";
     let workingWalls = new Set<string>();
+    let workingObstacles = new Set<string>();
+    let collisionBrush: "wall" | "obstacle" = "wall";
     let workingSpawns: PresetEnemy[] = [];
     let workingEncounters: EncounterSlot[] = [];
     let selectedSpawnIdx = -1;
@@ -615,7 +618,7 @@ export function openMapEditorModal(
     };
     const toolLabels: Record<EditorTool, string> = {
       studio: "🎨 Mapa & Tileset",
-      wall: "🧱 Paredes",
+      wall: "🧱 Paredes & Obst.",
       spawn: "👾 Spawns",
       encounters: "🌿 Encontros Selvagens",
     };
@@ -698,8 +701,10 @@ export function openMapEditorModal(
       });
       canvasLegend.textContent =
         activeTool === "studio"
-          ? "Esq: carimba • Alt+Esq (ou 💧): copia tile da arena • Dir: Parede • Setas ajustam recorte • Ctrl+Z desfaz."
-          : "Ouro = Boss • Azul = Fixo • Verde (?) = Selvagem • Arraste um spawn para mover • Clique vazio adiciona • Direito remove.";
+          ? "Esq: carimba • Alt+Esq (ou 💧): copia tile da arena • Dir: Parede/Obstáculo • Setas ajustam recorte • Ctrl+Z desfaz."
+          : activeTool === "wall"
+            ? "Vermelho = Parede (bloqueia passo e tiros) • Ciano = Obstáculo (bloqueia passo, tiros passam) • Clique/arraste no grid."
+            : "Ouro = Boss • Azul = Fixo • Verde (?) = Selvagem • Arraste um spawn para mover • Clique vazio adiciona • Direito remove.";
       refreshLayerBar();
     };
 
@@ -831,7 +836,7 @@ export function openMapEditorModal(
 
     const updateStatusBar = () => {
       const { st, diff } = getCurrentStageDiff();
-      statusInfo.textContent = `${diff.sceneKey} • Gen ${workingGen} • ${workingSpawns.length} spawn(s) • ${workingEncounters.length} encontro(s) • ${workingWalls.size} paredes`;
+      statusInfo.textContent = `${diff.sceneKey} • Gen ${workingGen} • ${workingSpawns.length} spawn(s) • ${workingEncounters.length} encontro(s) • ${workingWalls.size} paredes • ${workingObstacles.size} obst.`;
 
       const isWholeCustom = customMapsStore.isCustomStage(st.id);
       const isCustomDiff = customMapsStore.isCustomDifficulty(st.id, diff.difficulty);
@@ -853,11 +858,21 @@ export function openMapEditorModal(
         for (let x = 0; x < GRID_W; x++) {
           const px = x * TILE;
           const py = y * TILE;
-          if (workingWalls.has(`${x},${y}`)) {
+          const key = `${x},${y}`;
+          if (workingWalls.has(key)) {
             arenaCtx.fillStyle = "rgba(224, 66, 66, 0.42)";
             arenaCtx.fillRect(px, py, TILE, TILE);
             arenaCtx.strokeStyle = "rgba(255, 120, 120, 0.85)";
             arenaCtx.strokeRect(px + 0.5, py + 0.5, TILE - 1, TILE - 1);
+          } else if (workingObstacles.has(key)) {
+            arenaCtx.fillStyle = "rgba(56, 189, 248, 0.38)";
+            arenaCtx.fillRect(px, py, TILE, TILE);
+            arenaCtx.strokeStyle = "rgba(103, 232, 249, 0.9)";
+            arenaCtx.strokeRect(px + 0.5, py + 0.5, TILE - 1, TILE - 1);
+            arenaCtx.beginPath();
+            arenaCtx.moveTo(px + 6, py + TILE - 6);
+            arenaCtx.lineTo(px + TILE - 6, py + 6);
+            arenaCtx.stroke();
           } else {
             arenaCtx.strokeStyle = "rgba(255, 255, 255, 0.18)";
             arenaCtx.strokeRect(px + 0.5, py + 0.5, TILE - 1, TILE - 1);
@@ -1030,6 +1045,7 @@ export function openMapEditorModal(
         ground: groundCtx.getImageData(0, 0, groundBuffer.width, groundBuffer.height),
         overlay: overlayCtx.getImageData(0, 0, overlayBuffer.width, overlayBuffer.height),
         walls: new Set(workingWalls),
+        obstacles: new Set(workingObstacles),
       });
       if (undoStack.length > 25) {
         undoStack.shift();
@@ -1043,8 +1059,10 @@ export function openMapEditorModal(
       groundCtx.putImageData(snap.ground, 0, 0);
       overlayCtx.putImageData(snap.overlay, 0, 0);
       workingWalls = new Set(snap.walls);
+      workingObstacles = new Set(snap.obstacles);
       compositeBg();
       drawArenaCanvas();
+      updateStatusBar();
     };
 
     const sampleTileFromArena = (gx: number, gy: number) => {
@@ -1124,6 +1142,7 @@ export function openMapEditorModal(
       workingSubtitle = st.subtitle;
       workingDiffLabel = diff.label;
       workingWalls = new Set(diff.walls.map((w) => `${w.x},${w.y}`));
+      workingObstacles = new Set((diff.obstacles ?? []).map((o) => `${o.x},${o.y}`));
       workingSpawns = diff.presetEnemies.map((e) => ({ ...e }));
       workingEncounters = diff.encounters.map((e) => ({ ...e }));
       selectedSpawnIdx = workingSpawns.length > 0 ? 0 : -1;
@@ -1226,6 +1245,7 @@ export function openMapEditorModal(
             gridWidth: GRID_W,
             gridHeight: GRID_H,
             walls: borderWalls,
+            obstacles: [],
             presetEnemies: [
               { x: 10, y: 5, dexId: genInfo.min, level: 5, isBoss: false, isFixed: false },
             ],
@@ -1254,6 +1274,7 @@ export function openMapEditorModal(
         gridWidth: GRID_W,
         gridHeight: GRID_H,
         walls: diff.walls.map((w) => ({ ...w })),
+        obstacles: (diff.obstacles ?? []).map((o) => ({ ...o })),
         presetEnemies: diff.presetEnemies.map((e) => ({ ...e })),
         encounters: diff.encounters.map((e) => ({ ...e })),
       };
@@ -1288,14 +1309,67 @@ export function openMapEditorModal(
 
       if (activeTool === "wall") {
         rightCol.innerHTML = `
-          <div style="color:#f5c221;font-size:14px">Modo Paredes / Colisão</div>
-          <div style="font-size:12px;color:#cdd6e8">Clique ou arraste sobre o grid 15×11 à esquerda para alternar blocos vermelhos (não andáveis).</div>
+          <div style="color:#f5c221;font-size:14px;font-weight:800">Paredes & Obstáculos</div>
+          <div style="font-size:12px;color:#cdd6e8;line-height:1.35">Escolha o pincel e clique/arraste no grid 15×11 à esquerda. Pintar um tipo por cima do outro converte o tile.</div>
         `;
+
+        const brushRow = document.createElement("div");
+        brushRow.style.display = "grid";
+        brushRow.style.gridTemplateColumns = "1fr 1fr";
+        brushRow.style.gap = "8px";
+        brushRow.style.marginTop = "4px";
+
+        const isWallBrush = collisionBrush === "wall";
+        const wallBrushBtn = document.createElement("button");
+        wallBrushBtn.type = "button";
+        wallBrushBtn.className = `btn ${isWallBrush ? "btn-accent" : "btn-card"}`;
+        wallBrushBtn.style.minHeight = "44px";
+        wallBrushBtn.style.flexDirection = "column";
+        wallBrushBtn.style.alignItems = "flex-start";
+        wallBrushBtn.style.padding = "8px 10px";
+        wallBrushBtn.innerHTML = `
+          <span style="font-weight:800;color:${isWallBrush ? "#7f1d1d" : "#fca5a5"}">🧱 Parede (Vermelho)</span>
+          <span style="font-size:11px;color:${isWallBrush ? "#1e293b" : "#cbd5e1"};font-weight:600">Bloqueia passo, dash e tiros</span>
+        `;
+        wallBrushBtn.addEventListener("click", () => {
+          collisionBrush = "wall";
+          renderRightInspector();
+        });
+
+        const isObsBrush = collisionBrush === "obstacle";
+        const obsBrushBtn = document.createElement("button");
+        obsBrushBtn.type = "button";
+        obsBrushBtn.className = `btn ${isObsBrush ? "btn-accent" : "btn-card"}`;
+        obsBrushBtn.style.minHeight = "44px";
+        obsBrushBtn.style.flexDirection = "column";
+        obsBrushBtn.style.alignItems = "flex-start";
+        obsBrushBtn.style.padding = "8px 10px";
+        obsBrushBtn.innerHTML = `
+          <span style="font-weight:800;color:${isObsBrush ? "#0c4a6e" : "#67e8f9"}">🌊 Obstáculo (Ciano)</span>
+          <span style="font-size:11px;color:${isObsBrush ? "#1e293b" : "#cbd5e1"};font-weight:600">Bloqueia passo/dash; tiros passam</span>
+        `;
+        obsBrushBtn.addEventListener("click", () => {
+          collisionBrush = "obstacle";
+          renderRightInspector();
+        });
+
+        brushRow.append(wallBrushBtn, obsBrushBtn);
+
+        const actionsRow = document.createElement("div");
+        actionsRow.style.display = "flex";
+        actionsRow.style.flexWrap = "wrap";
+        actionsRow.style.gap = "8px";
+        actionsRow.style.marginTop = "6px";
+
         const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
         clearBtn.className = "btn btn-secondary";
-        clearBtn.textContent = "Limpar Paredes Internas (Manter Borda)";
+        clearBtn.style.minHeight = "36px";
+        clearBtn.textContent = "Limpar Internas (Manter Borda)";
         clearBtn.addEventListener("click", () => {
+          pushUndoSnapshot();
           workingWalls.clear();
+          workingObstacles.clear();
           for (let y = 0; y < GRID_H; y++) {
             for (let x = 0; x < GRID_W; x++) {
               if (x === 0 || x === GRID_W - 1 || y === 0 || y === GRID_H - 1) {
@@ -1304,8 +1378,23 @@ export function openMapEditorModal(
             }
           }
           drawArenaCanvas();
+          updateStatusBar();
         });
-        rightCol.append(clearBtn);
+
+        const clearObsBtn = document.createElement("button");
+        clearObsBtn.type = "button";
+        clearObsBtn.className = "btn btn-secondary";
+        clearObsBtn.style.minHeight = "36px";
+        clearObsBtn.textContent = "Limpar Só Obstáculos";
+        clearObsBtn.addEventListener("click", () => {
+          pushUndoSnapshot();
+          workingObstacles.clear();
+          drawArenaCanvas();
+          updateStatusBar();
+        });
+
+        actionsRow.append(clearBtn, clearObsBtn);
+        rightCol.append(brushRow, actionsRow);
         return;
       }
 
@@ -2615,10 +2704,17 @@ export function openMapEditorModal(
 
     const toggleWallTile = (gx: number, gy: number, isDrag: boolean) => {
       const key = `${gx},${gy}`;
-      if (!isDrag) wallPaintMode = !workingWalls.has(key);
-      if (wallPaintMode) workingWalls.add(key);
-      else workingWalls.delete(key);
+      const primary = collisionBrush === "wall" ? workingWalls : workingObstacles;
+      const secondary = collisionBrush === "wall" ? workingObstacles : workingWalls;
+      if (!isDrag) wallPaintMode = !primary.has(key);
+      if (wallPaintMode) {
+        primary.add(key);
+        secondary.delete(key);
+      } else {
+        primary.delete(key);
+      }
       drawArenaCanvas();
+      updateStatusBar();
     };
 
     const applyArenaClick = (ev: MouseEvent, isDrag: boolean) => {
@@ -2703,7 +2799,13 @@ export function openMapEditorModal(
           const occupiedByOther = workingSpawns.some(
             (other, i) => i !== draggingSpawnIdx && other.x === gx && other.y === gy
           );
-          if (sp && (sp.x !== gx || sp.y !== gy) && !workingWalls.has(`${gx},${gy}`) && !occupiedByOther) {
+          if (
+            sp &&
+            (sp.x !== gx || sp.y !== gy) &&
+            !workingWalls.has(`${gx},${gy}`) &&
+            !workingObstacles.has(`${gx},${gy}`) &&
+            !occupiedByOther
+          ) {
             sp.x = gx;
             sp.y = gy;
             drawArenaCanvas();
@@ -2804,11 +2906,16 @@ export function openMapEditorModal(
         const [x, y] = k.split(",").map(Number);
         return { x, y };
       });
+      const obstaclesArr: GridPoint[] = Array.from(workingObstacles).map((k) => {
+        const [x, y] = k.split(",").map(Number);
+        return { x, y };
+      });
       const dataUrl = bgBuffer.toDataURL("image/png");
       customMapsStore.set({
         sceneKey: diff.sceneKey,
         imageDataUrl: dataUrl,
         walls: wallsArr,
+        obstacles: obstaclesArr,
         presetEnemies: workingSpawns.map((s) => ({ ...s })),
         encounters: workingEncounters.map((e) => ({ ...e })),
         isGym: workingIsGym,
@@ -2835,6 +2942,10 @@ export function openMapEditorModal(
         const [x, y] = k.split(",").map(Number);
         return { x, y };
       });
+      const obstaclesArr: GridPoint[] = Array.from(workingObstacles).map((k) => {
+        const [x, y] = k.split(",").map(Number);
+        return { x, y };
+      });
       const payload = {
         id: st.id,
         name: workingMapName.trim() || st.name,
@@ -2847,6 +2958,7 @@ export function openMapEditorModal(
           label: workingDiffLabel.trim() || diff.label,
           image: bgBuffer.toDataURL("image/png"),
           walls: wallsArr,
+          obstacles: obstaclesArr,
           presetEnemies: workingSpawns,
           encounters: workingEncounters,
         },
@@ -2877,6 +2989,9 @@ export function openMapEditorModal(
           if (Array.isArray(d.walls)) {
             workingWalls = new Set(d.walls.map((w: GridPoint) => `${w.x},${w.y}`));
           }
+          workingObstacles = Array.isArray(d.obstacles)
+            ? new Set(d.obstacles.map((o: GridPoint) => `${o.x},${o.y}`))
+            : new Set();
           if (Array.isArray(d.presetEnemies)) {
             workingSpawns = d.presetEnemies;
           }

@@ -129,6 +129,7 @@ export class ArenaScene extends Phaser.Scene {
   private gridWidth = 15;
   private gridHeight = 11;
   private walls = new Set<string>();
+  private obstacles = new Set<string>();
   private mapLayer!: Phaser.GameObjects.Container;
   private hoverHighlight!: Phaser.GameObjects.Rectangle;
   private tacticalRangeGfx!: Phaser.GameObjects.Graphics;
@@ -365,8 +366,11 @@ export class ArenaScene extends Phaser.Scene {
         const valid = this.isTileValidForAlly(gp.x, gp.y, unit);
         this.showTileHighlight(gp.x, gp.y, valid);
         if (valid) {
-          this.dragPreviewState = { instance: unit.instanceData, gx: gp.x, gy: gp.y, movingUnit: unit };
-          this.renderTacticalPrepOverlay();
+          const prev = this.dragPreviewState;
+          if (!prev || prev.gx !== gp.x || prev.gy !== gp.y || prev.movingUnit !== unit) {
+            this.dragPreviewState = { instance: unit.instanceData, gx: gp.x, gy: gp.y, movingUnit: unit };
+            this.renderTacticalPrepOverlay();
+          }
         }
       } else {
         this.hideTileHighlight();
@@ -521,9 +525,12 @@ export class ArenaScene extends Phaser.Scene {
       .setStrokeStyle(2, color, 0.95)
       .setVisible(true);
     if (previewInstance && valid && !this.battleStarted) {
-      this.dragPreviewState = { instance: previewInstance, gx, gy };
-      this.renderTacticalPrepOverlay();
-    } else if (previewInstance) {
+      const prev = this.dragPreviewState;
+      if (!prev || prev.gx !== gx || prev.gy !== gy || prev.instance.uniqueId !== previewInstance.uniqueId || prev.movingUnit) {
+        this.dragPreviewState = { instance: previewInstance, gx, gy };
+        this.renderTacticalPrepOverlay();
+      }
+    } else if (previewInstance && this.dragPreviewState) {
       this.dragPreviewState = null;
       this.renderTacticalPrepOverlay();
     }
@@ -547,37 +554,68 @@ export class ArenaScene extends Phaser.Scene {
     return this.showAllPrepFocus;
   }
 
-  private drawFocusArrow(
+  private drawFocusArrowAlongPath(
     gfx: Phaser.GameObjects.Graphics,
-    gx1: number,
-    gy1: number,
-    gx2: number,
-    gy2: number,
+    path: GridPoint[],
     color: number,
     alpha: number,
     lineWidth = 2.5
   ): void {
-    const cx1 = gx1 * TILE_SIZE + TILE_SIZE / 2;
-    const cy1 = gy1 * TILE_SIZE + TILE_SIZE / 2;
-    const cx2 = gx2 * TILE_SIZE + TILE_SIZE / 2;
-    const cy2 = gy2 * TILE_SIZE + TILE_SIZE / 2;
-    const dx = cx2 - cx1;
-    const dy = cy2 - cy1;
-    const len = Math.hypot(dx, dy);
-    if (len < 12) return;
+    if (path.length < 2) return;
 
-    const ux = dx / len;
-    const uy = dy / len;
-    const trimStart = 10;
-    const trimEnd = 11;
-    const sx = cx1 + ux * trimStart;
-    const sy = cy1 + uy * trimStart;
-    const ex = cx2 - ux * trimEnd;
-    const ey = cy2 - uy * trimEnd;
+    // Simplify collinear grid steps into clean waypoints
+    const waypoints: GridPoint[] = [path[0]];
+    for (let i = 1; i < path.length - 1; i++) {
+      const prev = waypoints[waypoints.length - 1];
+      const cur = path[i];
+      const next = path[i + 1];
+      const dx1 = Math.sign(cur.x - prev.x);
+      const dy1 = Math.sign(cur.y - prev.y);
+      const dx2 = Math.sign(next.x - cur.x);
+      const dy2 = Math.sign(next.y - cur.y);
+      if (dx1 !== dx2 || dy1 !== dy2) {
+        waypoints.push(cur);
+      }
+    }
+    waypoints.push(path[path.length - 1]);
+    if (waypoints.length < 2) return;
+
+    const pts = waypoints.map((p) => ({
+      x: p.x * TILE_SIZE + TILE_SIZE / 2,
+      y: p.y * TILE_SIZE + TILE_SIZE / 2,
+    }));
+
+    const first = pts[0];
+    const second = pts[1];
+    const fdx = second.x - first.x;
+    const fdy = second.y - first.y;
+    const flen = Math.hypot(fdx, fdy);
+    if (flen < 1) return;
+
+    const last = pts[pts.length - 1];
+    const prevLast = pts[pts.length - 2];
+    const ldx = last.x - prevLast.x;
+    const ldy = last.y - prevLast.y;
+    const llen = Math.hypot(ldx, ldy);
+    if (llen < 1) return;
+
+    if (pts.length === 2 && flen < 12) return;
+
+    const trimStart = Math.min(10, flen * 0.4);
+    const trimEnd = Math.min(11, llen * 0.45);
+    const sx = first.x + (fdx / flen) * trimStart;
+    const sy = first.y + (fdy / flen) * trimStart;
+    const ux = ldx / llen;
+    const uy = ldy / llen;
+    const ex = last.x - ux * trimEnd;
+    const ey = last.y - uy * trimEnd;
 
     gfx.lineStyle(lineWidth, color, alpha);
     gfx.beginPath();
     gfx.moveTo(sx, sy);
+    for (let i = 1; i < pts.length - 1; i++) {
+      gfx.lineTo(pts[i].x, pts[i].y);
+    }
     gfx.lineTo(ex, ey);
     gfx.strokePath();
 
@@ -595,6 +633,28 @@ export class ArenaScene extends Phaser.Scene {
       by + py * wing,
       bx - px * wing,
       by - py * wing
+    );
+  }
+
+  private drawFocusArrow(
+    gfx: Phaser.GameObjects.Graphics,
+    gx1: number,
+    gy1: number,
+    gx2: number,
+    gy2: number,
+    color: number,
+    alpha: number,
+    lineWidth = 2.5
+  ): void {
+    this.drawFocusArrowAlongPath(
+      gfx,
+      [
+        { x: gx1, y: gy1 },
+        { x: gx2, y: gy2 },
+      ],
+      color,
+      alpha,
+      lineWidth
     );
   }
 
@@ -690,30 +750,89 @@ export class ArenaScene extends Phaser.Scene {
       });
     }
 
-    const nearestEnemy = (gx: number, gy: number): ArenaUnit | null => {
-      let best: ArenaUnit | null = null;
-      let bestD2 = Number.POSITIVE_INFINITY;
-      for (const e of enemies) {
-        const d2 = (e.gridX - gx) ** 2 + (e.gridY - gy) ** 2;
-        if (d2 < bestD2) {
-          bestD2 = d2;
-          best = e;
-        }
-      }
-      return best;
-    };
+    const allPrepViews: BattleUnitView[] = [...virtualAllies.map((v) => v.view), ...enemies];
+    const enemyCandidates = enemies.map((e) => ({
+      ref: e,
+      gx: e.gridX,
+      gy: e.gridY,
+      view: e as BattleUnitView,
+    }));
+    const allyCandidates = virtualAllies.map((a) => ({
+      ref: a,
+      gx: a.gx,
+      gy: a.gy,
+      view: a.view,
+    }));
 
-    const nearestAlly = (gx: number, gy: number): VirtualAlly | null => {
-      let best: VirtualAlly | null = null;
-      let bestD2 = Number.POSITIVE_INFINITY;
-      for (const a of virtualAllies) {
-        const d2 = (a.gx - gx) ** 2 + (a.gy - gy) ** 2;
-        if (d2 < bestD2) {
-          bestD2 = d2;
-          best = a;
+    const predictFocus = <T>(
+      attackerView: BattleUnitView,
+      attackerMove: ReturnType<typeof gameDb.getMove>,
+      gx: number,
+      gy: number,
+      candidates: Array<{ ref: T; gx: number; gy: number; view: BattleUnitView }>
+    ): { target: T; path: GridPoint[]; inDirectRange: boolean } | null => {
+      const spec = gameDb.getMoveGridRange(attackerMove);
+      let bestDirect: { ref: T; gx: number; gy: number } | null = null;
+      let bestDirectD2 = Number.POSITIVE_INFINITY;
+      for (const c of candidates) {
+        if (!gameDb.isTargetInMoveRange(gx, gy, c.gx, c.gy, attackerMove)) continue;
+        const sim = resolveMoveHitbox({
+          attacker: attackerView,
+          attackerPos: { x: gx, y: gy },
+          primaryTarget: c.view,
+          move: attackerMove,
+          spec,
+          allUnits: allPrepViews,
+          isWalkable: (x, y) => this.isWalkable(x, y),
+          isProjectilePassable: (x, y) => this.isProjectilePassable(x, y),
+          gridWidth: this.gridWidth,
+          gridHeight: this.gridHeight,
+        });
+        const hitsTarget =
+          attackerMove.pmdo_hitbox.action_type === "ThrowAction" ||
+          sim.impactTiles.some((t) => t.x === c.gx && t.y === c.gy);
+        if (!hitsTarget) continue;
+        const d2 = (c.gx - gx) ** 2 + (c.gy - gy) ** 2;
+        if (d2 < bestDirectD2) {
+          bestDirectD2 = d2;
+          bestDirect = c;
         }
       }
-      return best;
+      if (bestDirect) {
+        return {
+          target: bestDirect.ref,
+          path: [
+            { x: gx, y: gy },
+            { x: bestDirect.gx, y: bestDirect.gy },
+          ],
+          inDirectRange: true,
+        };
+      }
+
+      const sortedByBound = candidates
+        .map((c) => ({
+          c,
+          manhattan: Math.abs(c.gx - gx) + Math.abs(c.gy - gy),
+          d2: (c.gx - gx) ** 2 + (c.gy - gy) ** 2,
+        }))
+        .sort((a, b) => a.manhattan - b.manhattan || a.d2 - b.d2);
+
+      let bestWalk: { ref: T; path: GridPoint[]; d2: number } | null = null;
+      for (const item of sortedByBound) {
+        if (bestWalk && item.manhattan + 1 > bestWalk.path.length) {
+          break;
+        }
+        const path = this.astar.findPath({ x: gx, y: gy }, { x: item.c.gx, y: item.c.gy });
+        if (path.length <= 0) continue;
+        if (
+          !bestWalk ||
+          path.length < bestWalk.path.length ||
+          (path.length === bestWalk.path.length && item.d2 < bestWalk.d2)
+        ) {
+          bestWalk = { ref: item.c.ref, path, d2: item.d2 };
+        }
+      }
+      return bestWalk ? { target: bestWalk.ref, path: bestWalk.path, inDirectRange: false } : null;
     };
 
     const focusSource: VirtualAlly | null = this.dragPreviewState
@@ -727,43 +846,52 @@ export class ArenaScene extends Phaser.Scene {
     if (focusSource) {
       const { gx: fx, gy: fy, instance, view: focusView } = focusSource;
       const move = instance.getBasicMove(gameDb);
+      const isRangedShot =
+        move.pmdo_hitbox.action_type === "ProjectileAction" ||
+        move.pmdo_hitbox.action_type === "ThrowAction" ||
+        move.pmdo_hitbox.action_type === "WaveMotionAction" ||
+        move.pmdo_hitbox.action_type === "LinearAction";
 
-      // 1. Shade reachable basic-attack range tiles cleanly on ground
-      this.tacticalRangeGfx.fillStyle(0x38bdf8, 0.14);
-      this.tacticalRangeGfx.lineStyle(1, 0x38bdf8, 0.35);
+      // 1. Shade reachable basic-attack range tiles cleanly on ground with dual-contrast border
       for (let y = 0; y < this.gridHeight; y++) {
         for (let x = 0; x < this.gridWidth; x++) {
           if (x === fx && y === fy) continue;
-          if (!this.isWalkable(x, y)) continue;
+          if (isRangedShot ? !this.isProjectilePassable(x, y) : !this.isWalkable(x, y)) continue;
           if (gameDb.isTargetInMoveRange(fx, fy, x, y, move)) {
-            this.tacticalRangeGfx.fillRect(x * TILE_SIZE + 2, y * TILE_SIZE + 2, TILE_SIZE - 4, TILE_SIZE - 4);
+            const rx = x * TILE_SIZE + 2.5;
+            const ry = y * TILE_SIZE + 2.5;
+            const rw = TILE_SIZE - 5;
+            const rh = TILE_SIZE - 5;
+            this.tacticalRangeGfx.fillStyle(0x0ea5e9, 0.24);
+            this.tacticalRangeGfx.fillRect(rx, ry, rw, rh);
+            this.tacticalRangeGfx.lineStyle(2.6, 0x06101f, 0.78);
+            this.tacticalRangeGfx.strokeRect(rx, ry, rw, rh);
+            this.tacticalRangeGfx.lineStyle(1.4, 0xe0f2fe, 0.94);
+            this.tacticalRangeGfx.strokeRect(rx, ry, rw, rh);
           }
         }
       }
 
-      // 2. Green arrow to ally's initial focus + PMDO AoE & Friendly-Fire preview
-      const primaryEnemy = nearestEnemy(fx, fy);
-      if (primaryEnemy) {
-        this.drawFocusArrow(
+      // 2. Green arrow to ally's predicted focus (routing around walls/obstacles) + AoE/FF preview
+      const predEnemy = predictFocus(focusView, move, fx, fy, enemyCandidates);
+      if (predEnemy) {
+        this.drawFocusArrowAlongPath(
           this.tacticalArrowGfx,
-          fx,
-          fy,
-          primaryEnemy.gridX,
-          primaryEnemy.gridY,
+          predEnemy.path,
           0x22c55e,
           0.95,
           2.8
         );
 
-        const inRange = gameDb.isTargetInMoveRange(fx, fy, primaryEnemy.gridX, primaryEnemy.gridY, move);
         const simHit = resolveMoveHitbox({
           attacker: focusView,
           attackerPos: { x: fx, y: fy },
-          primaryTarget: primaryEnemy,
+          primaryTarget: predEnemy.target,
           move,
           spec: gameDb.getMoveGridRange(move),
-          allUnits: [...virtualAllies.map((v) => v.view), ...enemies],
+          allUnits: allPrepViews,
           isWalkable: (x, y) => this.isWalkable(x, y),
+          isProjectilePassable: (x, y) => this.isProjectilePassable(x, y),
           gridWidth: this.gridWidth,
           gridHeight: this.gridHeight,
         });
@@ -774,7 +902,7 @@ export class ArenaScene extends Phaser.Scene {
         );
 
         for (const t of simHit.impactTiles) {
-          if (!inRange && simHit.impactTiles.length <= 1) break;
+          if (!predEnemy.inDirectRange && simHit.impactTiles.length <= 1) break;
           const hitsAlly = hasFF && otherAllyTiles.has(`${t.x},${t.y}`);
           if (hitsAlly) {
             this.tacticalRangeGfx.fillStyle(0xef4444, 0.42);
@@ -790,15 +918,13 @@ export class ArenaScene extends Phaser.Scene {
 
       // 3. Red/orange threat arrows from enemies that will focus this ally
       for (const e of enemies) {
-        const eTarget = nearestAlly(e.gridX, e.gridY);
-        if (eTarget && eTarget.uniqueId === focusSource.uniqueId) {
+        const eMove = e.getActiveBasicMove();
+        const ePred = predictFocus(e, eMove, e.gridX, e.gridY, allyCandidates);
+        if (ePred && ePred.target.uniqueId === focusSource.uniqueId) {
           const isHidden = !this.isEnemyInspectable(e);
-          this.drawFocusArrow(
+          this.drawFocusArrowAlongPath(
             this.tacticalArrowGfx,
-            e.gridX,
-            e.gridY,
-            fx,
-            fy,
+            ePred.path,
             isHidden ? 0xf97316 : 0xef4444,
             0.85,
             2.4
@@ -811,21 +937,20 @@ export class ArenaScene extends Phaser.Scene {
     // Optional "Show All Focus" overview toggle
     if (this.showAllPrepFocus && virtualAllies.length > 0) {
       for (const a of virtualAllies) {
-        const t = nearestEnemy(a.gx, a.gy);
-        if (t) {
-          this.drawFocusArrow(this.tacticalArrowGfx, a.gx, a.gy, t.gridX, t.gridY, 0x22c55e, 0.78, 2.2);
+        const aMove = a.instance.getBasicMove(gameDb);
+        const pred = predictFocus(a.view, aMove, a.gx, a.gy, enemyCandidates);
+        if (pred) {
+          this.drawFocusArrowAlongPath(this.tacticalArrowGfx, pred.path, 0x22c55e, 0.78, 2.2);
         }
       }
       for (const e of enemies) {
-        const t = nearestAlly(e.gridX, e.gridY);
-        if (t) {
+        const eMove = e.getActiveBasicMove();
+        const pred = predictFocus(e, eMove, e.gridX, e.gridY, allyCandidates);
+        if (pred) {
           const isHidden = !this.isEnemyInspectable(e);
-          this.drawFocusArrow(
+          this.drawFocusArrowAlongPath(
             this.tacticalArrowGfx,
-            e.gridX,
-            e.gridY,
-            t.gx,
-            t.gy,
+            pred.path,
             isHidden ? 0xf97316 : 0xef4444,
             0.62,
             1.8
@@ -873,10 +998,15 @@ export class ArenaScene extends Phaser.Scene {
     this.cameras.main.centerOn((this.gridWidth * TILE_SIZE) / 2, (this.gridHeight * TILE_SIZE) / 2);
 
     this.walls.clear();
+    this.obstacles.clear();
     this.astar.clearAll();
     for (const w of found.diff.walls) {
       this.walls.add(`${w.x},${w.y}`);
       this.astar.setPointSolid(w.x, w.y, true);
+    }
+    for (const o of found.diff.obstacles ?? []) {
+      this.obstacles.add(`${o.x},${o.y}`);
+      this.astar.setPointSolid(o.x, o.y, true);
     }
 
     await this.renderFireRedMap(found.diff);
@@ -927,10 +1057,15 @@ export class ArenaScene extends Phaser.Scene {
     this.cameras.main.centerOn((this.gridWidth * TILE_SIZE) / 2, (this.gridHeight * TILE_SIZE) / 2);
 
     this.walls.clear();
+    this.obstacles.clear();
     this.astar.clearAll();
     for (const w of found.diff.walls) {
       this.walls.add(`${w.x},${w.y}`);
       this.astar.setPointSolid(w.x, w.y, true);
+    }
+    for (const o of found.diff.obstacles ?? []) {
+      this.obstacles.add(`${o.x},${o.y}`);
+      this.astar.setPointSolid(o.x, o.y, true);
     }
 
     await this.renderFireRedMap(found.diff);
@@ -1003,6 +1138,7 @@ export class ArenaScene extends Phaser.Scene {
     this.cameras.main.centerOn((this.gridWidth * TILE_SIZE) / 2, (this.gridHeight * TILE_SIZE) / 2);
 
     this.walls.clear();
+    this.obstacles.clear();
     this.astar.clearAll();
 
     const syntheticDiff: StageDifficulty = {
@@ -1123,6 +1259,12 @@ export class ArenaScene extends Phaser.Scene {
   }
 
   public isWalkable(x: number, y: number): boolean {
+    if (!this.astar.isInBounds(x, y)) return false;
+    const key = `${x},${y}`;
+    return !this.walls.has(key) && !this.obstacles.has(key);
+  }
+
+  public isProjectilePassable(x: number, y: number): boolean {
     if (!this.astar.isInBounds(x, y)) return false;
     return !this.walls.has(`${x},${y}`);
   }
@@ -1653,6 +1795,7 @@ export class ArenaScene extends Phaser.Scene {
       getEnemiesOf: (u) => (u.isAlly ? this.enemies : this.allies),
       getAlliesOf: (u) => (u.isAlly ? this.allies : this.enemies),
       isWalkable: (x, y) => this.isWalkable(x, y),
+      isProjectilePassable: (x, y) => this.isProjectilePassable(x, y),
       getUnitAt: (x, y) => this.getUnitAt(x, y),
       findPath: (from, to) => this.astar.findPath(from, to),
       isTileReserved: (gx, gy) => this.reservedTiles.has(`${gx},${gy}`),

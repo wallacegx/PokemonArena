@@ -154,6 +154,7 @@ export interface ArenaContext {
   getEnemiesOf: (unit: ArenaUnit) => ArenaUnit[];
   getAlliesOf?: (unit: ArenaUnit) => ArenaUnit[];
   isWalkable: (x: number, y: number) => boolean;
+  isProjectilePassable?: (x: number, y: number) => boolean;
   getUnitAt: (x: number, y: number) => ArenaUnit | null;
   findPath: (from: GridPoint, to: GridPoint) => GridPoint[];
   isTileReserved?: (gx: number, gy: number) => boolean;
@@ -348,6 +349,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   private hpFillEl: HTMLElement | null = null;
   private hpGhostEl: HTMLElement | null = null;
   private hpTextEl: HTMLElement | null = null;
+  private energyWrapEl: HTMLElement | null = null;
   private energyFillEl: HTMLElement | null = null;
   private heldRowEl: HTMLElement | null = null;
   private statusEl: HTMLElement | null = null;
@@ -552,15 +554,24 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       track.append(hpText);
     }
 
+    const energyWrap = document.createElement("div");
+    energyWrap.className = "unit-energy-wrap";
+
+    const manaDrop = document.createElement("span");
+    manaDrop.className = "unit-mana-drop";
+    manaDrop.setAttribute("aria-hidden", "true");
+    manaDrop.innerHTML = `<svg viewBox="0 0 12 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 1C6 1 1.3 6.4 1.3 9.7C1.3 12.2 3.4 14 6 14C8.6 14 10.7 12.2 10.7 9.7C10.7 6.4 6 1 6 1Z" fill="currentColor" stroke="#081120" stroke-width="1.35" stroke-linejoin="round"/><path d="M4.3 9.2C4.3 7.9 5 6.6 5.6 5.6" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.05" stroke-linecap="round"/></svg>`;
+
     const energyTrack = document.createElement("div");
     energyTrack.className = "unit-energy-track";
     const energyFill = document.createElement("div");
     energyFill.className = "unit-energy-fill";
     energyTrack.append(energyFill);
+    energyWrap.append(manaDrop, energyTrack);
 
     const barsWrap = document.createElement("div");
     barsWrap.className = "unit-bars-wrap";
-    barsWrap.append(track, energyTrack);
+    barsWrap.append(track, energyWrap);
 
     const heldRow = document.createElement("div");
     heldRow.className = "unit-held-icons";
@@ -586,6 +597,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.hpFillEl = fill;
     this.hpGhostEl = ghost;
     this.hpTextEl = hpText;
+    this.energyWrapEl = energyWrap;
     this.energyFillEl = energyFill;
     this.heldRowEl = heldRow;
     this.statusEl = statusChip;
@@ -609,6 +621,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.hpFillEl = null;
     this.hpGhostEl = null;
     this.hpTextEl = null;
+    this.energyWrapEl = null;
     this.energyFillEl = null;
     this.heldRowEl = null;
     this.statusEl = null;
@@ -1059,8 +1072,10 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   public refreshEnergyBar(): void {
     if (!this.energyFillEl) return;
     const ratio = Math.max(0, Math.min(1, this.currentEnergy / Math.max(1, this.maxEnergy)));
+    const isFull = ratio >= 1;
     this.energyFillEl.style.width = `${(ratio * 100).toFixed(1)}%`;
-    this.energyFillEl.classList.toggle("is-full", ratio >= 1);
+    this.energyFillEl.classList.toggle("is-full", isFull);
+    this.energyWrapEl?.classList.toggle("is-full", isFull);
   }
 
   public gainEnergy(rawAmount: number, isBasicAttack: boolean): void {
@@ -1546,6 +1561,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       spec: this.db.getMoveGridRange(move),
       allUnits: ctx.getAllUnits(),
       isWalkable: ctx.isWalkable,
+      isProjectilePassable: ctx.isProjectilePassable,
       gridWidth: ctx.gridWidth,
       gridHeight: ctx.gridHeight,
       battleTimeSec: ctx.getBattleTime?.() ?? this.lastBattleTimeSec,
@@ -2318,6 +2334,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       spec: this.db.getMoveGridRange(move),
       allUnits: ctx.getAllUnits(),
       isWalkable: ctx.isWalkable,
+      isProjectilePassable: ctx.isProjectilePassable,
       gridWidth: ctx.gridWidth,
       gridHeight: ctx.gridHeight,
       battleTimeSec: nowSec,
