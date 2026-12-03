@@ -142,4 +142,49 @@ test.describe("UI, Modais Principais, Editor de Mapas & Preview Tático", () => 
 
     mon.assertClean();
   });
+
+  test("5. Seletor de Mapas: layout desacoplado (pills no topo, encontros na lateral, mapa limpo)", async ({
+    page,
+  }) => {
+    const mon = attachHealthMonitors(page);
+    await bootApp(page);
+
+    await page.evaluate(() => {
+      const raw = localStorage.getItem("pokemon_arena_pmd_save_v1");
+      const data = raw ? JSON.parse(raw) : {};
+      data.isInTutorial = false;
+      data.mapCleared = {
+        ...(data.mapCleared || {}),
+        tutorial_1: true,
+        rota_1_1: true,
+        viridian_gym_1: true,
+        rota_2_1: true,
+        rota_22_1: true,
+        viridian_forest_1: true,
+      };
+      data.currentMapId = "viridian_forest";
+      data.currentDifficulty = 1;
+      localStorage.setItem("pokemon_arena_pmd_save_v1", JSON.stringify(data));
+    });
+    await bootApp(page);
+
+    await page.getByRole("button", { name: /Selecionar Mapa/ }).click();
+    const mapModal = page.locator(".modal-card.map-selector-modal");
+    await expect(mapModal).toBeVisible();
+    await assertImagesLoaded(page, ".map-selector-modal");
+
+    const canvasBox = await mapModal.locator(".map-stage-canvas-box").boundingBox();
+    const diffRowBox = await mapModal.locator(".map-diff-row").boundingBox();
+    const encColBox = await mapModal.locator(".map-encounters-col").boundingBox();
+    expect(canvasBox).not.toBeNull();
+    expect(diffRowBox).not.toBeNull();
+    expect(encColBox).not.toBeNull();
+
+    expect(diffRowBox!.y + diffRowBox!.height).toBeLessThanOrEqual(canvasBox!.y + 2);
+    expect(encColBox!.x).toBeGreaterThanOrEqual(canvasBox!.x + canvasBox!.width - 2);
+
+    await closeTopModal(page);
+    await expect(mapModal).toBeHidden();
+    mon.assertClean();
+  });
 });

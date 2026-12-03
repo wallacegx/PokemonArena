@@ -62,6 +62,38 @@ test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
     expect(Math.abs(battleCanvasBox!.width - prepCanvasBox!.width)).toBeLessThanOrEqual(4);
     expect(arenaWrapperBox!.width - battleCanvasBox!.width).toBeLessThanOrEqual(24);
 
+    // Seletor de Mapas no Mobile Landscape: pills >= 34px e zero sobreposição sobre o mapa
+    await page.evaluate(() => {
+      const raw = localStorage.getItem("pokemon_arena_pmd_save_v1");
+      const data = raw ? JSON.parse(raw) : {};
+      data.isInTutorial = false;
+      data.mapCleared = {
+        ...(data.mapCleared || {}),
+        tutorial_1: true,
+        rota_1_1: true,
+        viridian_gym_1: true,
+        rota_2_1: true,
+        rota_22_1: true,
+      };
+      data.currentMapId = "viridian_forest";
+      data.currentDifficulty = 1;
+      localStorage.setItem("pokemon_arena_pmd_save_v1", JSON.stringify(data));
+    });
+    await bootApp(page);
+    await page.getByRole("button", { name: /Selecionar Mapa/ }).click();
+    const mapModal = page.locator(".modal-card.map-selector-modal");
+    await expect(mapModal).toBeVisible();
+    const diffPillBox = await mapModal.locator(".map-diff-pill").first().boundingBox();
+    const mapCanvasBox = await mapModal.locator(".map-stage-canvas-box").boundingBox();
+    const encColBox = await mapModal.locator(".map-encounters-col").boundingBox();
+    expect(diffPillBox).not.toBeNull();
+    expect(mapCanvasBox).not.toBeNull();
+    expect(encColBox).not.toBeNull();
+    expect(diffPillBox!.height).toBeGreaterThanOrEqual(34);
+    expect(encColBox!.x).toBeGreaterThanOrEqual(mapCanvasBox!.x + mapCanvasBox!.width - 2);
+    await mapModal.getByRole("button", { name: "Voltar" }).click();
+    await expect(mapModal).toBeHidden();
+
     mon.assertClean();
   });
 });

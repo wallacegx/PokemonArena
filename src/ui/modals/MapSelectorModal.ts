@@ -94,12 +94,19 @@ function openLockedMapNotice(map: MapStageDef): void {
   });
 }
 
+function formatShortDiffLabel(d: StageDifficulty): string {
+  const trimmed = d.label.trim();
+  if (/^tutorial/i.test(trimmed)) return "Tutorial";
+  const m = trimmed.match(/^(\d+)/);
+  return m ? `Dif. ${m[1]}` : `Dif. ${d.difficulty}`;
+}
+
 export function openMapSelectorModal(
   onSelectStage: (mapId: string, difficulty: number) => void
 ): void {
   openModalOverlay("Selecionar Mapa de Kanto", (body, close, overlay) => {
     const card = overlay.querySelector(".modal-card");
-    card?.classList.add("modal-card-wide");
+    card?.classList.add("modal-card-wide", "map-selector-modal");
     body.style.overflow = "hidden";
 
     const maps = getKantoMaps().filter((m) => m.id !== "tutorial" && !m.hiddenInMapSelector);
@@ -135,32 +142,35 @@ export function openMapSelectorModal(
     const layout = document.createElement("div");
     layout.className = "map-selector-layout";
 
-    // Left column: live stage preview
+    // Left main area: header (title + diff pills) + split (unobstructed map | encounters/enemies)
     const previewCol = document.createElement("div");
     previewCol.className = "map-preview-col";
 
     const previewHeader = document.createElement("div");
     previewHeader.className = "map-preview-header";
 
+    const stageSplit = document.createElement("div");
+    stageSplit.className = "map-stage-split";
+
     const stageViewport = document.createElement("div");
     stageViewport.className = "map-stage-viewport";
 
-    previewCol.append(previewHeader, stageViewport);
+    const encountersCol = document.createElement("div");
+    encountersCol.className = "map-encounters-col";
+
+    stageSplit.append(stageViewport, encountersCol);
+    previewCol.append(previewHeader, stageSplit);
 
     // Right column: scrollable map list + Voltar / Confirmar
     const listCol = document.createElement("div");
     listCol.className = "map-list-col";
 
     const listHeader = document.createElement("div");
-    listHeader.style.fontSize = "13px";
-    listHeader.style.color = "#f5c221";
-    listHeader.style.fontWeight = "800";
+    listHeader.className = "map-list-title";
     listHeader.textContent = "Mapas das Regiões";
 
     const genFilterRow = document.createElement("div");
-    genFilterRow.style.display = "flex";
-    genFilterRow.style.flexWrap = "wrap";
-    genFilterRow.style.gap = "4px";
+    genFilterRow.className = "map-gen-filter-row";
 
     const listScroll = document.createElement("div");
     listScroll.className = "map-list-scroll";
@@ -189,10 +199,14 @@ export function openMapSelectorModal(
     body.append(layout);
 
     let activeScrollBtn: HTMLButtonElement | null = null;
+    let activeResizeObserver: ResizeObserver | null = null;
 
     const renderPreview = () => {
+      activeResizeObserver?.disconnect();
+      activeResizeObserver = null;
       previewHeader.innerHTML = "";
       stageViewport.innerHTML = "";
+      encountersCol.innerHTML = "";
 
       const diff =
         selectedMap.difficulties.find((d) => d.difficulty === selectedDiff) ??
@@ -203,11 +217,16 @@ export function openMapSelectorModal(
       }
       confirmBtn.disabled = !playerData.isMapUnlocked(selectedMap.requirementStageKey);
 
+      const curStageKey = stageKey(selectedMap.id, diff.difficulty);
+      const isCleared = Boolean(playerData.mapCleared[curStageKey]);
+      const bestTime = playerData.mapBestTimes[curStageKey];
+
+      // 1. Header top row: Map name + active difficulty level range + best time badge
+      const titleRow = document.createElement("div");
+      titleRow.className = "map-preview-title-row";
+
       const titleLeft = document.createElement("div");
-      titleLeft.style.display = "flex";
-      titleLeft.style.alignItems = "center";
-      titleLeft.style.gap = "8px";
-      titleLeft.style.flexWrap = "wrap";
+      titleLeft.className = "map-preview-title-left";
 
       if (selectedMap.isGym) {
         const gymBadge = document.createElement("span");
@@ -219,15 +238,71 @@ export function openMapSelectorModal(
       }
 
       const mapTitle = document.createElement("div");
-      mapTitle.style.fontSize = "16px";
-      mapTitle.style.fontWeight = "800";
+      mapTitle.className = "map-preview-title-text";
       mapTitle.style.color = selectedMap.isGym ? "#f5c221" : "#ffffff";
       mapTitle.textContent = `${selectedMap.name} — Dif. ${diff.label}`;
       titleLeft.append(mapTitle);
 
-      previewHeader.append(titleLeft);
+      titleRow.append(titleLeft);
 
-      // Canvas box with exact grid aspect ratio (typically 15/11)
+      if (isCleared && bestTime !== undefined) {
+        const bestBadge = document.createElement("div");
+        bestBadge.className = "map-best-time-badge";
+        bestBadge.textContent = `Melhor Tempo: ${bestTime.toFixed(2)}s`;
+        titleRow.append(bestBadge);
+      }
+
+      // 2. Compact horizontal difficulty pills row (outside the map!)
+      const diffRow = document.createElement("div");
+      diffRow.className = "map-diff-row";
+
+      const highestCompleted = getHighestCompletedDiff(selectedMap);
+      selectedMap.difficulties.forEach((d, idx) => {
+        const diffUnlocked = isDifficultyUnlocked(selectedMap, d, idx, highestCompleted);
+        const diffCleared = Boolean(playerData.mapCleared[stageKey(selectedMap.id, d.difficulty)]);
+        const isSelected = d.difficulty === diff.difficulty;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = [
+          "tab-pill",
+          "map-diff-pill",
+          isSelected ? "active" : "",
+          diffCleared ? "is-cleared" : "",
+          !diffUnlocked ? "is-locked" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        btn.disabled = !diffUnlocked;
+
+        if (!diffUnlocked) {
+          const lock = document.createElement("img");
+          lock.src = "./assets/ui/lock.png";
+          lock.alt = "Bloqueado";
+          lock.className = "map-diff-lock-icon";
+
+          const lbl = document.createElement("span");
+          lbl.textContent = formatShortDiffLabel(d);
+
+          btn.append(lock, lbl);
+          btn.title = `Vença a dificuldade anterior para desbloquear (${d.label})`;
+        } else {
+          btn.title = `Dif. ${d.label}`;
+          btn.textContent = diffCleared
+            ? `✓ ${formatShortDiffLabel(d)}`
+            : formatShortDiffLabel(d);
+          btn.addEventListener("click", () => {
+            selectedDiff = d.difficulty;
+            renderPreview();
+          });
+        }
+
+        diffRow.append(btn);
+      });
+
+      previewHeader.append(titleRow, diffRow);
+
+      // 3. Unobstructed map canvas box with exact grid aspect ratio (typically 15/11)
       const gridW = diff.gridWidth || 15;
       const gridH = diff.gridHeight || 11;
 
@@ -235,18 +310,19 @@ export function openMapSelectorModal(
       canvasBox.className = "map-stage-canvas-box";
       canvasBox.style.aspectRatio = `${gridW} / ${gridH}`;
 
-      // Fit cleanly inside stageViewport regardless of whether container is wider or taller than 15:11
       const syncBoxFit = () => {
-        const vw = stageViewport.clientWidth - 8;
-        const vh = stageViewport.clientHeight - 8;
+        const vw = stageViewport.clientWidth;
+        const vh = stageViewport.clientHeight;
         if (vw <= 0 || vh <= 0) return;
         const ratio = gridW / gridH;
         if (vw / vh > ratio) {
-          canvasBox.style.height = "100%";
-          canvasBox.style.width = `${Math.floor(vh * ratio)}px`;
+          const h = Math.floor(vh);
+          canvasBox.style.height = `${h}px`;
+          canvasBox.style.width = `${Math.floor(h * ratio)}px`;
         } else {
-          canvasBox.style.width = "100%";
-          canvasBox.style.height = `${Math.floor(vw / ratio)}px`;
+          const w = Math.floor(vw);
+          canvasBox.style.width = `${w}px`;
+          canvasBox.style.height = `${Math.floor(w / ratio)}px`;
         }
       };
 
@@ -313,21 +389,9 @@ export function openMapSelectorModal(
         canvasBox.append(marker);
       }
 
-      // Top-left overlay: Best time (when cleared) & enemy summary
+      // Single discreet top-left pill on the map
       const topLeft = document.createElement("div");
       topLeft.className = "map-overlay-top-left";
-
-      const curStageKey = stageKey(selectedMap.id, diff.difficulty);
-      const isCleared = Boolean(playerData.mapCleared[curStageKey]);
-      const bestTime = playerData.mapBestTimes[curStageKey];
-
-      if (isCleared && bestTime !== undefined) {
-        const bestPill = document.createElement("div");
-        bestPill.className = "map-overlay-pill";
-        bestPill.style.color = "#f5c221";
-        bestPill.textContent = `Melhor Tempo: ${bestTime.toFixed(2)}s`;
-        topLeft.append(bestPill);
-      }
 
       const infoPill = document.createElement("div");
       infoPill.className = "map-overlay-pill";
@@ -338,27 +402,29 @@ export function openMapSelectorModal(
           : diff.encounters.length > 0
             ? "Rota Selvagem"
             : "Batalha Fixa";
-      infoPill.textContent = `${kindLabel} • ${diff.presetEnemies.length} inimigo(s)`;
+      const enemyCount = diff.presetEnemies.length;
+      infoPill.textContent = `${kindLabel} • ${enemyCount} ${enemyCount === 1 ? "inimigo" : "inimigos"}`;
       topLeft.append(infoPill);
 
-      // Bottom-right overlay: Wild Encounters (%) + Difficulty Selector buttons
-      const bottomRight = document.createElement("div");
-      bottomRight.className = "map-overlay-bottom-right";
+      canvasBox.append(topLeft);
+      stageViewport.append(canvasBox);
 
-      if (!isNoCaptureBattle(selectedMap) && diff.encounters.length > 0) {
-        const encPanel = document.createElement("div");
-        encPanel.className = "wild-encounters-panel";
+      // 4. Side info column: Wild Encounters (for wild routes) or Preset Enemies (for Gyms / Trainers)
+      const hasWildEncounters = !isNoCaptureBattle(selectedMap) && diff.encounters.length > 0;
 
-        const encHeader = document.createElement("div");
-        encHeader.style.fontSize = "12px";
-        encHeader.style.fontWeight = "800";
-        encHeader.style.color = "#f5c221";
-        encHeader.style.textShadow = "1px 1px 0 #000";
-        encHeader.textContent = "Encontros Selvagens";
+      const encHeader = document.createElement("div");
+      encHeader.className = "map-encounters-header";
 
-        const encRow = document.createElement("div");
-        encRow.className = "wild-encounters-row";
+      const encTitle = document.createElement("span");
+      encTitle.className = "map-encounters-title";
 
+      const encCount = document.createElement("span");
+      encCount.className = "map-encounters-count";
+
+      const encList = document.createElement("div");
+      encList.className = "map-encounters-list";
+
+      if (hasWildEncounters) {
         const randomEncs = diff.encounters.filter((e) => e.kind === "random" && !e.isBoss);
         const weightSource = randomEncs.length > 0 ? randomEncs : diff.encounters;
         const totalWeight = weightSource.reduce((acc, e) => acc + e.chance, 0);
@@ -388,91 +454,108 @@ export function openMapSelectorModal(
           }))
           .sort((a, b) => b.pct - a.pct);
 
+        encTitle.textContent = "Encontros Selvagens";
+        encCount.textContent = `${sorted.length}`;
+
         for (const item of sorted) {
           const rar = getRarityStyle(item.pct);
           const isSeen = playerData.pokedexSeen.has(item.dexId);
           const speciesName = gameDb.getPokemon(item.dexId)?.name ?? `#${item.dexId}`;
-
-          const slot = document.createElement("div");
-          slot.className = "wild-encounter-slot";
           const lvlText =
             item.lvlMin === item.lvlMax ? `Lv.${item.lvlMin}` : `Lv.${item.lvlMin}-${item.lvlMax}`;
-          slot.title = `${isSeen ? speciesName : "???"} • ${rar.label} (${item.pct.toFixed(1)}%) • ${lvlText}`;
+          const roundedInt = Math.abs(item.pct - Math.round(item.pct)) < 0.05;
+          const pctText = roundedInt ? `${Math.round(item.pct)}%` : `${item.pct.toFixed(1)}%`;
+
+          const row = document.createElement("div");
+          row.className = "wild-encounter-card";
+          row.title = `${isSeen ? speciesName : "???"} • ${rar.label} (${pctText}) • ${lvlText}`;
 
           const box = document.createElement("div");
           box.className = "wild-encounter-box";
           box.style.border = `2px solid ${rar.color}`;
 
-          const portrait = createPmdPortrait(item.dexId, false, 36);
+          const portrait = createPmdPortrait(item.dexId, false, 30);
           if (!isSeen) {
-            portrait.style.filter = "brightness(0)";
+            portrait.style.filter = "brightness(0) drop-shadow(0 0 1px rgba(210, 224, 255, 0.45))";
           }
           box.append(portrait);
 
-          const pctLbl = document.createElement("div");
-          pctLbl.style.fontSize = "11px";
-          pctLbl.style.fontWeight = "800";
-          pctLbl.style.color = "#ffffff";
-          pctLbl.style.textShadow = "1px 1px 0 #000";
-          const roundedInt = Math.abs(item.pct - Math.round(item.pct)) < 0.05;
-          pctLbl.textContent = roundedInt ? `${Math.round(item.pct)}%` : `${item.pct.toFixed(1)}%`;
+          const info = document.createElement("div");
+          info.className = "wild-encounter-info";
 
-          const lvlLbl = document.createElement("div");
-          lvlLbl.style.fontSize = "9px";
-          lvlLbl.style.color = "#d8e0ef";
-          lvlLbl.style.textShadow = "1px 1px 0 #000";
-          lvlLbl.textContent = lvlText;
+          const nameEl = document.createElement("div");
+          nameEl.className = "wild-encounter-name";
+          nameEl.textContent = isSeen ? speciesName : "???";
 
-          slot.append(box, pctLbl, lvlLbl);
-          encRow.append(slot);
+          const subEl = document.createElement("div");
+          subEl.className = "wild-encounter-sub";
+          subEl.innerHTML = `<span style="color:${rar.color};font-weight:700">${rar.label}</span> · ${lvlText}`;
+
+          info.append(nameEl, subEl);
+
+          const pctEl = document.createElement("div");
+          pctEl.className = "wild-encounter-pct";
+          pctEl.textContent = pctText;
+
+          row.append(box, info, pctEl);
+          encList.append(row);
         }
+      } else {
+        encTitle.textContent = selectedMap.isGym ? "Time do Ginásio" : "Inimigos da Fase";
+        encCount.textContent = `${diff.presetEnemies.length}`;
 
-        encPanel.append(encHeader, encRow);
-        bottomRight.append(encPanel);
+        const sortedPresets = [...diff.presetEnemies].sort((a, b) => {
+          if (a.isBoss !== b.isBoss) return a.isBoss ? -1 : 1;
+          return b.level - a.level;
+        });
+
+        for (const preset of sortedPresets) {
+          const speciesName = gameDb.getPokemon(preset.dexId)?.name ?? `#${preset.dexId}`;
+
+          const row = document.createElement("div");
+          row.className = `wild-encounter-card${preset.isBoss ? " is-boss" : ""}`;
+
+          const box = document.createElement("div");
+          box.className = "wild-encounter-box";
+          box.style.border = preset.isBoss ? "2px solid #f5c221" : "2px solid #485878";
+
+          const portrait = createPmdPortrait(preset.dexId, false, 30);
+          box.append(portrait);
+
+          const info = document.createElement("div");
+          info.className = "wild-encounter-info";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "wild-encounter-name";
+          nameEl.textContent = speciesName;
+
+          const subEl = document.createElement("div");
+          subEl.className = "wild-encounter-sub";
+          if (preset.isBoss) {
+            subEl.innerHTML = `<span style="color:#f5c221;font-weight:800">Chefe</span>`;
+          } else {
+            subEl.textContent = selectedMap.isTrainerBattle ? "Treinador" : "Guardião";
+          }
+
+          info.append(nameEl, subEl);
+
+          const lvlEl = document.createElement("div");
+          lvlEl.className = "wild-encounter-pct";
+          lvlEl.textContent = `Lv.${preset.level}`;
+
+          row.append(box, info, lvlEl);
+          encList.append(row);
+        }
       }
 
-      // Difficulty buttons inside bottom-right overlay
-      const diffRow = document.createElement("div");
-      diffRow.className = "map-diff-row";
+      encHeader.append(encTitle, encCount);
+      encountersCol.append(encHeader, encList);
 
-      const highestCompleted = getHighestCompletedDiff(selectedMap);
-      selectedMap.difficulties.forEach((d, idx) => {
-        const diffUnlocked = isDifficultyUnlocked(selectedMap, d, idx, highestCompleted);
-        const diffCleared = Boolean(playerData.mapCleared[stageKey(selectedMap.id, d.difficulty)]);
-
-        const btn = document.createElement("button");
-        btn.className = `map-diff-btn${d.difficulty === diff.difficulty ? " selected" : ""}`;
-        btn.style.background = !diffUnlocked
-          ? "#1c2b2e"
-          : diffCleared
-            ? "#27ae60"
-            : "#167d7f";
-        btn.disabled = !diffUnlocked;
-
-        if (!diffUnlocked) {
-          const lock = document.createElement("img");
-          lock.src = "./assets/ui/lock.png";
-          lock.alt = "Bloqueado";
-          lock.style.width = "18px";
-          lock.style.height = "18px";
-          lock.style.objectFit = "contain";
-          btn.append(lock);
-          btn.title = "Vença a dificuldade anterior para desbloquear";
-        } else {
-          btn.textContent = `Dif. ${d.label}`;
-          btn.addEventListener("click", () => {
-            selectedDiff = d.difficulty;
-            renderPreview();
-          });
-        }
-
-        diffRow.append(btn);
-      });
-
-      bottomRight.append(diffRow);
-      canvasBox.append(topLeft, bottomRight);
-      stageViewport.append(canvasBox);
       requestAnimationFrame(syncBoxFit);
+      if (typeof ResizeObserver !== "undefined") {
+        activeResizeObserver = new ResizeObserver(syncBoxFit);
+        activeResizeObserver.observe(stageViewport);
+      }
     };
 
     const renderGenFilter = () => {
@@ -489,9 +572,7 @@ export function openMapSelectorModal(
         const count =
           opt.id === "all" ? maps.length : maps.filter((m) => (m.gen || 1) === opt.id).length;
         const btn = document.createElement("button");
-        btn.className = `tab-pill ${filterGen === opt.id ? "active" : ""}`;
-        btn.style.fontSize = "10px";
-        btn.style.padding = "3px 7px";
+        btn.className = `tab-pill map-gen-pill ${filterGen === opt.id ? "active" : ""}`;
         btn.textContent = opt.id === "all" ? `Todas (${count})` : `${opt.label}${count > 0 ? "" : "·0"}`;
         btn.disabled = opt.id !== "all" && count === 0;
         btn.addEventListener("click", () => {
@@ -580,5 +661,14 @@ export function openMapSelectorModal(
     requestAnimationFrame(() => {
       activeScrollBtn?.scrollIntoView({ block: "center" });
     });
+
+    const cleanupObserver = new MutationObserver(() => {
+      if (!overlay.isConnected) {
+        activeResizeObserver?.disconnect();
+        activeResizeObserver = null;
+        cleanupObserver.disconnect();
+      }
+    });
+    cleanupObserver.observe(document.body, { childList: true });
   });
 }
