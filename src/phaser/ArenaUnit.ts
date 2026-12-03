@@ -339,6 +339,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   private db: GameDatabase;
   private sprite: Phaser.GameObjects.Sprite;
   private shadow: Phaser.GameObjects.Ellipse;
+  private baseSpriteOffsetY = 0;
   private bossAura: Phaser.GameObjects.Ellipse | null = null;
   private shinyAura: Phaser.GameObjects.Ellipse | null = null;
   private shinySparkleEvent: Phaser.Time.TimerEvent | null = null;
@@ -401,7 +402,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     const shadowScale = this.isBoss ? 1.32 : 1;
     this.shadow = scene.add.ellipse(0, 9, 18 * shadowScale, 8 * shadowScale, 0x000000, 0.45);
     this.sprite = scene.add.sprite(0, 0, "__DEFAULT");
-    this.sprite.setOrigin(0.5, 0.55);
+    this.sprite.setOrigin(0.5, 0.5);
     if (this.isBoss) {
       this.sprite.setScale(1.26);
     }
@@ -475,6 +476,15 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.add(childNodes);
     this.setDepth(10 + gridY);
     scene.add.existing(this);
+
+    const onAnimFrame = (
+      anim: Phaser.Animations.Animation,
+      frame: Phaser.Animations.AnimationFrame
+    ) => {
+      this.syncShadowToAnimFrame(anim, (frame?.index ?? 1) - 1);
+    };
+    this.sprite.on(Phaser.Animations.Events.ANIMATION_START, onAnimFrame);
+    this.sprite.on(Phaser.Animations.Events.ANIMATION_UPDATE, onAnimFrame);
   }
 
   public attachHud(layer: HTMLElement, worldW: number, worldH: number): void {
@@ -897,14 +907,19 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
           idleEntry.FrameWidth,
           idleEntry.FrameHeight
         );
-        const feetFromOrigin = (bounds.bottomY + 1 - idleEntry.FrameHeight * 0.55) * bossMult;
-        const spriteOffsetY = Math.round(10 - feetFromOrigin);
+        const idleShadowPair = idleEntry.ShadowOffsets?.[0]?.[0];
+        const feetFromCenter = (bounds.bottomY + 1 - idleEntry.FrameHeight * 0.5) * bossMult;
+        const spriteOffsetY = idleShadowPair
+          ? Math.round(9 - idleShadowPair[1] * bossMult)
+          : Math.min(Math.round(10 - feetFromCenter), Math.round(6 * bossMult));
+        this.baseSpriteOffsetY = spriteOffsetY;
         this.sprite.setY(spriteOffsetY);
-        this.shadow.setY(9);
-        this.bossAura?.setY(9);
-        this.shinyAura?.setY(9);
+        this.syncShadowToAnimFrame(
+          this.sprite.anims?.currentAnim ?? null,
+          (this.sprite.anims?.currentFrame?.index ?? 1) - 1
+        );
 
-        const headTopY = spriteOffsetY + (bounds.topY - idleEntry.FrameHeight * 0.55) * bossMult;
+        const headTopY = spriteOffsetY + (bounds.topY - idleEntry.FrameHeight * 0.5) * bossMult;
         const clearance = this.isBoss ? 7 : 5;
         this.hudOffsetY = Math.max(14, Math.round(-headTopY) + clearance);
         this.lastHudX = Number.NaN;
@@ -913,6 +928,39 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
         }
       }
     }
+  }
+
+  private syncShadowToAnimFrame(
+    anim: Phaser.Animations.Animation | null,
+    frameIdx: number
+  ): void {
+    if (!this.shadow?.scene) return;
+    if (this.semiInvulnState !== "NONE") return;
+
+    const bossMult = this.isBoss ? 1.26 : 1;
+    const parts = anim?.key.split(":") ?? [];
+    const animName = (parts[3] as EssentialAnimName | undefined) ?? "Idle";
+    const dir = (parts[4] as Direction8 | undefined) ?? this.facingDir;
+
+    const entry = this.animData?.animations[animName] ?? this.animData?.animations.Idle;
+    const offsets = entry?.ShadowOffsets;
+    if (!this.animData || !offsets || offsets.length === 0) {
+      this.shadow.setPosition(0, 9);
+      this.bossAura?.setPosition(0, 9);
+      this.shinyAura?.setPosition(0, 9);
+      return;
+    }
+
+    const dirIdx = Math.max(0, this.animData.direction_order.indexOf(dir));
+    const dirRow = offsets[Math.min(dirIdx, offsets.length - 1)] ?? offsets[0];
+    if (!dirRow || dirRow.length === 0) return;
+
+    const pair = dirRow[Math.min(Math.max(0, frameIdx), dirRow.length - 1)] ?? dirRow[0];
+    const sx = pair[0] * bossMult;
+    const sy = this.baseSpriteOffsetY + pair[1] * bossMult;
+    this.shadow.setPosition(sx, sy);
+    this.bossAura?.setPosition(sx, sy);
+    this.shinyAura?.setPosition(sx, sy);
   }
 
   public setRevealed(revealed: boolean): void {
@@ -957,10 +1005,14 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.boundTickSec = 0;
     this.semiInvulnState = "NONE";
     this.scene?.tweens?.killTweensOf([this.sprite, this.shadow]);
-    this.sprite?.setY(0);
+    this.sprite?.setY(this.baseSpriteOffsetY);
     this.sprite?.setAlpha(1);
     this.shadow?.setScale(1, 1);
     this.shadow?.setAlpha(1);
+    this.syncShadowToAnimFrame(
+      this.sprite?.anims?.currentAnim ?? null,
+      (this.sprite?.anims?.currentFrame?.index ?? 1) - 1
+    );
     this.lastBattleTimeSec = 0;
     this.spentHeldTemplateIds.clear();
     this.statsDanoCausado = 0;
@@ -2169,7 +2221,8 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       if (ult.moveSlug === "splash") {
         await this.playAttackAndHit("Special", ctx, async () => {
           if (this.scene && this.sprite?.scene) {
-            const baseY = this.sprite.y;
+            const baseY = this.baseSpriteOffsetY;
+            this.sprite.setY(baseY);
             this.scene.tweens.add({
               targets: this.sprite,
               y: baseY - 12,
@@ -2547,7 +2600,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     ctx.playSfx?.(invuln.sfx, 0.28);
     ctx.spawnFloatingText(this.x, this.y - 28, invuln.label, "#a5f3fc");
 
-    const origY = this.sprite?.y ?? 0;
+    const origY = this.baseSpriteOffsetY;
     const tweenMs = Math.max(80, Math.round(160 / ctx.speedMult));
     if (this.scene && this.sprite?.scene) {
       this.scene.tweens.killTweensOf([this.sprite, this.shadow]);
@@ -2588,6 +2641,10 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       if (!this.estaDerrotado && this.shadow?.scene) {
         this.shadow.setScale(1, 1);
         this.shadow.setAlpha(1);
+        this.syncShadowToAnimFrame(
+          this.sprite?.anims?.currentAnim ?? null,
+          (this.sprite?.anims?.currentFrame?.index ?? 1) - 1
+        );
       }
     }
     return this.estaDerrotado ? "cancelled" : "ok";
@@ -3248,7 +3305,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.boundRemainingSec = 0;
     this.boundBy = null;
     this.scene?.tweens?.killTweensOf([this.sprite, this.shadow]);
-    this.sprite?.setY(0);
+    this.sprite?.setY(this.baseSpriteOffsetY);
     this.shadow?.setScale(1, 1);
     this.shadow?.setAlpha(1);
     if (this.hudEl) this.hudEl.style.display = "none";

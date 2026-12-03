@@ -1152,14 +1152,20 @@ export class AppShell {
         mon.currentLevel >= 100
           ? 100
           : Math.max(0, Math.min(100, (mon.currentXp / xpReq) * 100));
+      const xpRow = document.createElement("div");
+      xpRow.className = "slot-xp-row";
+      const xpLabel = document.createElement("span");
+      xpLabel.className = "slot-xp-label";
+      xpLabel.textContent = "XP";
       const xpTrack = document.createElement("div");
       xpTrack.className = "slot-xp-track";
       const xpFill = document.createElement("div");
       xpFill.className = "slot-xp-fill";
       xpFill.style.width = `${xpPct.toFixed(1)}%`;
       xpTrack.append(xpFill);
+      xpRow.append(xpLabel, xpTrack);
 
-      slot.append(portrait, lvl, xpTrack);
+      slot.append(portrait, lvl, xpRow);
 
       slot.addEventListener("pointerdown", (e) => {
         if (fusion) {

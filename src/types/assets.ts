@@ -163,6 +163,7 @@ export interface AnimEntry {
   RushFrame: number | null;
   HitFrame: number | null;
   ReturnFrame: number | null;
+  ShadowOffsets?: [number, number][][];
 }
 
 export interface AnimDataFile {
