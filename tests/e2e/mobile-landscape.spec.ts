@@ -26,10 +26,11 @@ test.describe("Mobile Landscape HUD, Touch UX & PWA", () => {
 
     await bootApp(page);
 
-    // Top-bar vira rail vertical fino à esquerda para liberar 100% da altura da arena
+    // Top-bar vira menu lateral esquerdo aproveitando a largura extra sem criar gaps na arena
     const topBarBox = await page.locator(".top-bar").boundingBox();
     expect(topBarBox).not.toBeNull();
-    expect(topBarBox!.width).toBeLessThanOrEqual(60);
+    expect(topBarBox!.width).toBeGreaterThanOrEqual(52);
+    expect(topBarBox!.width).toBeLessThanOrEqual(160);
     expect(topBarBox!.height).toBeGreaterThanOrEqual(340);
 
     const bootCanvasBox = await page.locator("#phaser-mount canvas").boundingBox();

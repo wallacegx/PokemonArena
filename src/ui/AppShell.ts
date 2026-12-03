@@ -45,7 +45,6 @@ export class AppShell {
   private root: HTMLElement;
   private shellEl!: HTMLElement;
   private arenaScene!: ArenaScene;
-  private selectedRosterId: string | null = null;
   private speedIndex = 0;
   private readonly speedOptions = [1, 2, 4];
 
@@ -53,7 +52,6 @@ export class AppShell {
   private capTextEl!: HTMLButtonElement;
   private allyCounterEl!: HTMLElement;
   private stageBadgeEl!: HTMLElement;
-  private prepHintEl!: HTMLElement;
   private timerBadgeEl!: HTMLElement;
   private weatherBadgeEl!: HTMLElement;
   private arenaWrapperEl!: HTMLElement;
@@ -194,7 +192,6 @@ export class AppShell {
         this.closeFusionOverlay();
         return;
       }
-      this.selectedRosterId = null;
       this.fusionBtn.classList.add("active");
       this.activeFusion = mountFusionOverlay(
         this.arenaWrapperEl,
@@ -301,11 +298,7 @@ export class AppShell {
     hudLeft.className = "arena-hud-top-left";
     this.stageBadgeEl = document.createElement("div");
     this.stageBadgeEl.className = "stage-badge";
-    this.prepHintEl = document.createElement("div");
-    this.prepHintEl.className = "prep-hint";
-    this.prepHintEl.textContent =
-      "Arraste ou toque para posicionar • Arraste ao banco para retirar";
-    hudLeft.append(this.stageBadgeEl, this.prepHintEl);
+    hudLeft.append(this.stageBadgeEl);
 
     this.allyCounterEl = document.createElement("div");
     this.allyCounterEl.className = "ally-counter";
@@ -528,7 +521,6 @@ export class AppShell {
         this.updateRetryButton();
         this.prepFocusBtn.style.display = "inline-flex";
         this.prepFocusBtn.className = `btn ${this.arenaScene.getShowAllPrepFocus() ? "btn-accent" : "btn-card"}`;
-        this.prepHintEl.style.display = "block";
         this.mapsBtn.disabled = playerData.isInTutorial;
         this.speedBtn.style.display = "none";
         this.renderRoster();
@@ -621,10 +613,7 @@ export class AppShell {
     window.addEventListener("resize", syncOverlayBounds);
     requestAnimationFrame(syncOverlayBounds);
 
-    // 4. Arena Drop + Click-to-place support
-    this.wireArenaDropAndClick(arenaWrapper);
-
-    // 5. Subscribe to PlayerData updates
+    // 4. Subscribe to PlayerData updates
     playerData.subscribe(() => {
       this.refreshHeaderStats();
       this.renderRoster();
@@ -662,19 +651,6 @@ export class AppShell {
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   }
 
-  private wireArenaDropAndClick(arenaWrapper: HTMLElement): void {
-    arenaWrapper.addEventListener("click", (e) => {
-      if (this.arenaScene.isBattleActive() || !this.selectedRosterId) return;
-      const gp = this.arenaScene.clientToGrid(e.clientX, e.clientY);
-      if (!gp) return;
-      const inst = playerData.roster.find((p) => p.uniqueId === this.selectedRosterId);
-      if (inst && this.arenaScene.placeAlly(inst, gp.x, gp.y)) {
-        this.selectedRosterId = null;
-        this.renderRoster();
-      }
-    });
-  }
-
   private refreshHeaderStats(): void {
     this.goldTextEl.innerHTML = `<img src="./assets/ui/moeda.png" class="coin-icon" alt="G" /><span>${playerData.money} G</span>`;
     this.capTextEl.textContent = `Level Cap: ${playerData.getCurrentLevelCap()}`;
@@ -683,20 +659,6 @@ export class AppShell {
     }
     if (this.mapsBtn && (!this.arenaScene || !this.arenaScene.isBattleActive())) {
       this.mapsBtn.disabled = playerData.isInTutorial;
-    }
-  }
-
-  private updatePrepHint(): void {
-    if (!this.prepHintEl) return;
-    if (this.selectedRosterId) {
-      const sel = playerData.roster.find((p) => p.uniqueId === this.selectedRosterId);
-      const spName = sel ? sel.getSpecies(gameDb).name : "Pokémon";
-      this.prepHintEl.textContent = `👆 Toque em um espaço livre na arena para posicionar ${spName}`;
-      this.prepHintEl.classList.add("is-selecting");
-    } else {
-      this.prepHintEl.textContent =
-        "Arraste ou toque para posicionar • Arraste ao banco para retirar";
-      this.prepHintEl.classList.remove("is-selecting");
     }
   }
 
@@ -743,7 +705,6 @@ export class AppShell {
     this.retryBtn.style.display = "none";
     this.prepFocusBtn.style.display = "none";
     this.mapsBtn.disabled = true;
-    this.prepHintEl.style.display = "none";
     this.speedBtn.style.display = "inline-flex";
     this.speedBtn.textContent = `⚡ Speed: ${this.speedOptions[this.speedIndex]}x`;
     this.timerBadgeEl.textContent = "⏳ Preparando...";
@@ -1134,7 +1095,6 @@ export class AppShell {
       );
     }
 
-    this.updatePrepHint();
     const fusion = this.activeFusion;
     const fusionBase = fusion ? fusion.getBaseMon() : null;
     const fusionSac = fusion ? fusion.getSacMon() : null;
@@ -1163,7 +1123,6 @@ export class AppShell {
     for (const mon of list) {
       const sp = mon.getSpecies(gameDb);
       const inArena = this.arenaScene ? this.arenaScene.isInstanceInArena(mon.uniqueId) : false;
-      const isSelected = !fusion && this.selectedRosterId === mon.uniqueId;
       const isFusionBase = fusionBase?.uniqueId === mon.uniqueId;
       const isFusionSac = fusionSac?.uniqueId === mon.uniqueId;
       const isFusionIneligible =
@@ -1175,8 +1134,8 @@ export class AppShell {
       const ivPct = mon.getIvPerfectionPercentage();
 
       const slot = document.createElement("div");
-      slot.className = `roster-slot${inArena ? " in-arena" : ""}${isSelected ? " selected" : ""}${isFusionBase ? " fusion-base" : ""}${isFusionSac ? " fusion-sac" : ""}${isFusionIneligible ? " fusion-ineligible" : ""}${!isSelected && !isFusionBase && !isFusionSac && isRainbowIv(ivPct) ? " iv-rainbow" : ""}`;
-      if (!isSelected && !isFusionBase && !isFusionSac && !isRainbowIv(ivPct)) {
+      slot.className = `roster-slot${inArena ? " in-arena" : ""}${isFusionBase ? " fusion-base" : ""}${isFusionSac ? " fusion-sac" : ""}${isFusionIneligible ? " fusion-ineligible" : ""}${!isFusionBase && !isFusionSac && isRainbowIv(ivPct) ? " iv-rainbow" : ""}`;
+      if (!isFusionBase && !isFusionSac && !isRainbowIv(ivPct)) {
         slot.style.borderColor = getIvColorHex(ivPct);
       }
       slot.title = fusion
@@ -1185,7 +1144,7 @@ export class AppShell {
           : `${sp.name} Lv.${mon.currentLevel} • Clique ou arraste para a Fusão`
         : inArena
           ? `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Na arena — arraste da arena ou clique em ⋮ para retirar)`
-          : `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Arraste para a arena ou toque para selecionar)`;
+          : `${sp.name} Lv.${mon.currentLevel} • IV ${ivPct.toFixed(0)}% (Arraste para a arena ou clique em ⋮)`;
 
       if (isFusionBase || isFusionSac) {
         const fTag = document.createElement("span");
@@ -1302,7 +1261,6 @@ export class AppShell {
 
           const gp = this.arenaScene.clientToGrid(endX, endY);
           if (gp && this.arenaScene.placeAlly(mon, gp.x, gp.y)) {
-            this.selectedRosterId = null;
             this.renderRoster();
           }
         };
@@ -1360,11 +1318,7 @@ export class AppShell {
         if (performance.now() < this.suppressSlotClickUntil) return;
         if (this.activeFusion) {
           this.activeFusion.handleRosterClick(mon);
-          return;
         }
-        if (inArena || this.arenaScene.isBattleActive()) return;
-        this.selectedRosterId = this.selectedRosterId === mon.uniqueId ? null : mon.uniqueId;
-        this.renderRoster();
       });
 
       slot.addEventListener("contextmenu", (e) => {
