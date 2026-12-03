@@ -175,12 +175,17 @@ body,
 
 .arena-wrapper {
   position: relative;
-  flex: 1;
+  flex: 0 1 auto;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 15 / 11;
   min-width: 0;
-  background: #0d111a;
-  border: 2px solid var(--border-active);
-  border-radius: 12px;
-  overflow: hidden;
+  max-width: calc(100% - 340px);
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -200,6 +205,8 @@ body,
   image-rendering: crisp-edges;
   touch-action: none;
   user-select: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--border-active), 0 8px 24px rgba(0, 0, 0, 0.55);
 }
 
 .arena-hud-top-left {
@@ -2091,41 +2098,6 @@ body,
   margin-top: 1px;
 }
 
-.unit-mana-drop {
-  position: absolute;
-  left: -6px;
-  top: 50%;
-  transform: translateY(-54%);
-  width: 9px;
-  height: 11px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 2;
-  color: #38bdf8;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95));
-  transition: color 0.16s ease, filter 0.16s ease, transform 0.16s ease;
-}
-
-.unit-mana-drop svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.unit-hud.is-boss .unit-mana-drop {
-  left: -7px;
-  width: 11px;
-  height: 13px;
-}
-
-.unit-energy-wrap.is-full .unit-mana-drop {
-  color: #fde047;
-  transform: translateY(-54%) scale(1.1);
-  filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.92)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95));
-}
-
 .unit-energy-track {
   width: 74px;
   height: 4px;
@@ -2755,6 +2727,8 @@ body,
     max-height: 100%;
     aspect-ratio: 15 / 11;
     min-width: 0;
+    max-width: none;
+    margin: 0;
   }
 
   .sidebar {
@@ -3137,6 +3111,8 @@ body,
   inset: 0;
   z-index: 40;
   background: rgba(14, 18, 29, 0.97);
+  border: 2px solid var(--border-active);
+  border-radius: 10px;
   padding: 12px;
   display: flex;
   flex-direction: column;

@@ -557,17 +557,12 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     const energyWrap = document.createElement("div");
     energyWrap.className = "unit-energy-wrap";
 
-    const manaDrop = document.createElement("span");
-    manaDrop.className = "unit-mana-drop";
-    manaDrop.setAttribute("aria-hidden", "true");
-    manaDrop.innerHTML = `<svg viewBox="0 0 12 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 1C6 1 1.3 6.4 1.3 9.7C1.3 12.2 3.4 14 6 14C8.6 14 10.7 12.2 10.7 9.7C10.7 6.4 6 1 6 1Z" fill="currentColor" stroke="#081120" stroke-width="1.35" stroke-linejoin="round"/><path d="M4.3 9.2C4.3 7.9 5 6.6 5.6 5.6" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.05" stroke-linecap="round"/></svg>`;
-
     const energyTrack = document.createElement("div");
     energyTrack.className = "unit-energy-track";
     const energyFill = document.createElement("div");
     energyFill.className = "unit-energy-fill";
     energyTrack.append(energyFill);
-    energyWrap.append(manaDrop, energyTrack);
+    energyWrap.append(energyTrack);
 
     const barsWrap = document.createElement("div");
     barsWrap.className = "unit-bars-wrap";
