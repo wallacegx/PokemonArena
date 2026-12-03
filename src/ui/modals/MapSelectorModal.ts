@@ -105,7 +105,6 @@ interface RegionDef {
   gen: number;
   name: string;
   bannerImage: string;
-  mascotDexId: number;
   accentColor: string;
 }
 
@@ -113,36 +112,31 @@ const REGION_DEFS: RegionDef[] = [
   {
     gen: 1,
     name: "Kanto",
-    bannerImage: "./assets/maps/Viridian_Forest_1.png",
-    mascotDexId: 25,
+    bannerImage: "./assets/ui/regions/kanto.webp",
     accentColor: "#f5c221",
   },
   {
     gen: 2,
     name: "Johto",
-    bannerImage: "./assets/region_sources/g2/g2_cherrygrove_city.png",
-    mascotDexId: 250,
+    bannerImage: "./assets/ui/regions/johto.webp",
     accentColor: "#38bdf8",
   },
   {
     gen: 3,
     name: "Hoenn",
-    bannerImage: "./assets/region_sources/g3/g3_hoenn_route_101.png",
-    mascotDexId: 384,
+    bannerImage: "./assets/ui/regions/hoenn.webp",
     accentColor: "#2ebf6b",
   },
   {
     gen: 4,
     name: "Sinnoh",
-    bannerImage: "./assets/region_sources/g4/g4_floaroma_town.png",
-    mascotDexId: 448,
+    bannerImage: "./assets/ui/regions/sinnoh.webp",
     accentColor: "#a78bfa",
   },
   {
     gen: 5,
     name: "Unova",
-    bannerImage: "./assets/region_sources/g5/g5_entralink_forest.png",
-    mascotDexId: 643,
+    bannerImage: "./assets/ui/regions/unova.webp",
     accentColor: "#f472b6",
   },
 ];
@@ -788,18 +782,6 @@ export function openMapSelectorModal(
         const bgFade = document.createElement("div");
         bgFade.className = "map-region-bg-fade";
 
-        const avatarWrap = document.createElement("div");
-        avatarWrap.className = "map-region-avatar";
-        avatarWrap.style.borderColor = hasMaps ? region.accentColor : "rgba(148, 163, 184, 0.35)";
-        const mascot = createPmdPortrait(region.mascotDexId, false, 42, {
-          trimPadding: true,
-          maxUpscale: 2,
-        });
-        if (!hasMaps) {
-          mascot.style.filter = "grayscale(0.65) opacity(0.8)";
-        }
-        avatarWrap.append(mascot);
-
         const meta = document.createElement("div");
         meta.className = "map-region-meta";
 
@@ -843,7 +825,7 @@ export function openMapSelectorModal(
           rightEnd.append(lock);
         }
 
-        cardBtn.append(bgImg, bgFade, avatarWrap, meta, rightEnd);
+        cardBtn.append(bgImg, bgFade, meta, rightEnd);
 
         if (hasMaps) {
           cardBtn.addEventListener("click", () => showMapsForRegion(region.gen));
