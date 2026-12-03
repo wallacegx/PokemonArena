@@ -225,9 +225,9 @@ export function openPostBattleModal(
   openModalOverlay(
     title,
     (body, close, overlayEl) => {
-      // Tab strip matching TelaDeCaptura.gd (Recompensas & Captura | Estatísticas)
+      // Tab strip placed in the sticky modal header alongside duration, XP & Gold
       const tabRow = document.createElement("div");
-      tabRow.className = "tab-strip";
+      tabRow.className = "tab-strip post-battle-header-tabs";
 
       const tabRewards = document.createElement("button");
       tabRewards.className = "tab-pill active";
@@ -255,6 +255,7 @@ export function openPostBattleModal(
         tabStats.classList.toggle("active", !isR);
         rewardsContainer.style.display = isR ? "flex" : "none";
         statsContainer.style.display = isR ? "none" : "flex";
+        body.scrollTop = 0;
       };
       tabRewards.addEventListener("click", () => switchTab("rewards"));
       tabStats.addEventListener("click", () => switchTab("stats"));
@@ -262,9 +263,11 @@ export function openPostBattleModal(
         switchTab("stats");
       }
 
-      // Inject victory/defeat title color + Duration, XP, Gold inline in .modal-header
-      const modalHeader = overlayEl.querySelector(".modal-header");
+      // Inject victory/defeat title color + Duration, XP, Gold + Tabs inline in .modal-header
+      const modalCard = overlayEl.querySelector(".modal-card") as HTMLElement | null;
+      const modalHeader = overlayEl.querySelector(".modal-header") as HTMLElement | null;
       const titleEl = modalHeader?.querySelector(".modal-title") as HTMLElement | null;
+      const closeBtn = modalHeader?.querySelector(":scope > button") as HTMLElement | null;
       if (titleEl) {
         titleEl.style.color = summary.victory ? "#52ee94" : "#ff6b6b";
       }
@@ -286,9 +289,14 @@ export function openPostBattleModal(
 
       headerMeta.append(timeEl, xpEl, goldEl);
       if (modalHeader && titleEl) {
-        titleEl.after(headerMeta);
+        modalHeader.classList.add("post-battle-header");
+        const headerControls = document.createElement("div");
+        headerControls.className = "post-battle-header-controls";
+        headerControls.append(tabRow);
+        if (closeBtn) headerControls.append(closeBtn);
+        titleEl.after(headerMeta, headerControls);
       } else {
-        rewardsContainer.append(headerMeta);
+        rewardsContainer.append(headerMeta, tabRow);
       }
 
       if (droppedItems.length > 0) {
@@ -778,12 +786,21 @@ export function openPostBattleModal(
       splitStats.append(allyListPanel, comparePanel, enemyListPanel);
       statsContainer.append(splitStats, legendRow);
 
+      const footer = document.createElement("div");
+      footer.className = "post-battle-footer";
+
       const footerBtn = document.createElement("button");
       footerBtn.className = "btn btn-primary";
-      footerBtn.textContent = "Continuar";
+      footerBtn.textContent = "Confirmar";
       footerBtn.addEventListener("click", () => close());
 
-      body.append(tabRow, rewardsContainer, statsContainer, footerBtn);
+      footer.append(footerBtn);
+      body.append(rewardsContainer, statsContainer);
+      if (modalCard) {
+        modalCard.append(footer);
+      } else {
+        body.append(footer);
+      }
     },
     () => onCompleted(capturedMon)
   );

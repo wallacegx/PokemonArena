@@ -171,6 +171,49 @@ export class AssetBridge {
     return next;
   }
 
+  private waitForLoaderIdle(scene: Phaser.Scene, timeoutMs = 6000): Promise<void> {
+    if (!scene.load.isLoading()) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        scene.load.off(Phaser.Loader.Events.COMPLETE, finish);
+        resolve();
+      };
+      const timer = setTimeout(finish, timeoutMs);
+      scene.load.once(Phaser.Loader.Events.COMPLETE, finish);
+    });
+  }
+
+  private runLoaderBatch(
+    scene: Phaser.Scene,
+    enqueueFiles: () => number,
+    timeoutMs = 8000
+  ): Promise<void> {
+    return this.enqueueLoad(async () => {
+      await this.waitForLoaderIdle(scene, timeoutMs);
+      const count = enqueueFiles();
+      if (count <= 0 || (scene.load.list.size === 0 && !scene.load.isLoading())) {
+        return;
+      }
+      await new Promise<void>((resolve) => {
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          scene.load.off(Phaser.Loader.Events.COMPLETE, finish);
+          resolve();
+        };
+        const timer = setTimeout(finish, timeoutMs);
+        scene.load.once(Phaser.Loader.Events.COMPLETE, finish);
+        scene.load.start();
+      });
+    });
+  }
+
   public async ensurePokemonLoaded(
     scene: Phaser.Scene,
     spriteId: string,
@@ -226,31 +269,19 @@ export class AssetBridge {
       }
 
       if (toLoad.length > 0) {
-        await this.enqueueLoad(
-          () =>
-            new Promise<void>((resolve) => {
-              for (const item of toLoad) {
-                if (!scene.textures.exists(item.key)) {
-                  scene.load.spritesheet(item.key, item.url, {
-                    frameWidth: item.fw,
-                    frameHeight: item.fh,
-                  });
-                }
-              }
-              if (scene.load.list.size === 0 && !scene.load.isLoading()) {
-                resolve();
-                return;
-              }
-              const done = () => {
-                scene.load.off(Phaser.Loader.Events.COMPLETE, done);
-                scene.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, done);
-                resolve();
-              };
-              scene.load.once(Phaser.Loader.Events.COMPLETE, done);
-              scene.load.once(Phaser.Loader.Events.FILE_LOAD_ERROR, done);
-              scene.load.start();
-            })
-        );
+        await this.runLoaderBatch(scene, () => {
+          let queued = 0;
+          for (const item of toLoad) {
+            if (!scene.textures.exists(item.key)) {
+              scene.load.spritesheet(item.key, item.url, {
+                frameWidth: item.fw,
+                frameHeight: item.fh,
+              });
+              queued += 1;
+            }
+          }
+          return queued;
+        });
       }
 
       this.registerAnimations(scene, data);
@@ -294,21 +325,54 @@ export class AssetBridge {
     }
   }
 
-  public async preloadCommonBattleVfx(
+  private registerVfxAnimations(
     scene: Phaser.Scene,
-    db: GameDatabase
-  ): Promise<void> {
-    await Promise.all([
-      ...STATUS_AND_STAT_VFX.map((n) => this.ensureVfxLoaded(scene, db, n)),
-      ...COMMON_BATTLE_SFX.map((s) => this.ensureSfxLoaded(scene, db, s)),
-    ]);
+    vfxName: string,
+    entry: VfxPmdoEntry
+  ): void {
+    const texKey = `vfx:${vfxName}`;
+    if (!scene.textures.exists(texKey)) return;
+
+    const framesPerDir = Math.max(1, entry.frame_count);
+    const dirs = Math.max(1, entry.directions || 1);
+    const fps = framesPerDir >= 20 ? 30 : 22;
+
+    const animId = `vfx_anim:${vfxName}`;
+    if (!scene.anims.exists(animId)) {
+      scene.anims.create({
+        key: animId,
+        frames: scene.anims.generateFrameNumbers(texKey, {
+          start: 0,
+          end: framesPerDir - 1,
+        }),
+        frameRate: fps,
+        repeat: 0,
+      });
+    }
+
+    if (dirs > 1) {
+      for (let row = 0; row < dirs; row++) {
+        const rowAnimId = `vfx_anim:${vfxName}:row_${row}`;
+        if (!scene.anims.exists(rowAnimId)) {
+          const start = row * framesPerDir;
+          scene.anims.create({
+            key: rowAnimId,
+            frames: scene.anims.generateFrameNumbers(texKey, {
+              start,
+              end: start + framesPerDir - 1,
+            }),
+            frameRate: fps,
+            repeat: 0,
+          });
+        }
+      }
+    }
   }
 
-  public async preloadMoveAssets(
-    scene: Phaser.Scene,
+  private collectMoveAssets(
     db: GameDatabase,
     move: PmdoMove
-  ): Promise<void> {
+  ): { vfxNames: string[]; sfxNames: string[] } {
     const fb = TYPE_FALLBACK_FX[move.type] ?? TYPE_FALLBACK_FX.Normal;
     const rawVfx = move.pmdo_hitbox.vfx_anim.anim_indices
       .map((n) => db.resolveVfxName(n))
@@ -321,10 +385,98 @@ export class AssetBridge {
     ].filter((n) => Boolean(n) && db.sfxByName.has(n));
     const sfxNames = rawSfx.length > 0 ? rawSfx : [fb.sfx];
 
-    await Promise.all([
-      ...vfxNames.map((n) => this.ensureVfxLoaded(scene, db, n)),
-      ...sfxNames.map((n) => this.ensureSfxLoaded(scene, db, n)),
-    ]);
+    return { vfxNames, sfxNames };
+  }
+
+  /**
+   * Loads missing VFX spritesheets and battle SFX audio in a single parallel
+   * Phaser loader batch (with timeout fallback) to prevent sequential request waterfalls.
+   */
+  public async preloadBatch(
+    scene: Phaser.Scene,
+    db: GameDatabase,
+    vfxNames: Iterable<string>,
+    sfxNames: Iterable<string>,
+    timeoutMs = 8000
+  ): Promise<void> {
+    const vfxEntries = new Map<string, VfxPmdoEntry>();
+    for (const rawName of vfxNames) {
+      if (!rawName || vfxEntries.has(rawName)) continue;
+      if (scene.textures.exists(`vfx:${rawName}`)) continue;
+      const entry = db.vfxByName.get(rawName);
+      if (entry) vfxEntries.set(rawName, entry);
+    }
+
+    const sfxToQueue = new Map<string, string>();
+    for (const rawName of sfxNames) {
+      if (!rawName || sfxToQueue.has(rawName)) continue;
+      if (scene.cache.audio.exists(`sfx:${rawName}`)) continue;
+      const entry = db.sfxByName.get(rawName);
+      if (entry) sfxToQueue.set(rawName, entry.file);
+    }
+
+    if (vfxEntries.size === 0 && sfxToQueue.size === 0) return;
+
+    await this.runLoaderBatch(
+      scene,
+      () => {
+        let queued = 0;
+        for (const [vfxName, entry] of vfxEntries) {
+          const texKey = `vfx:${vfxName}`;
+          if (scene.textures.exists(texKey)) continue;
+          scene.load.spritesheet(texKey, `./assets/${entry.sheet}`, {
+            frameWidth: entry.frame_width,
+            frameHeight: entry.frame_height,
+          });
+          queued += 1;
+        }
+        for (const [sfxName, file] of sfxToQueue) {
+          const audioKey = `sfx:${sfxName}`;
+          if (scene.cache.audio.exists(audioKey)) continue;
+          scene.load.audio(audioKey, `./assets/${file}`);
+          queued += 1;
+        }
+        return queued;
+      },
+      timeoutMs
+    );
+
+    for (const [vfxName, entry] of vfxEntries) {
+      this.registerVfxAnimations(scene, vfxName, entry);
+    }
+  }
+
+  public async preloadBattleAssets(
+    scene: Phaser.Scene,
+    db: GameDatabase,
+    moves: PmdoMove[],
+    includeCommon = true,
+    timeoutMs = 6000
+  ): Promise<void> {
+    const vfxSet = new Set<string>(includeCommon ? STATUS_AND_STAT_VFX : []);
+    const sfxSet = new Set<string>(includeCommon ? COMMON_BATTLE_SFX : []);
+    for (const move of moves) {
+      const { vfxNames, sfxNames } = this.collectMoveAssets(db, move);
+      for (const v of vfxNames) vfxSet.add(v);
+      for (const s of sfxNames) sfxSet.add(s);
+    }
+    await this.preloadBatch(scene, db, vfxSet, sfxSet, timeoutMs);
+  }
+
+  public async preloadCommonBattleVfx(
+    scene: Phaser.Scene,
+    db: GameDatabase
+  ): Promise<void> {
+    await this.preloadBatch(scene, db, STATUS_AND_STAT_VFX, COMMON_BATTLE_SFX);
+  }
+
+  public async preloadMoveAssets(
+    scene: Phaser.Scene,
+    db: GameDatabase,
+    move: PmdoMove
+  ): Promise<void> {
+    const { vfxNames, sfxNames } = this.collectMoveAssets(db, move);
+    await this.preloadBatch(scene, db, vfxNames, sfxNames);
   }
 
   public async ensureVfxLoaded(
@@ -341,63 +493,10 @@ export class AssetBridge {
     const entry = db.vfxByName.get(vfxName);
     if (!entry) return false;
 
-    const promise = this.enqueueLoad(
-      () =>
-        new Promise<boolean>((resolve) => {
-          if (scene.textures.exists(texKey)) {
-            resolve(true);
-            return;
-          }
-          scene.load.spritesheet(texKey, `./assets/${entry.sheet}`, {
-            frameWidth: entry.frame_width,
-            frameHeight: entry.frame_height,
-          });
-          const done = () => {
-            scene.load.off(Phaser.Loader.Events.COMPLETE, done);
-            scene.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, done);
-            if (scene.textures.exists(texKey)) {
-              const framesPerDir = Math.max(1, entry.frame_count);
-              const dirs = Math.max(1, entry.directions || 1);
-              const fps = framesPerDir >= 20 ? 30 : 22;
-
-              const animId = `vfx_anim:${vfxName}`;
-              if (!scene.anims.exists(animId)) {
-                scene.anims.create({
-                  key: animId,
-                  frames: scene.anims.generateFrameNumbers(texKey, {
-                    start: 0,
-                    end: framesPerDir - 1,
-                  }),
-                  frameRate: fps,
-                  repeat: 0,
-                });
-              }
-
-              if (dirs > 1) {
-                for (let row = 0; row < dirs; row++) {
-                  const rowAnimId = `vfx_anim:${vfxName}:row_${row}`;
-                  if (!scene.anims.exists(rowAnimId)) {
-                    const start = row * framesPerDir;
-                    scene.anims.create({
-                      key: rowAnimId,
-                      frames: scene.anims.generateFrameNumbers(texKey, {
-                        start,
-                        end: start + framesPerDir - 1,
-                      }),
-                      frameRate: fps,
-                      repeat: 0,
-                    });
-                  }
-                }
-              }
-            }
-            resolve(scene.textures.exists(texKey));
-          };
-          scene.load.once(Phaser.Loader.Events.COMPLETE, done);
-          scene.load.once(Phaser.Loader.Events.FILE_LOAD_ERROR, done);
-          scene.load.start();
-        })
-    );
+    const promise = (async () => {
+      await this.preloadBatch(scene, db, [vfxName], []);
+      return scene.textures.exists(texKey);
+    })();
 
     this.loadingVfx.set(vfxName, promise);
     const ok = await promise;
@@ -419,24 +518,10 @@ export class AssetBridge {
     const entry = db.sfxByName.get(sfxName);
     if (!entry) return false;
 
-    const promise = this.enqueueLoad(
-      () =>
-        new Promise<boolean>((resolve) => {
-          if (scene.cache.audio.exists(audioKey)) {
-            resolve(true);
-            return;
-          }
-          scene.load.audio(audioKey, `./assets/${entry.file}`);
-          const done = () => {
-            scene.load.off(Phaser.Loader.Events.COMPLETE, done);
-            scene.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, done);
-            resolve(scene.cache.audio.exists(audioKey));
-          };
-          scene.load.once(Phaser.Loader.Events.COMPLETE, done);
-          scene.load.once(Phaser.Loader.Events.FILE_LOAD_ERROR, done);
-          scene.load.start();
-        })
-    );
+    const promise = (async () => {
+      await this.preloadBatch(scene, db, [], [sfxName]);
+      return scene.cache.audio.exists(audioKey);
+    })();
 
     this.loadingSfx.set(sfxName, promise);
     const ok = await promise;

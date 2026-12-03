@@ -746,6 +746,7 @@ export class AppShell {
     this.prepHintEl.style.display = "none";
     this.speedBtn.style.display = "inline-flex";
     this.speedBtn.textContent = `⚡ Speed: ${this.speedOptions[this.speedIndex]}x`;
+    this.timerBadgeEl.textContent = "⏳ Preparando...";
     this.arenaScene.setSpeedMultiplier(this.speedOptions[this.speedIndex]);
     this.setBattleActiveLayout(true);
     void this.arenaScene.startBattle();

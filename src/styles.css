@@ -2517,15 +2517,49 @@ body,
   }
 }
 
+.post-battle-header {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
 .post-battle-header-meta {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
   margin-right: auto;
-  margin-left: 10px;
+  margin-left: 6px;
   font-size: 13px;
   font-weight: 700;
+}
+
+.post-battle-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.post-battle-header-tabs {
+  margin-bottom: 0;
+  gap: 6px;
+}
+
+.post-battle-header-tabs .tab-pill {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.post-battle-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.post-battle-footer .btn {
+  min-width: 150px;
 }
 
 .fusion-overlay-panel {
@@ -2625,9 +2659,30 @@ body,
     font-size: 11px;
   }
 
+  .post-battle-header {
+    gap: 6px;
+  }
+
   .post-battle-header-meta {
-    gap: 8px;
+    gap: 7px;
+    margin-left: 2px;
     font-size: 11px;
+  }
+
+  .post-battle-header-tabs .tab-pill {
+    padding: 5px 9px;
+    min-height: 32px;
+    font-size: 11px;
+  }
+
+  .post-battle-footer {
+    padding-top: 6px;
+  }
+
+  .post-battle-footer .btn {
+    width: 100%;
+    min-height: 36px;
+    font-size: 13px;
   }
 }
 

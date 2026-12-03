@@ -890,6 +890,7 @@ export class ArenaScene extends Phaser.Scene {
     this.hoveredPrepUnit = null;
     this.dragPreviewState = null;
     this.renderTacticalPrepOverlay();
+    void this.assets.preloadCommonBattleVfx(this, gameDb);
   }
 
   public async loadStage(mapId: string, difficulty: number): Promise<void> {
@@ -974,6 +975,7 @@ export class ArenaScene extends Phaser.Scene {
     this.hoveredPrepUnit = null;
     this.dragPreviewState = null;
     this.renderTacticalPrepOverlay();
+    void this.assets.preloadCommonBattleVfx(this, gameDb);
   }
 
   public async loadDevTestStage(stage: DevTestStageDef): Promise<void> {
@@ -1315,6 +1317,15 @@ export class ArenaScene extends Phaser.Scene {
     return enemy;
   }
 
+  private async preloadAllUnitBattleAssets(): Promise<void> {
+    const moves: PmdoMove[] = [];
+    for (const u of this.allUnits) {
+      moves.push(u.instanceData.getBasicMove(gameDb));
+      moves.push(gameDb.getMove(getSpeciesUltimate(u.instanceData.dexId, gameDb).moveSlug));
+    }
+    await this.assets.preloadBattleAssets(this, gameDb, moves, true);
+  }
+
   public async startBattle(): Promise<void> {
     if (this.battleStarted || this.isStartingBattle || this.allies.length === 0) return;
     this.isStartingBattle = true;
@@ -1412,20 +1423,8 @@ export class ArenaScene extends Phaser.Scene {
         }
       }
 
-      // Preload move VFX, SFX, and status/stat battle VFX before starting ticks
-      await Promise.all([
-        this.assets.preloadCommonBattleVfx(this, gameDb),
-        ...this.allUnits.map((u) =>
-          this.assets.preloadMoveAssets(this, gameDb, u.instanceData.getBasicMove(gameDb))
-        ),
-        ...this.allUnits.map((u) =>
-          this.assets.preloadMoveAssets(
-            this,
-            gameDb,
-            gameDb.getMove(getSpeciesUltimate(u.instanceData.dexId, gameDb).moveSlug)
-          )
-        ),
-      ]);
+      // Preload move VFX, SFX, and common battle VFX in a single parallel batch
+      await this.preloadAllUnitBattleAssets();
 
       // Compute dynamic battle speed ceiling across all living combatants
       this.recomputeBattleSpeedScale(true);
@@ -2124,19 +2123,7 @@ export class ArenaScene extends Phaser.Scene {
       this.syncAllyHeldItems();
 
       await this.spawnBattleTowerWave(this.towerCurrentFloor);
-      await Promise.all([
-        this.assets.preloadCommonBattleVfx(this, gameDb),
-        ...this.allUnits.map((u) =>
-          this.assets.preloadMoveAssets(this, gameDb, u.instanceData.getBasicMove(gameDb))
-        ),
-        ...this.allUnits.map((u) =>
-          this.assets.preloadMoveAssets(
-            this,
-            gameDb,
-            gameDb.getMove(getSpeciesUltimate(u.instanceData.dexId, gameDb).moveSlug)
-          )
-        ),
-      ]);
+      await this.preloadAllUnitBattleAssets();
 
       this.recomputeBattleSpeedScale(true, carryHp);
       this.battleHooks.emitBattleStart(this.createContext().hookCtx);
