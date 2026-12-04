@@ -9,7 +9,7 @@ import {
   type StageDifficulty,
 } from "../../data/kantoMaps";
 import { createArenaScaledSprite, createPmdPortrait } from "../spriteThumb";
-import { createUnitHudDom } from "../unitHudShared";
+import { createUnitHudDom, GEN_ROMAN } from "../unitHudShared";
 import { openModalOverlay } from "./modalUtils";
 
 function formatRequirementStage(reqKey: string): string {
@@ -195,7 +195,7 @@ export function openMapSelectorModal(
 
     const regionsSub = document.createElement("div");
     regionsSub.className = "map-regions-sub";
-    regionsSub.textContent = "Escolha uma região para explorar suas rotas e ginásios";
+    regionsSub.textContent = "Cada geração (I–V) soma +100 ao nível dos Pokémon — a mesma cor aparece no HUD da arena";
 
     regionsHeader.append(regionsTitle, regionsSub);
 
@@ -672,9 +672,18 @@ export function openMapSelectorModal(
       activeScrollBtn = null;
 
       const regionDef = REGION_DEFS.find((r) => r.gen === selectedRegionGen);
-      regionBarBadge.textContent = regionDef
-        ? `${regionDef.name} · G${regionDef.gen}`
-        : `Região G${selectedRegionGen}`;
+      const roman = GEN_ROMAN[selectedRegionGen - 1] ?? `G${selectedRegionGen}`;
+      const barGen = Math.max(1, Math.min(5, selectedRegionGen));
+      const lvBonus = (selectedRegionGen - 1) * 100;
+      regionBarBadge.innerHTML = "";
+      const barBadge = document.createElement("span");
+      barBadge.className = `unit-micro-plate gen-${barGen} map-region-gen-badge`;
+      barBadge.textContent = roman;
+      const barName = document.createElement("span");
+      barName.textContent = regionDef
+        ? `${regionDef.name} · Lv. +${lvBonus}`
+        : `Região · Lv. +${lvBonus}`;
+      regionBarBadge.append(barBadge, barName);
 
       for (const map of maps) {
         if ((map.gen || 1) !== selectedRegionGen) continue;
@@ -814,9 +823,11 @@ export function openMapSelectorModal(
         nameEl.className = "map-region-name";
         nameEl.textContent = region.name;
 
+        const roman = GEN_ROMAN[region.gen - 1] ?? `G${region.gen}`;
+        const badgeGen = Math.max(1, Math.min(5, region.gen));
         const genTag = document.createElement("span");
-        genTag.className = "map-region-gen-tag";
-        genTag.textContent = `G${region.gen}`;
+        genTag.className = `unit-micro-plate gen-${badgeGen} map-region-gen-badge`;
+        genTag.textContent = roman;
 
         topLine.append(nameEl, genTag);
 
@@ -827,11 +838,12 @@ export function openMapSelectorModal(
           topLine.append(curTag);
         }
 
+        const lvBonus = (region.gen - 1) * 100;
         const subLine = document.createElement("div");
         subLine.className = "map-region-progress";
-        subLine.textContent = hasMaps
-          ? `${regionMaps.length} mapas • ${clearedDiffs}/${totalDiffs} fases`
-          : "Em breve";
+        subLine.innerHTML = hasMaps
+          ? `<span class="map-region-lv-bonus">Lv. +${lvBonus}</span> • ${regionMaps.length} mapas • ${clearedDiffs}/${totalDiffs} fases`
+          : `<span class="map-region-lv-bonus">Lv. +${lvBonus}</span> • Em breve`;
 
         meta.append(topLine, subLine);
 

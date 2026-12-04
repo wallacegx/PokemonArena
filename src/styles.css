@@ -3718,3 +3718,31 @@ body,
     font-size: 11px;
   }
 }
+
+.map-region-gen-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
+}
+
+.map-region-bar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-region-lv-bonus {
+  color: #fde047;
+  font-weight: 800;
+}
