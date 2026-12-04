@@ -3570,3 +3570,151 @@ body,
 .unit-gen-badge.gen-3 { background: linear-gradient(135deg, #9f1239 0%, #e11d48 46%, #0284c7 54%, #1e40af 100%); }
 .unit-gen-badge.gen-4 { background: linear-gradient(135deg, #0ea5e9 0%, #7dd3fc 46%, #f472b6 54%, #fbcfe8 100%); }
 .unit-gen-badge.gen-5 { background: linear-gradient(135deg, #090d16 0%, #1e293b 46%, #cbd5e1 54%, #ffffff 100%); }
+
+.capture-ball-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.capture-ball-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 5px 9px;
+}
+
+.capture-ball-btn.is-selected {
+  box-shadow: 0 0 0 1px rgba(245, 194, 33, 0.55);
+}
+
+.capture-ball-mult {
+  font-size: 10px;
+  font-weight: 800;
+  opacity: 0.85;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.capture-status-msg {
+  font-size: 12px;
+  color: #cdd6e8;
+}
+
+.capture-targets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 8px;
+}
+
+.capture-target-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 8px 8px;
+  gap: 4px;
+}
+
+.capture-target-card.is-new-species {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.capture-card-shiny {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 18px;
+  height: 18px;
+}
+
+.capture-dex-badge.is-new {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.22);
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+}
+
+.capture-dex-caught-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  opacity: 0.72;
+  image-rendering: pixelated;
+}
+
+.capture-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.capture-card-dex-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: #9aa7c2;
+}
+
+.capture-chance-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.capture-chance-lbl {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.capture-chance-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.capture-chance-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+@media (max-height: 520px) and (orientation: landscape), (max-width: 960px) and (max-height: 560px) {
+  .capture-ball-btn {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+
+  .capture-targets-grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 6px;
+  }
+
+  .capture-target-card {
+    padding: 8px 6px 6px;
+    gap: 3px;
+  }
+
+  .capture-card-name {
+    font-size: 12px;
+  }
+
+  .capture-chance-lbl {
+    font-size: 11px;
+  }
+}

@@ -501,23 +501,17 @@ export function openPostBattleModal(
         capTitleGroup.append(capTitle, speedPill);
 
         const ballRow = document.createElement("div");
-        ballRow.style.display = "flex";
-        ballRow.style.gap = "6px";
-        ballRow.style.flexWrap = "wrap";
+        ballRow.className = "capture-ball-row";
 
         let selectedBall =
           BALL_PRIORITY.find((b) => playerData.getItemQty(b) > 0) ?? "PokeBall";
 
         const statusMsg = document.createElement("div");
-        statusMsg.style.fontSize = "13px";
-        statusMsg.style.color = "#cdd6e8";
-        statusMsg.textContent =
-          "Selecione sua Pokébola e clique em um Pokémon selvagem abaixo.";
+        statusMsg.className = "capture-status-msg";
+        statusMsg.style.display = "none";
 
         const targetsGrid = document.createElement("div");
-        targetsGrid.style.display = "grid";
-        targetsGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(175px, 1fr))";
-        targetsGrid.style.gap = "8px";
+        targetsGrid.className = "capture-targets-grid";
 
         let captureResolved = false;
 
@@ -526,12 +520,11 @@ export function openPostBattleModal(
           for (const ballId of BALL_PRIORITY) {
             const def = ITEMS_CATALOG[ballId];
             const qty = playerData.getItemQty(ballId);
+            const mult = def.catchMultiplier ?? 1;
             const btn = document.createElement("button");
-            btn.className = `btn ${selectedBall === ballId ? "btn-accent" : "btn-card"}`;
-            btn.style.fontSize = "11px";
-            btn.style.padding = "5px 8px";
+            btn.className = `btn capture-ball-btn ${selectedBall === ballId ? "btn-accent is-selected" : "btn-card"}`;
             btn.disabled = qty <= 0 || captureResolved;
-            btn.textContent = `${def.name} (${qty})`;
+            btn.innerHTML = `<span>${def.name} (${qty})</span><span class="capture-ball-mult">${mult}x</span>`;
             btn.addEventListener("click", () => {
               selectedBall = ballId;
               renderBallsAndTargets();
@@ -554,41 +547,75 @@ export function openPostBattleModal(
               ballMult,
               isTutorialCapture
             );
+            const alreadyCaught = playerData.pokedexCaptured.has(enemy.dexId);
+            const prevBestIv = playerData.pokedexStats.get(enemy.dexId)?.bestPerfection ?? 0;
 
             const card = document.createElement("button");
-            card.className = "btn btn-card";
-            card.style.position = "relative";
-            card.style.flexDirection = "column";
-            card.style.padding = "10px";
-            card.style.gap = "4px";
+            card.className = `btn btn-card capture-target-card${!alreadyCaught ? " is-new-species" : ""}`;
             card.disabled = captureResolved || ballQty <= 0;
 
             if (enemy.isShiny) {
               const shiny = document.createElement("img");
               shiny.src = "./assets/ui/shiny.png";
               shiny.alt = "Shiny";
-              shiny.style.position = "absolute";
-              shiny.style.top = "6px";
-              shiny.style.left = "6px";
-              shiny.style.width = "18px";
-              shiny.style.height = "18px";
+              shiny.className = "capture-card-shiny";
               card.append(shiny);
             }
 
-            const portrait = createPmdPortrait(enemy.dexId, enemy.isShiny, 48);
+            if (!alreadyCaught) {
+              const newBadge = document.createElement("span");
+              newBadge.className = "capture-dex-badge is-new";
+              newBadge.textContent = "NOVO";
+              card.append(newBadge);
+            } else {
+              const caughtIcon = document.createElement("img");
+              caughtIcon.src = "./assets/ui/pixel_bola_pokedex.png";
+              caughtIcon.alt = "Já capturado";
+              caughtIcon.className = "capture-dex-caught-icon";
+              card.append(caughtIcon);
+            }
+
+            const portrait = createPmdPortrait(enemy.dexId, enemy.isShiny, 48, {
+              trimPadding: true,
+              maxUpscale: 2.2,
+            });
             const nameLbl = document.createElement("div");
-            nameLbl.style.fontSize = "13px";
+            nameLbl.className = "capture-card-name";
             nameLbl.style.color = enemy.isShiny ? "#f5c221" : "#fff";
             nameLbl.textContent = `${species.name} Lv.${enemy.currentLevel}`;
 
             const natureLbl = renderNatureLine(enemy.nature);
 
+            const dexSubLbl = document.createElement("div");
+            dexSubLbl.className = "capture-card-dex-sub";
+            if (!alreadyCaught) {
+              dexSubLbl.style.color = "#7dd3fc";
+              dexSubLbl.textContent = "Novo na Pokédex";
+            } else if (prevBestIv > 0) {
+              dexSubLbl.textContent = `Melhor IV: ${prevBestIv.toFixed(1)}%`;
+            } else {
+              dexSubLbl.textContent = "Na Pokédex";
+            }
+
+            const chanceColor =
+              chance >= 75 ? "#52ee94" : chance >= 35 ? "#f5c221" : "#fb7185";
+            const chanceWrap = document.createElement("div");
+            chanceWrap.className = "capture-chance-wrap";
+
             const chanceLbl = document.createElement("div");
-            chanceLbl.style.fontSize = "12px";
-            chanceLbl.style.color = "#f5c221";
+            chanceLbl.className = "capture-chance-lbl";
+            chanceLbl.style.color = chanceColor;
             chanceLbl.textContent = `Chance: ${chance.toFixed(1)}%`;
 
-            card.append(portrait, nameLbl, natureLbl, chanceLbl);
+            const chanceBar = document.createElement("div");
+            chanceBar.className = "capture-chance-bar";
+            const chanceFill = document.createElement("span");
+            chanceFill.style.width = `${Math.max(4, Math.min(100, chance)).toFixed(1)}%`;
+            chanceFill.style.background = chanceColor;
+            chanceBar.append(chanceFill);
+
+            chanceWrap.append(chanceLbl, chanceBar);
+            card.append(portrait, nameLbl, natureLbl, dexSubLbl, chanceWrap);
             card.addEventListener("click", async () => {
               if (captureResolved || playerData.getItemQty(selectedBall) <= 0) return;
               captureResolved = true;
@@ -640,9 +667,11 @@ export function openPostBattleModal(
               if (res.caught && prebuiltAlly) {
                 playerData.addPokemonToRoster(prebuiltAlly);
                 capturedMon = prebuiltAlly;
+                statusMsg.style.display = "block";
                 statusMsg.style.color = "#2ebf6b";
                 statusMsg.textContent = `Sucesso! ${species.name} balançou ${res.shakes}/4 vezes e foi capturado para o seu banco!`;
               } else {
+                statusMsg.style.display = "block";
                 statusMsg.style.color = "#e04242";
                 statusMsg.textContent = `Quase! ${species.name} escapou após ${res.shakes} balançada(s).`;
               }
