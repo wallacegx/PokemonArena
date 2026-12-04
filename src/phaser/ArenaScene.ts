@@ -1894,8 +1894,10 @@ export class ArenaScene extends Phaser.Scene {
       const worldH = this.gridHeight * TILE_SIZE;
       const el = document.createElement("div");
       el.className = `combat-float-text${isUlt ? " is-ult" : isCrit ? " is-crit" : effectiveness >= 2.0 ? " is-super" : effectiveness > 0 && effectiveness < 1.0 ? " is-nve" : ""}`;
-      el.style.left = `${(x / worldW) * 100}%`;
-      el.style.top = `${(y / worldH) * 100}%`;
+      const jitterX = isUlt ? 0 : (Math.random() - 0.5) * 14;
+      const jitterY = isUlt ? 0 : (Math.random() - 0.5) * 6;
+      el.style.left = `${((x + jitterX) / worldW) * 100}%`;
+      el.style.top = `${((y + jitterY) / worldH) * 100}%`;
       el.style.color = finalColor;
       el.textContent = label;
       const durMs = Math.max(360, Math.round(720 / this.speedMult));

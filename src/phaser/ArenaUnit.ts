@@ -531,7 +531,25 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.syncHudPosition(worldW, worldH);
   }
 
+  private hitFocusTimer: number | null = null;
+
+  private pulseHudHitFocus(): void {
+    if (!this.hudEl) return;
+    this.hudEl.classList.add("is-hit-focus");
+    if (this.hitFocusTimer !== null) {
+      window.clearTimeout(this.hitFocusTimer);
+    }
+    this.hitFocusTimer = window.setTimeout(() => {
+      this.hudEl?.classList.remove("is-hit-focus");
+      this.hitFocusTimer = null;
+    }, 800);
+  }
+
   private detachHud(): void {
+    if (this.hitFocusTimer !== null) {
+      window.clearTimeout(this.hitFocusTimer);
+      this.hitFocusTimer = null;
+    }
     this.hudEl?.remove();
     this.qmarkEl?.remove();
     this.hudEl = null;
@@ -566,6 +584,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     const yTopPct = ((this.y - this.hudOffsetY) / worldH) * 100;
     this.hudEl.style.left = `${xPct}%`;
     this.hudEl.style.top = `${yTopPct}%`;
+    this.hudEl.style.zIndex = String((this.isBoss ? 30 : 10) + this.gridY);
 
     if (this.qmarkEl) {
       this.qmarkEl.style.left = `${xPct}%`;
@@ -1183,10 +1202,6 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     const pctStr = `${(ratio * 100).toFixed(2)}%`;
     if (this.hpFillEl) {
       this.hpFillEl.style.width = pctStr;
-      if (this.isAlly && !this.isBoss) {
-        this.hpFillEl.classList.toggle("mid", ratio <= 0.5 && ratio > 0.22);
-        this.hpFillEl.classList.toggle("low", ratio <= 0.22);
-      }
     }
     if (this.hpGhostEl) {
       this.hpGhostEl.style.width = pctStr;
@@ -2955,6 +2970,8 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     }
     if (this.currentHp <= 0) {
       this.faint(ctx);
+    } else {
+      this.pulseHudHitFocus();
     }
     return clamped;
   }
@@ -3058,6 +3075,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     if (this.currentHp <= 0) {
       this.faint(ctx);
     } else {
+      this.pulseHudHitFocus();
       this.gainEnergy(Math.max(4, Math.min(20, Math.round((effective / Math.max(1, this.maxHp)) * 55))), false);
       if (this.isPlayingAttackAnim) {
         this.sprite.setTint(0xff6b6b);
