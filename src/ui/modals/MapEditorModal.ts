@@ -2746,7 +2746,105 @@ export function openMapEditorModal(
           populateSourcePicker();
         });
 
-        rightCol.append(sourceTabRow, controlsRow, picker, nudgeBar, biomeBar, hint, srcScroll);
+        const copyStageBar = document.createElement("div");
+        copyStageBar.style.display = "flex";
+        copyStageBar.style.flexWrap = "wrap";
+        copyStageBar.style.gap = "5px";
+        copyStageBar.style.alignItems = "center";
+        copyStageBar.style.padding = "5px 7px";
+        copyStageBar.style.borderRadius = "6px";
+        copyStageBar.style.background = "rgba(15, 23, 42, 0.72)";
+        copyStageBar.style.border = "1px solid #334155";
+
+        const copyLbl = document.createElement("span");
+        copyLbl.style.fontSize = "11px";
+        copyLbl.style.fontWeight = "700";
+        copyLbl.style.color = "#cbd5e1";
+        copyLbl.textContent = "📋 Copiar de:";
+
+        const copySourceSel = document.createElement("select");
+        copySourceSel.id = "map-editor-copy-source";
+        copySourceSel.className = "filter-select";
+        copySourceSel.style.flex = "1";
+        copySourceSel.style.minWidth = "155px";
+        copySourceSel.style.height = "28px";
+        copySourceSel.style.fontSize = "11px";
+
+        let preferredVal = "";
+        for (const st of stages) {
+          for (const d of st.difficulties) {
+            if (st.id === activeMapId && d.difficulty === activeDiffNum) continue;
+            const opt = document.createElement("option");
+            const val = `${st.id}::${d.difficulty}`;
+            opt.value = val;
+            const gPrefix = st.gen > 1 ? `[G${st.gen}] ` : "";
+            opt.textContent = `${gPrefix}${st.name} — Dif. ${d.label}`;
+            copySourceSel.append(opt);
+            if (!preferredVal && st.id === activeMapId) {
+              preferredVal = val;
+            }
+          }
+        }
+        if (preferredVal) copySourceSel.value = preferredVal;
+
+        const applyCopyFromSelectedStage = (copyCollision: boolean) => {
+          const [srcMapId, srcDiffStr] = copySourceSel.value.split("::");
+          const srcSt = stages.find((s) => s.id === srcMapId);
+          const srcDiff = srcSt?.difficulties.find((d) => d.difficulty === Number(srcDiffStr));
+          if (!srcSt || !srcDiff) return;
+
+          const ov = customMapsStore.get(srcDiff.sceneKey);
+          const imgSrc = ov?.imageDataUrl ?? srcDiff.image;
+          if (!imgSrc || imgSrc.startsWith("__")) return;
+
+          pushUndoSnapshot();
+
+          if (copyCollision) {
+            const wList = ov?.walls ?? srcDiff.walls;
+            const oList = ov?.obstacles ?? srcDiff.obstacles ?? [];
+            workingWalls = new Set(wList.map((w) => `${w.x},${w.y}`));
+            workingObstacles = new Set(oList.map((o) => `${o.x},${o.y}`));
+          }
+
+          const im = new Image();
+          im.onload = () => {
+            groundCtx.imageSmoothingEnabled = false;
+            groundCtx.clearRect(0, 0, groundBuffer.width, groundBuffer.height);
+            groundCtx.drawImage(im, 0, 0, groundBuffer.width, groundBuffer.height);
+            overlayCtx.clearRect(0, 0, overlayBuffer.width, overlayBuffer.height);
+            compositeBg();
+            drawArenaCanvas();
+            updateStatusBar();
+            statusInfo.textContent = copyCollision
+              ? `✅ Sprite + Paredes/Obst. copiados de "${srcSt.name} (${srcDiff.label})"! Pokémon mantidos.`
+              : `✅ Só sprite copiada de "${srcSt.name} (${srcDiff.label})"! Pokémon e paredes mantidos.`;
+          };
+          im.src = imgSrc.startsWith("data:")
+            ? imgSrc
+            : `./assets/${imgSrc}?t=${Date.now()}`;
+        };
+
+        const copySpriteOnlyBtn = document.createElement("button");
+        copySpriteOnlyBtn.type = "button";
+        copySpriteOnlyBtn.className = "btn btn-info";
+        copySpriteOnlyBtn.style.fontSize = "11px";
+        copySpriteOnlyBtn.style.padding = "4px 8px";
+        copySpriteOnlyBtn.textContent = "🖼️ Só Sprite";
+        copySpriteOnlyBtn.title = "Copia apenas o visual (chão/objetos) sem mexer nos Pokémon ou paredes";
+        copySpriteOnlyBtn.addEventListener("click", () => applyCopyFromSelectedStage(false));
+
+        const copySpriteWallsBtn = document.createElement("button");
+        copySpriteWallsBtn.type = "button";
+        copySpriteWallsBtn.className = "btn btn-card";
+        copySpriteWallsBtn.style.fontSize = "11px";
+        copySpriteWallsBtn.style.padding = "4px 8px";
+        copySpriteWallsBtn.textContent = "🖼️+🧱 Sprite e Paredes";
+        copySpriteWallsBtn.title = "Copia visual + paredes + obstáculos mantendo os Pokémon atuais";
+        copySpriteWallsBtn.addEventListener("click", () => applyCopyFromSelectedStage(true));
+
+        copyStageBar.append(copyLbl, copySourceSel, copySpriteOnlyBtn, copySpriteWallsBtn);
+
+        rightCol.append(sourceTabRow, copyStageBar, controlsRow, picker, nudgeBar, biomeBar, hint, srcScroll);
         populateSourcePicker();
         return;
       }

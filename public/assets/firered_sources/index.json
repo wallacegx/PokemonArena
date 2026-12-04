@@ -9941,6 +9941,15 @@
       ]
     },
     {
+      "id": "props_npc_frlg_personagens",
+      "name": "🧑 Personagens & NPCs (FRLG — 1×2)",
+      "category": "props",
+      "file": "tilesets_pro/npc_frlg_personagens.png",
+      "width": 384,
+      "height": 7072,
+      "tileSize": 32
+    },
+    {
       "id": "pmdo_tile_ampplains",
       "name": "🌀 PMDO: Planície Elétrica (Amp Plains)",
       "category": "pmdo",
