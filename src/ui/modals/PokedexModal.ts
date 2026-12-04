@@ -227,7 +227,7 @@ export function openPokedexModal(initialDexId?: number): void {
         leftHead.style.alignItems = "center";
         leftHead.style.gap = "10px";
 
-        const portrait = createPmdPortrait(selectedDex, seen && showShiny, 60);
+        const portrait = createPmdPortrait(selectedDex, seen && showShiny, 60, { trimPadding: true, maxUpscale: 2.5 });
         if (!seen) portrait.style.filter = "brightness(0) invert(0.32)";
 
         const titleWrap = document.createElement("div");
@@ -368,7 +368,7 @@ export function openPokedexModal(initialDexId?: number): void {
               row.style.alignItems = "center";
               row.style.gap = "10px";
               row.style.cursor = "pointer";
-              row.append(createPmdPortrait(evo.targetDexId, false, 36));
+              row.append(createPmdPortrait(evo.targetDexId, false, 36, { trimPadding: true, maxUpscale: 1.9 }));
               const txt = document.createElement("div");
               txt.innerHTML = `<div style="font-size:13px;color:#fff">${evo.targetName}</div><div style="font-size:11px;color:#f5c221">${evo.method}</div>`;
               row.append(txt);
@@ -475,7 +475,7 @@ export function openPokedexModal(initialDexId?: number): void {
               const fCard = document.createElement("button");
               fCard.type = "button";
               fCard.className = `dex-family-card${fDex === selectedDex ? " is-current" : ""}`;
-              const port = createPmdPortrait(fDex, false, 32);
+              const port = createPmdPortrait(fDex, false, 32, { trimPadding: true, maxUpscale: 1.85 });
               if (!fSeen) port.style.filter = "brightness(0) invert(0.32)";
               const lbl = document.createElement("div");
               lbl.style.fontSize = "10px";
@@ -550,7 +550,7 @@ export function openPokedexModal(initialDexId?: number): void {
                 ? `#${String(cDex).padStart(3, "0")} ${cMon.name}${cMeta?.eggClass === 2 ? " (Classe 2)" : ""}`
                 : `#${String(cDex).padStart(3, "0")} ???`;
 
-              const cPort = createPmdPortrait(cDex, false, 28);
+              const cPort = createPmdPortrait(cDex, false, 28, { trimPadding: true, maxUpscale: 1.75 });
               if (!cSeen) cPort.style.filter = "brightness(0) invert(0.32)";
               chip.append(cPort);
 
@@ -634,7 +634,7 @@ export function openPokedexModal(initialDexId?: number): void {
               const dexId = Number(holder.dataset.dex);
               const shiny = holder.dataset.shiny === "1";
               const seenFlag = holder.dataset.seen === "1";
-              const p = createPmdPortrait(dexId, shiny, 36);
+              const p = createPmdPortrait(dexId, shiny, 36, { trimPadding: true, maxUpscale: 1.9 });
               if (!seenFlag) p.style.filter = "brightness(0) invert(0.32)";
               holder.innerHTML = "";
               holder.append(p);

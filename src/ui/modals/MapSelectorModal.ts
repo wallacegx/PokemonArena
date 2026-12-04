@@ -580,7 +580,7 @@ export function openMapSelectorModal(
           box.className = "wild-encounter-box";
           box.style.border = `2px solid ${rar.color}`;
 
-          const portrait = createPmdPortrait(item.dexId, false, 30);
+          const portrait = createPmdPortrait(item.dexId, false, 30, { trimPadding: true, maxUpscale: 1.85 });
           if (!isSeen) {
             portrait.style.filter = "brightness(0) drop-shadow(0 0 1px rgba(210, 224, 255, 0.45))";
           }
@@ -625,7 +625,7 @@ export function openMapSelectorModal(
           box.className = "wild-encounter-box";
           box.style.border = preset.isBoss ? "2px solid #f5c221" : "2px solid #485878";
 
-          const portrait = createPmdPortrait(preset.dexId, false, 30);
+          const portrait = createPmdPortrait(preset.dexId, false, 30, { trimPadding: true, maxUpscale: 1.85 });
           box.append(portrait);
 
           const info = document.createElement("div");
