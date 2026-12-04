@@ -17,7 +17,17 @@ export function openEvolutionModal(
   if (!toSp) return;
 
   openModalOverlay("✨ Evolução!", (body, close, overlay) => {
-    const closeX = overlay.querySelector(".modal-close-btn") as HTMLButtonElement | null;
+    const closeX = overlay.querySelector(".modal-header > button") as HTMLButtonElement | null;
+    if (closeX) closeX.style.display = "none";
+    overlay.addEventListener(
+      "click",
+      (e) => {
+        if (e.target === overlay) {
+          e.stopPropagation();
+        }
+      },
+      true
+    );
 
     const panel = document.createElement("div");
     panel.className = "sub-panel";
@@ -109,7 +119,7 @@ export function openEvolutionModal(
 
     const primaryBtn = document.createElement("button");
     primaryBtn.className = "btn btn-secondary";
-    primaryBtn.textContent = "❌ Cancelar (ESC / B)";
+    primaryBtn.textContent = "❌ Cancelar";
 
     panel.append(stage, progressTrack, msg, primaryBtn);
     body.append(panel);

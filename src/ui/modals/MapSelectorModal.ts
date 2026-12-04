@@ -442,6 +442,9 @@ export function openMapSelectorModal(
       modePill.textContent = `${kindLabel} • ${enemyCount} ${enemyCount === 1 ? "inimigo" : "inimigos"}`;
       titleLeft.append(modePill);
 
+      const hasRandomEncounters = diff.encounters.some(
+        (e) => e.kind === "random" && !e.isBoss
+      );
       for (const preset of diff.presetEnemies) {
         const xPct = ((preset.x * 32 + 16) / worldW) * 100;
         const yCenterPct = ((preset.y * 32 + 16) / worldH) * 100;
@@ -450,7 +453,7 @@ export function openMapSelectorModal(
           !isNoCaptureBattle(selectedMap) &&
           !preset.isBoss &&
           !preset.isFixed &&
-          diff.encounters.length > 0;
+          hasRandomEncounters;
         if (isWildHidden) {
           const qm = document.createElement("div");
           qm.className = "unit-qmark";

@@ -463,7 +463,9 @@ export function openPostBattleModal(
 
       // Wild Capture Section
       const catchable = summary.enemiesForCapture.filter((e) => !e.isBoss);
-      if (summary.victory && !isNoCaptureBattle(summary.mapStage) && catchable.length > 0) {
+      const hasCaptureOptions =
+        summary.victory && !isNoCaptureBattle(summary.mapStage) && catchable.length > 0;
+      if (hasCaptureOptions) {
         const capPanel = document.createElement("div");
         capPanel.className = "sub-panel";
         capPanel.style.display = "flex";
@@ -900,20 +902,22 @@ export function openPostBattleModal(
       splitStats.append(allyListPanel, comparePanel, enemyListPanel);
       statsContainer.append(splitStats, legendRow);
 
-      const footer = document.createElement("div");
-      footer.className = "post-battle-footer";
-
-      const footerBtn = document.createElement("button");
-      footerBtn.className = "btn btn-primary";
-      footerBtn.textContent = "Confirmar";
-      footerBtn.addEventListener("click", () => close());
-
-      footer.append(footerBtn);
       body.append(rewardsContainer, statsContainer);
-      if (modalCard) {
-        modalCard.append(footer);
-      } else {
-        body.append(footer);
+      if (!hasCaptureOptions) {
+        const footer = document.createElement("div");
+        footer.className = "post-battle-footer";
+
+        const footerBtn = document.createElement("button");
+        footerBtn.className = "btn btn-primary";
+        footerBtn.textContent = "Confirmar";
+        footerBtn.addEventListener("click", () => close());
+
+        footer.append(footerBtn);
+        if (modalCard) {
+          modalCard.append(footer);
+        } else {
+          body.append(footer);
+        }
       }
     },
     () => onCompleted(capturedMon)
