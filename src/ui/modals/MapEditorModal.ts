@@ -1313,6 +1313,7 @@ export function openMapEditorModal(
     let sourceSearch = "";
     let cropZoomMode: "auto" | "1x" | "1.5x" | "2x" | "full" = "auto";
     let cropSnapMode: "tile" | "fine" | "free" = "tile";
+    let stampTileMode: "32" | "24" | "16" | "auto" = "32";
     let selectedTilesetId = "";
     let selectedPropsId = "";
     let selectedPmdoId = "";
@@ -2049,6 +2050,28 @@ export function openMapEditorModal(
           controlsRow.append(zoomSelect);
         }
 
+        const stampTileSelect = document.createElement("select");
+        stampTileSelect.id = "map-editor-stamp-tile";
+        stampTileSelect.name = "mapEditorStampTile";
+        stampTileSelect.className = "filter-select";
+        stampTileSelect.style.width = "122px";
+        if (studioSourceTab === "map" && mapInteractionMode === "stamp") {
+          const tileOpts: Array<{ id: typeof stampTileMode; label: string }> = [
+            { id: "32", label: "Tile: 32px" },
+            { id: "24", label: "Tile: 24px" },
+            { id: "16", label: "Tile: 16px" },
+            { id: "auto", label: "Tile: Auto" },
+          ];
+          for (const t of tileOpts) {
+            const opt = document.createElement("option");
+            opt.value = t.id;
+            opt.textContent = t.label;
+            if (stampTileMode === t.id) opt.selected = true;
+            stampTileSelect.append(opt);
+          }
+          controlsRow.append(stampTileSelect);
+        }
+
         const picker = document.createElement("select");
         picker.id = "map-editor-source-picker";
         picker.className = "filter-select";
@@ -2307,7 +2330,12 @@ export function openMapEditorModal(
 
             const sctx = srcCanvas.getContext("2d")!;
             sctx.imageSmoothingEnabled = false;
-            const srcTile = entry.tileSize || 32;
+            const srcTile =
+              studioSourceTab === "map" && mapInteractionMode === "stamp"
+                ? stampTileMode === "auto"
+                  ? entry.tileSize || 32
+                  : Number(stampTileMode)
+                : entry.tileSize || 32;
 
             let lastCropRect: { cx: number; cy: number; cw: number; ch: number } | null =
               activeCrop && activeCrop.entryId === entry.id
@@ -2695,6 +2723,14 @@ export function openMapEditorModal(
 
         zoomSelect.addEventListener("change", () => {
           cropZoomMode = zoomSelect.value as typeof cropZoomMode;
+          if (cropZoomMode === "1x") stampTileMode = "16";
+          else if (cropZoomMode === "1.5x") stampTileMode = "24";
+          else if (cropZoomMode === "2x") stampTileMode = "32";
+          populateSourcePicker();
+        });
+
+        stampTileSelect.addEventListener("change", () => {
+          stampTileMode = stampTileSelect.value as typeof stampTileMode;
           populateSourcePicker();
         });
 
