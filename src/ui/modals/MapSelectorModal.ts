@@ -9,6 +9,7 @@ import {
   type StageDifficulty,
 } from "../../data/kantoMaps";
 import { createArenaScaledSprite, createPmdPortrait } from "../spriteThumb";
+import { createUnitHudDom } from "../unitHudShared";
 import { openModalOverlay } from "./modalUtils";
 
 function formatRequirementStage(reqKey: string): string {
@@ -142,7 +143,6 @@ const REGION_DEFS: RegionDef[] = [
   },
 ];
 
-const GEN_ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 
 export function openMapSelectorModal(
   onSelectStage: (mapId: string, difficulty: number) => void
@@ -476,69 +476,27 @@ export function openMapSelectorModal(
         const speciesName = species?.name ?? `#${preset.dexId}`;
         marker.title = `${preset.isBoss ? "[BOSS] " : ""}${speciesName} Lv.${preset.level}`;
 
-        const unitGen = Math.max(1, selectedMap.gen || 1);
-        const badgeGen = Math.min(5, unitGen);
-
-        const hud = document.createElement("div");
-        hud.className = `unit-hud is-enemy${preset.isBoss ? " is-boss" : ""}`;
+        const previewInst = PokemonInstance.create(gameDb, preset.dexId, preset.level, {
+          isAlly: false,
+          gen: selectedMap.gen,
+          isShiny: false,
+          isBoss: Boolean(preset.isBoss),
+          moveSlug: preset.moveSlug,
+        });
+        const maxHp = Math.max(1, previewInst.getCalculatedStats(gameDb).hp);
+        const hudDom = createUnitHudDom({
+          isAlly: false,
+          isBoss: Boolean(preset.isBoss),
+          isShiny: false,
+          gen: selectedMap.gen || 1,
+          effectiveLevel: previewInst.getVirtualLevel(),
+          maxHp,
+          currentHp: maxHp,
+        });
+        const hud = hudDom.hudEl;
         hud.style.left = `${xPct}%`;
-        hud.style.top = `${((preset.y * 32 + 16 - 40) / worldH) * 100}%`;
-
-        if (preset.isBoss) {
-          const crownRow = document.createElement("div");
-          crownRow.className = "unit-boss-crown-row";
-          crownRow.innerHTML = `<img src="./assets/ui/crown.png" class="unit-boss-crown" alt="Boss" /><span class="unit-boss-pill">BOSS</span>`;
-          hud.append(crownRow);
-        }
-
-        const header = document.createElement("div");
-        header.className = "unit-hud-header";
-        const genBadge = document.createElement("span");
-        genBadge.className = `unit-gen-badge gen-${badgeGen}`;
-        genBadge.textContent = GEN_ROMAN[unitGen - 1] ?? `G${unitGen}`;
-        const nameSpan = document.createElement("span");
-        nameSpan.className = "unit-name";
-        nameSpan.textContent = speciesName;
-        const lvlSpan = document.createElement("span");
-        lvlSpan.className = "unit-lvl-badge";
-        lvlSpan.textContent = `Lv.${preset.level}`;
-        header.append(genBadge, nameSpan, lvlSpan);
-
-        const track = document.createElement("div");
-        track.className = "unit-hp-track";
-        const ghost = document.createElement("div");
-        ghost.className = "unit-hp-ghost";
-        ghost.style.width = "100%";
-        const fill = document.createElement("div");
-        fill.className = `unit-hp-fill ${preset.isBoss ? "boss" : "enemy"}`;
-        fill.style.width = "100%";
-        track.append(ghost, fill);
-
-        if (preset.isBoss) {
-          const hpText = document.createElement("div");
-          hpText.className = "unit-hp-text";
-          const maxHp = PokemonInstance.create(gameDb, preset.dexId, preset.level, {
-            isAlly: false,
-            isBoss: true,
-            gen: unitGen,
-          }).getCalculatedStats(gameDb).hp;
-          hpText.textContent = `${Math.round(maxHp)}/${Math.round(maxHp)}`;
-          track.append(hpText);
-        }
-
-        const energyWrap = document.createElement("div");
-        energyWrap.className = "unit-energy-wrap";
-        const energyTrack = document.createElement("div");
-        energyTrack.className = "unit-energy-track";
-        const energyFill = document.createElement("div");
-        energyFill.className = "unit-energy-fill";
-        energyTrack.append(energyFill);
-        energyWrap.append(energyTrack);
-
-        const barsWrap = document.createElement("div");
-        barsWrap.className = "unit-bars-wrap";
-        barsWrap.append(track, energyWrap);
-        hud.append(header, barsWrap);
+        const initialOffsetY = preset.isBoss ? 26 : 22;
+        hud.style.top = `${((preset.y * 32 + 16 - initialOffsetY) / worldH) * 100}%`;
         hudLayer.append(hud);
 
         const scaledSprite = createArenaScaledSprite(

@@ -1849,7 +1849,7 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 1.5px;
   pointer-events: none;
   will-change: left, top;
   z-index: 10;
@@ -1862,125 +1862,81 @@ body,
 .unit-boss-crown-row {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-bottom: -1px;
+  gap: 3px;
+  margin-bottom: 0;
 }
 
 .unit-boss-crown {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   object-fit: contain;
-  filter: drop-shadow(0 0 6px rgba(245, 194, 33, 0.9));
+  filter: drop-shadow(0 0 5px rgba(245, 194, 33, 0.9));
 }
 
 .unit-boss-pill {
-  padding: 1px 6px;
+  padding: 0 5px;
   border-radius: 999px;
   background: linear-gradient(135deg, #c92a2a, #f59e0b);
   border: 1px solid #ffe066;
   color: #fff;
   font-family: "Outfit", "Inter", sans-serif;
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 900;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.6px;
+  line-height: 1.25;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.45);
 }
 
-.unit-hud-header {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(11, 14, 23, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 7px;
-  padding: 2px 6px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.58);
-  white-space: nowrap;
-}
-
-.unit-hud.is-shiny .unit-hud-header {
-  border-color: rgba(255, 213, 79, 0.68);
-  box-shadow: 0 0 9px rgba(255, 213, 79, 0.35), 0 3px 8px rgba(0, 0, 0, 0.6);
-}
-
-.unit-hud.is-boss .unit-hud-header {
-  border-color: #ffd54f;
-  background: rgba(24, 14, 14, 0.9);
-  padding: 2px 8px;
-  box-shadow: 0 0 12px rgba(245, 194, 33, 0.45), 0 4px 10px rgba(0, 0, 0, 0.65);
-}
-
-.unit-gen-badge {
-  min-width: 15px;
-  height: 15px;
-  padding: 0 3px;
+.unit-micro-plate {
+  height: 13px;
+  padding: 0 5px;
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: "Outfit", "Inter", sans-serif;
-  font-size: 9.5px;
-  font-weight: 900;
-  color: #ffffff;
-  text-shadow:
-    -1px -1px 0 rgba(0, 0, 0, 0.9),
-     1px -1px 0 rgba(0, 0, 0, 0.9),
-    -1px  1px 0 rgba(0, 0, 0, 0.9),
-     1px  1px 0 rgba(0, 0, 0, 0.9),
-     0px  1px 2px rgba(0, 0, 0, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  gap: 3px;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
 }
 
-.unit-gen-badge.gen-1 { background: linear-gradient(135deg, #dc2626 0%, #ef4444 46%, #2563eb 54%, #1d4ed8 100%); }
-.unit-gen-badge.gen-2 { background: linear-gradient(135deg, #d97706 0%, #f59e0b 46%, #94a3b8 54%, #e2e8f0 100%); }
-.unit-gen-badge.gen-3 { background: linear-gradient(135deg, #9f1239 0%, #e11d48 46%, #0284c7 54%, #1e40af 100%); }
-.unit-gen-badge.gen-4 { background: linear-gradient(135deg, #0ea5e9 0%, #7dd3fc 46%, #f472b6 54%, #fbcfe8 100%); }
-.unit-gen-badge.gen-5 { background: linear-gradient(135deg, #090d16 0%, #1e293b 46%, #cbd5e1 54%, #ffffff 100%); }
+.unit-micro-plate.gen-1 { background: linear-gradient(135deg, #dc2626 0%, #ef4444 46%, #2563eb 54%, #1d4ed8 100%); }
+.unit-micro-plate.gen-2 { background: linear-gradient(135deg, #d97706 0%, #f59e0b 46%, #94a3b8 54%, #e2e8f0 100%); }
+.unit-micro-plate.gen-3 { background: linear-gradient(135deg, #9f1239 0%, #e11d48 46%, #0284c7 54%, #1e40af 100%); }
+.unit-micro-plate.gen-4 { background: linear-gradient(135deg, #0ea5e9 0%, #7dd3fc 46%, #f472b6 54%, #fbcfe8 100%); }
+.unit-micro-plate.gen-5 { background: linear-gradient(135deg, #090d16 0%, #1e293b 46%, #cbd5e1 54%, #ffffff 100%); }
 
-@keyframes shiny-pulse {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(255, 215, 64, 0.7)); }
-  50% { transform: scale(1.16); filter: drop-shadow(0 0 6px rgba(255, 235, 120, 1)); }
+.unit-hud.is-shiny .unit-micro-plate {
+  border-color: rgba(255, 213, 79, 0.85);
+  box-shadow: 0 0 7px rgba(255, 213, 79, 0.45), 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.unit-hud.is-boss .unit-micro-plate {
+  border-color: #ffd54f;
+  box-shadow: 0 0 9px rgba(245, 194, 33, 0.5), 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.unit-micro-label {
+  font-family: "Outfit", "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    -1px -1px 0 rgba(0, 0, 0, 0.92),
+     1px -1px 0 rgba(0, 0, 0, 0.92),
+    -1px  1px 0 rgba(0, 0, 0, 0.92),
+     1px  1px 0 rgba(0, 0, 0, 0.92),
+     0px  1px 2px rgba(0, 0, 0, 0.95);
 }
 
 .unit-shiny-icon {
-  width: 13px;
-  height: 13px;
+  width: 11px;
+  height: 11px;
   object-fit: contain;
   animation: shiny-pulse 1.8s ease-in-out infinite;
-}
-
-.unit-name {
-  font-family: "Outfit", "Inter", sans-serif;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.1px;
-  text-shadow: 0 1px 2px #000;
-}
-
-.unit-hud.is-boss .unit-name {
-  font-size: 13px;
-  color: #ffd54f;
-}
-
-.unit-hud.is-ally .unit-name {
-  color: #6ef5a4;
-}
-
-.unit-hud.is-enemy:not(.is-boss) .unit-name {
-  color: #ff8585;
-}
-
-.unit-lvl-badge {
-  background: #171d2c;
-  border: 1px solid #49577a;
-  border-radius: 5px;
-  padding: 0 4px;
-  font-family: "Outfit", "Inter", sans-serif;
-  font-size: 9.5px;
-  font-weight: 800;
-  color: #f2f5fa;
-  font-variant-numeric: tabular-nums;
 }
 
 .unit-hp-track {
@@ -3505,3 +3461,30 @@ body,
     height: 58px;
   }
 }
+
+.unit-gen-badge {
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Outfit", "Inter", sans-serif;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow:
+    -1px -1px 0 rgba(0, 0, 0, 0.9),
+     1px -1px 0 rgba(0, 0, 0, 0.9),
+    -1px  1px 0 rgba(0, 0, 0, 0.9),
+     1px  1px 0 rgba(0, 0, 0, 0.9),
+     0px  1px 2px rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.unit-gen-badge.gen-1 { background: linear-gradient(135deg, #dc2626 0%, #ef4444 46%, #2563eb 54%, #1d4ed8 100%); }
+.unit-gen-badge.gen-2 { background: linear-gradient(135deg, #d97706 0%, #f59e0b 46%, #94a3b8 54%, #e2e8f0 100%); }
+.unit-gen-badge.gen-3 { background: linear-gradient(135deg, #9f1239 0%, #e11d48 46%, #0284c7 54%, #1e40af 100%); }
+.unit-gen-badge.gen-4 { background: linear-gradient(135deg, #0ea5e9 0%, #7dd3fc 46%, #f472b6 54%, #fbcfe8 100%); }
+.unit-gen-badge.gen-5 { background: linear-gradient(135deg, #090d16 0%, #1e293b 46%, #cbd5e1 54%, #ffffff 100%); }

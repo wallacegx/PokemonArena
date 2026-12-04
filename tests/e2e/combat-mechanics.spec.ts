@@ -85,7 +85,7 @@ test.describe("Mecânicas de Combate, Clima, Abilities, Ultimates & Ditto", () =
     await loadDevStage(page, "Ditto Transform");
 
     await expect(
-      page.locator(".unit-hud.is-ally .unit-name", { hasText: "Ditto" })
+      page.locator(".unit-hud.is-ally .unit-micro-plate .unit-micro-label").first()
     ).toBeVisible();
 
     await startAndSpeedUpBattle(page, 1);

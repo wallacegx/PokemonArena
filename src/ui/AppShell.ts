@@ -1145,7 +1145,7 @@ export class AppShell {
 
       const lvl = document.createElement("div");
       lvl.className = "slot-lvl";
-      lvl.textContent = `Lv ${mon.getVirtualLevel()}`;
+      lvl.textContent = `Lv.${mon.getVirtualLevel()}`;
 
       const xpReq = Math.max(1, mon.getXpRequired());
       const xpPct =

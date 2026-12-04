@@ -1,3 +1,4 @@
+import { createUnitHudDom } from "../ui/unitHudShared";
 import Phaser from "phaser";
 import type { WeatherType } from "../core/BattleField";
 import type {
@@ -183,7 +184,6 @@ export interface ArenaContext {
   onSpeedChanged?: () => void;
 }
 
-const GEN_ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 
 const spriteBoundsCache = new Map<string, { topY: number; bottomY: number }>();
 
@@ -354,7 +354,6 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   private heldRowEl: HTMLElement | null = null;
   private statusEl: HTMLElement | null = null;
   private stagesRowEl: HTMLElement | null = null;
-  private nameEl: HTMLElement | null = null;
   private qmarkEl: HTMLElement | null = null;
   private hudWorldW = 0;
   private hudWorldH = 0;
@@ -492,112 +491,31 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   public attachHud(layer: HTMLElement, worldW: number, worldH: number): void {
     this.detachHud();
 
-    const activeDexId = this.transformedDexId ?? this.instanceData.dexId;
-    const species = this.db.getPokemon(activeDexId) ?? this.instanceData.getSpecies(this.db);
-    const unitGen = Math.max(1, this.instanceData.gen || 1);
-    const badgeGen = Math.min(5, unitGen);
-    const romanGen = GEN_ROMAN[unitGen - 1] ?? `G${unitGen}`;
-
-    const hud = document.createElement("div");
-    hud.className = `unit-hud ${this.isAlly ? "is-ally" : "is-enemy"}${this.isBoss ? " is-boss" : ""}${this.instanceData.isShiny ? " is-shiny" : ""}`;
-
-    if (this.isBoss) {
-      const crownRow = document.createElement("div");
-      crownRow.className = "unit-boss-crown-row";
-      crownRow.innerHTML = `<img src="./assets/ui/crown.png" class="unit-boss-crown" alt="Boss" /><span class="unit-boss-pill">BOSS</span>`;
-      hud.append(crownRow);
-    }
-
-    const header = document.createElement("div");
-    header.className = "unit-hud-header";
-
-    const genBadge = document.createElement("span");
-    genBadge.className = `unit-gen-badge gen-${badgeGen}`;
-    genBadge.textContent = romanGen;
-    header.append(genBadge);
-
-    if (this.instanceData.isShiny) {
-      const shinyImg = document.createElement("img");
-      shinyImg.src = "./assets/ui/shiny.png";
-      shinyImg.alt = "Shiny";
-      shinyImg.className = "unit-shiny-icon";
-      header.append(shinyImg);
-    }
-
-    const nameSpan = document.createElement("span");
-    nameSpan.className = "unit-name";
-    nameSpan.textContent = species.name;
-
-    const lvlSpan = document.createElement("span");
-    lvlSpan.className = "unit-lvl-badge";
-    lvlSpan.textContent = `Lv.${this.instanceData.currentLevel}`;
-
-    header.append(nameSpan, lvlSpan);
-
-    const track = document.createElement("div");
-    track.className = "unit-hp-track";
-
-    const ghost = document.createElement("div");
-    ghost.className = "unit-hp-ghost";
-    ghost.style.width = "100%";
-
-    const fill = document.createElement("div");
-    fill.className = `unit-hp-fill ${this.isBoss ? "boss" : this.isAlly ? "ally" : "enemy"}`;
-    fill.style.width = "100%";
-
-    track.append(ghost, fill);
-
-    let hpText: HTMLElement | null = null;
-    if (this.isBoss) {
-      hpText = document.createElement("div");
-      hpText.className = "unit-hp-text";
-      track.append(hpText);
-    }
-
-    const energyWrap = document.createElement("div");
-    energyWrap.className = "unit-energy-wrap";
-
-    const energyTrack = document.createElement("div");
-    energyTrack.className = "unit-energy-track";
-    const energyFill = document.createElement("div");
-    energyFill.className = "unit-energy-fill";
-    energyTrack.append(energyFill);
-    energyWrap.append(energyTrack);
-
-    const barsWrap = document.createElement("div");
-    barsWrap.className = "unit-bars-wrap";
-    barsWrap.append(track, energyWrap);
-
-    const heldRow = document.createElement("div");
-    heldRow.className = "unit-held-icons";
-    barsWrap.append(heldRow);
-
-    const statusChip = document.createElement("div");
-    statusChip.className = "unit-status-chip";
-    statusChip.style.display = "none";
-
-    const stagesRow = document.createElement("div");
-    stagesRow.className = "unit-stages-row";
-    stagesRow.style.display = "none";
-
-    hud.append(header, barsWrap, statusChip, stagesRow);
-    layer.append(hud);
+    const dom = createUnitHudDom({
+      isAlly: this.isAlly,
+      isBoss: this.isBoss,
+      isShiny: this.instanceData.isShiny,
+      gen: this.instanceData.gen || 1,
+      effectiveLevel: this.instanceData.getVirtualLevel(),
+      maxHp: this.maxHp,
+      currentHp: this.currentHp,
+    });
+    layer.append(dom.hudEl);
 
     const qmark = document.createElement("div");
     qmark.className = "unit-qmark";
     qmark.innerHTML = `<img src="./assets/ui/question_mark.webp" alt="?" />`;
     layer.append(qmark);
 
-    this.hudEl = hud;
-    this.hpFillEl = fill;
-    this.hpGhostEl = ghost;
-    this.hpTextEl = hpText;
-    this.energyWrapEl = energyWrap;
-    this.energyFillEl = energyFill;
-    this.heldRowEl = heldRow;
-    this.statusEl = statusChip;
-    this.stagesRowEl = stagesRow;
-    this.nameEl = nameSpan;
+    this.hudEl = dom.hudEl;
+    this.hpFillEl = dom.hpFillEl;
+    this.hpGhostEl = dom.hpGhostEl;
+    this.hpTextEl = dom.hpTextEl;
+    this.energyWrapEl = dom.energyWrapEl;
+    this.energyFillEl = dom.energyFillEl;
+    this.heldRowEl = dom.heldRowEl;
+    this.statusEl = dom.statusEl;
+    this.stagesRowEl = dom.stagesRowEl;
     this.qmarkEl = qmark;
 
     this.lastHudX = Number.NaN;
@@ -621,7 +539,6 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.heldRowEl = null;
     this.statusEl = null;
     this.stagesRowEl = null;
-    this.nameEl = null;
     this.qmarkEl = null;
   }
 
@@ -1042,9 +959,6 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.transformedDexId = null;
     this.transformedAbility = null;
     this.basicMoveOverride = null;
-    if (this.nameEl) {
-      this.nameEl.textContent = this.instanceData.getSpecies(this.db).name;
-    }
     this.ultimateSpec = getSpeciesUltimate(this.instanceData.dexId, this.db);
     this.maxEnergy = this.ultimateSpec.manaCost;
     this.currentEnergy = 0;
@@ -1738,10 +1652,6 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.maxEnergy = target.maxEnergy;
     this.currentEnergy = Math.min(this.currentEnergy, this.maxEnergy);
     this.refreshEnergyBar();
-
-    if (this.nameEl && copySpecies) {
-      this.nameEl.textContent = copySpecies.name;
-    }
 
     ctx.spawnFloatingText(this.x, this.y - 32, "TRANSFORMOU!", "#e879f9");
     ctx.playStatusVfx?.(this, "Stat_Purple_Ring");
