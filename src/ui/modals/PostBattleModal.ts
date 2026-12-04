@@ -1,4 +1,9 @@
-import { attemptCapture, getChancePreview } from "../../core/CaptureManager";
+import {
+  attemptCapture,
+  CAPTURE_SPEED_LIMIT_SECONDS,
+  getCaptureSpeedBonusPercent,
+  getChancePreview,
+} from "../../core/CaptureManager";
 import { isNoCaptureBattle } from "../../data/kantoMaps";
 import { EGG_RARITY_META, type DroppedLootItem } from "../../core/EggSystem";
 import { gameDb } from "../../core/GameDatabase";
@@ -127,12 +132,20 @@ function buildBallFrames(
   return frames;
 }
 
+interface CaptureResultFeedback {
+  ivPct: number;
+  prevBestIv: number;
+  isNewIvRecord: boolean;
+  isFirstOfSpecies: boolean;
+}
+
 async function playBallCatchAnimation(
   ballId: string,
   shakes: number,
   caught: boolean,
   speciesName: string,
-  isGuaranteed: boolean
+  isGuaranteed: boolean,
+  feedback?: CaptureResultFeedback
 ): Promise<void> {
   const stage = document.createElement("div");
   stage.className = "capture-stage-overlay";
@@ -189,9 +202,48 @@ async function playBallCatchAnimation(
     : `${speciesName} escapou da Pokébola!`;
 
   resultWrap.append(pop, sub);
+
+  if (caught && feedback) {
+    const ivBox = document.createElement("div");
+    ivBox.className = "capture-iv-feedback";
+
+    const ivValue = document.createElement("div");
+    ivValue.className = `capture-iv-pill${isRainbowIv(feedback.ivPct) ? " is-rainbow" : ""}`;
+    ivValue.style.borderColor = getIvColorHex(feedback.ivPct);
+    ivValue.style.color = getIvColorHex(feedback.ivPct);
+    ivValue.textContent = `IV ${feedback.ivPct}%`;
+    ivBox.append(ivValue);
+
+    const recordBadge = document.createElement("div");
+    if (feedback.isNewIvRecord) {
+      recordBadge.className = "capture-record-badge is-record";
+      recordBadge.textContent = `★ Novo Recorde IV! (antes ${feedback.prevBestIv}%)`;
+    } else if (feedback.isFirstOfSpecies) {
+      recordBadge.className = "capture-record-badge is-new-species";
+      recordBadge.textContent = "✨ Nova espécie na Pokédex!";
+    } else {
+      recordBadge.className = "capture-record-badge is-muted";
+      recordBadge.textContent = `Melhor da espécie: ${feedback.prevBestIv}%`;
+    }
+    ivBox.append(recordBadge);
+    resultWrap.append(ivBox);
+  }
+
   panel.append(resultWrap);
 
-  await new Promise((r) => window.setTimeout(r, 1250));
+  const waitMs = caught && feedback ? 2100 : 1250;
+  await new Promise<void>((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(timer);
+      stage.removeEventListener("click", finish);
+      resolve();
+    };
+    const timer = window.setTimeout(finish, waitMs);
+    stage.addEventListener("click", finish);
+  });
   stage.remove();
 }
 
@@ -425,10 +477,28 @@ export function openPostBattleModal(
         capHeader.style.flexWrap = "wrap";
         capHeader.style.gap = "8px";
 
+        const capTitleGroup = document.createElement("div");
+        capTitleGroup.className = "capture-title-group";
+
         const capTitle = document.createElement("div");
         capTitle.style.color = "#f5c221";
         capTitle.style.fontSize = "15px";
         capTitle.textContent = "Capturar Pokémon Derrotado (escolha 1)";
+
+        const speedBonus = getCaptureSpeedBonusPercent(
+          summary.durationSeconds,
+          isTutorialCapture
+        );
+        const speedPill = document.createElement("div");
+        speedPill.className = `capture-speed-pill${speedBonus > 0 ? " is-active" : ""}`;
+        if (isTutorialCapture) {
+          speedPill.textContent = "⚡ Bônus de Tempo: Garantido (Tutorial)";
+        } else if (speedBonus > 0) {
+          speedPill.textContent = `⚡ Bônus de Tempo (${summary.durationSeconds.toFixed(1)}s / ${CAPTURE_SPEED_LIMIT_SECONDS}s): +${speedBonus.toFixed(0)}% na taxa base`;
+        } else {
+          speedPill.textContent = `⏱️ Tempo (${summary.durationSeconds.toFixed(1)}s / ${CAPTURE_SPEED_LIMIT_SECONDS}s): +0% bônus`;
+        }
+        capTitleGroup.append(capTitle, speedPill);
 
         const ballRow = document.createElement("div");
         ballRow.style.display = "flex";
@@ -533,19 +603,12 @@ export function openPostBattleModal(
                 isTutorialCapture
               );
 
-              renderBallsAndTargets();
-              overlayEl.style.display = "none";
-              await playBallCatchAnimation(
-                usedBall,
-                res.shakes,
-                res.caught,
-                species.name,
-                res.chance >= 100 || isTutorialCapture
-              );
-              overlayEl.style.display = "flex";
-
+              let prebuiltAlly: PokemonInstance | null = null;
+              let feedback: CaptureResultFeedback | undefined;
               if (res.caught) {
-                const allyCopy = PokemonInstance.create(gameDb, enemy.dexId, enemy.currentLevel, {
+                const hadSpeciesBefore = playerData.pokedexCaptured.has(enemy.dexId);
+                const prevBestIv = playerData.pokedexStats.get(enemy.dexId)?.bestPerfection ?? 0;
+                prebuiltAlly = PokemonInstance.create(gameDb, enemy.dexId, enemy.currentLevel, {
                   isAlly: true,
                   gen: enemy.gen,
                   isShiny: enemy.isShiny,
@@ -553,8 +616,30 @@ export function openPostBattleModal(
                   isTutorial: isTutorialCapture,
                   moveSlug: enemy.basicMoveSlug,
                 });
-                playerData.addPokemonToRoster(allyCopy);
-                capturedMon = allyCopy;
+                const ivPct = prebuiltAlly.getIvPerfectionPercentage();
+                feedback = {
+                  ivPct,
+                  prevBestIv,
+                  isNewIvRecord: hadSpeciesBefore && ivPct > prevBestIv,
+                  isFirstOfSpecies: !hadSpeciesBefore,
+                };
+              }
+
+              renderBallsAndTargets();
+              overlayEl.style.display = "none";
+              await playBallCatchAnimation(
+                usedBall,
+                res.shakes,
+                res.caught,
+                species.name,
+                res.chance >= 100 || isTutorialCapture,
+                feedback
+              );
+              overlayEl.style.display = "flex";
+
+              if (res.caught && prebuiltAlly) {
+                playerData.addPokemonToRoster(prebuiltAlly);
+                capturedMon = prebuiltAlly;
                 statusMsg.style.color = "#2ebf6b";
                 statusMsg.textContent = `Sucesso! ${species.name} balançou ${res.shakes}/4 vezes e foi capturado para o seu banco!`;
               } else {
@@ -569,7 +654,7 @@ export function openPostBattleModal(
         };
 
         renderBallsAndTargets();
-        capHeader.append(capTitle, ballRow);
+        capHeader.append(capTitleGroup, ballRow);
         capPanel.append(capHeader, statusMsg, targetsGrid);
         rewardsContainer.append(capPanel);
       }

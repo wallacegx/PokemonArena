@@ -594,8 +594,10 @@ body,
 }
 
 .capture-stage-panel {
-  width: 210px;
-  height: 210px;
+  min-width: 220px;
+  max-width: min(300px, 90vw);
+  min-height: 210px;
+  padding: 16px 20px;
   background: var(--bg-panel);
   border: 2px solid var(--gold);
   border-radius: 16px;
@@ -603,6 +605,76 @@ body,
   align-items: center;
   justify-content: center;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+}
+
+.capture-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.capture-speed-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #9aa7c2;
+}
+
+.capture-speed-pill.is-active {
+  background: rgba(46, 191, 107, 0.14);
+  border-color: rgba(46, 191, 107, 0.55);
+  color: #52ee94;
+}
+
+.capture-iv-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.capture-iv-pill {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.capture-iv-pill.is-rainbow {
+  background: linear-gradient(90deg, rgba(245, 194, 33, 0.2), rgba(56, 189, 248, 0.2), rgba(192, 132, 252, 0.2));
+}
+
+.capture-record-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+
+.capture-record-badge.is-record {
+  background: rgba(245, 194, 33, 0.18);
+  border: 1px solid #f5c221;
+  color: #fde047;
+  animation: pop-elastic 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.capture-record-badge.is-new-species {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+}
+
+.capture-record-badge.is-muted {
+  color: #9aa7c2;
 }
 
 @keyframes pop-elastic {
