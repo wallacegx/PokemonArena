@@ -1571,7 +1571,7 @@ body,
   justify-content: center;
   background: transparent;
   border: none;
-  overflow: hidden;
+  overflow: visible;
   padding: 0;
 }
 
@@ -1579,29 +1579,24 @@ body,
   position: relative;
   max-width: 100%;
   max-height: 100%;
-  overflow: hidden;
-  border-radius: 10px;
-  border: 2px solid var(--border-active);
+  overflow: visible;
+  border-radius: 4px;
   background: #0c1018;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 2px var(--border-active), 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.map-stage-canvas-box .arena-hud-layer {
+  inset: 0;
+  z-index: 40;
 }
 
 .map-stage-bg {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: 4px;
   object-fit: fill;
   image-rendering: pixelated;
-}
-
-.map-stage-grid-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
 }
 
 .map-preview-marker {
@@ -1612,45 +1607,21 @@ body,
   align-items: center;
   justify-content: center;
   overflow: visible;
-  z-index: 4;
 }
 
-.map-preview-boss-crown {
+@keyframes map-boss-aura-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+.map-preview-boss-aura {
   position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 14px;
-  object-fit: contain;
-  filter: drop-shadow(0 1px 2px #000);
-  z-index: 6;
-  pointer-events: none;
-}
-
-.map-preview-qmark {
-  width: 78%;
-  height: 78%;
-  object-fit: contain;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
-}
-
-.map-preview-enemy-tag {
-  position: absolute;
-  top: calc(100% + 1px);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 8.5px;
-  line-height: 1.1;
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: rgba(10, 13, 20, 0.88);
-  color: #fff;
-  white-space: nowrap;
-  border: 1px solid rgba(224, 66, 66, 0.78);
-  text-shadow: 1px 1px 0 #000;
-  z-index: 5;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 59, 48, 0.24);
+  border: 1.5px solid rgba(255, 200, 61, 0.95);
+  box-shadow: 0 0 8px rgba(255, 200, 61, 0.45);
+  animation: map-boss-aura-pulse 1.8s ease-in-out infinite;
   pointer-events: none;
 }
 

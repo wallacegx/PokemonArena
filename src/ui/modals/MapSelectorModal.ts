@@ -1,5 +1,6 @@
 import { gameDb } from "../../core/GameDatabase";
 import { playerData } from "../../core/PlayerData";
+import { PokemonInstance } from "../../core/PokemonInstance";
 import {
   getKantoMaps,
   isNoCaptureBattle,
@@ -140,6 +141,8 @@ const REGION_DEFS: RegionDef[] = [
     accentColor: "#f472b6",
   },
 ];
+
+const GEN_ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
 
 export function openMapSelectorModal(
   onSelectStage: (mapId: string, difficulty: number) => void
@@ -390,8 +393,10 @@ export function openMapSelectorModal(
       previewHeader.append(titleRow, diffRow);
 
       // 3. Unobstructed map canvas box with exact grid aspect ratio (typically 15/11)
-      const gridW = diff.gridWidth || 15;
+      const gridW = diff.gridWidth || 17;
       const gridH = diff.gridHeight || 11;
+      const worldW = gridW * 32;
+      const worldH = gridH * 32;
 
       const canvasBox = document.createElement("div");
       canvasBox.className = "map-stage-canvas-box";
@@ -418,70 +423,12 @@ export function openMapSelectorModal(
       bgImg.src = diff.image.startsWith("data:") ? diff.image : `./assets/${diff.image}`;
       bgImg.alt = `${selectedMap.name} ${diff.label}`;
 
-      const gridOverlay = document.createElement("div");
-      gridOverlay.className = "map-stage-grid-overlay";
-      gridOverlay.style.backgroundSize = `${100 / gridW}% ${100 / gridH}%`;
+      canvasBox.append(bgImg);
 
-      canvasBox.append(bgImg, gridOverlay);
+      const hudLayer = document.createElement("div");
+      hudLayer.className = "arena-hud-layer";
+      canvasBox.append(hudLayer);
 
-      // Render preset enemies directly at their exact tile coordinates
-      for (const preset of diff.presetEnemies) {
-        const marker = document.createElement("div");
-        marker.className = "map-preview-marker";
-        marker.style.left = `${((preset.x + 0.5) / gridW) * 100}%`;
-        marker.style.top = `${((preset.y + 0.5) / gridH) * 100}%`;
-        marker.style.width = `${(1 / gridW) * 100}%`;
-        marker.style.height = `${(1 / gridH) * 100}%`;
-
-        const isWildHidden =
-          !isNoCaptureBattle(selectedMap) &&
-          !preset.isBoss &&
-          !preset.isFixed &&
-          diff.encounters.length > 0;
-        if (isWildHidden) {
-          const qm = document.createElement("img");
-          qm.src = "./assets/ui/question_mark.webp";
-          qm.alt = "?";
-          qm.className = "map-preview-qmark";
-          qm.title = "Encontro selvagem aleatório";
-          marker.append(qm);
-        } else {
-          const speciesName = gameDb.getPokemon(preset.dexId)?.name ?? `#${preset.dexId}`;
-          marker.title = `${preset.isBoss ? "[BOSS] " : ""}${speciesName} Lv.${preset.level}`;
-
-          const scaledSprite = createArenaScaledSprite(
-            preset.dexId,
-            false,
-            gridW,
-            gridH,
-            preset.isBoss
-          );
-
-          if (preset.isBoss) {
-            const crown = document.createElement("img");
-            crown.src = "./assets/ui/crown.png";
-            crown.alt = "Boss";
-            crown.className = "map-preview-boss-crown";
-            marker.append(crown);
-          }
-
-          const tag = document.createElement("div");
-          tag.className = "map-preview-enemy-tag";
-          if (preset.isBoss) tag.style.borderColor = "#f5c221";
-          tag.textContent = `${speciesName} Lv.${preset.level}`;
-
-          marker.append(scaledSprite, tag);
-        }
-
-        canvasBox.append(marker);
-      }
-
-      // Single discreet top-left pill on the map
-      const topLeft = document.createElement("div");
-      topLeft.className = "map-overlay-top-left";
-
-      const infoPill = document.createElement("div");
-      infoPill.className = "map-overlay-pill";
       const kindLabel = selectedMap.isGym
         ? "Ginásio"
         : selectedMap.isTrainerBattle
@@ -490,10 +437,124 @@ export function openMapSelectorModal(
             ? "Rota Selvagem"
             : "Batalha Fixa";
       const enemyCount = diff.presetEnemies.length;
-      infoPill.textContent = `${kindLabel} • ${enemyCount} ${enemyCount === 1 ? "inimigo" : "inimigos"}`;
-      topLeft.append(infoPill);
+      const modePill = document.createElement("div");
+      modePill.className = "map-overlay-pill";
+      modePill.textContent = `${kindLabel} • ${enemyCount} ${enemyCount === 1 ? "inimigo" : "inimigos"}`;
+      titleLeft.append(modePill);
 
-      canvasBox.append(topLeft);
+      for (const preset of diff.presetEnemies) {
+        const xPct = ((preset.x * 32 + 16) / worldW) * 100;
+        const yCenterPct = ((preset.y * 32 + 16) / worldH) * 100;
+
+        const isWildHidden =
+          !isNoCaptureBattle(selectedMap) &&
+          !preset.isBoss &&
+          !preset.isFixed &&
+          diff.encounters.length > 0;
+        if (isWildHidden) {
+          const qm = document.createElement("div");
+          qm.className = "unit-qmark";
+          qm.title = "Encontro selvagem aleatório";
+          qm.innerHTML = `<img src="./assets/ui/question_mark.webp" alt="?" />`;
+          qm.style.left = `${xPct}%`;
+          qm.style.top = `${yCenterPct}%`;
+          qm.style.width = `${(1 / gridW) * 100}%`;
+          qm.style.height = `${(1 / gridH) * 100}%`;
+          hudLayer.append(qm);
+          continue;
+        }
+
+        const marker = document.createElement("div");
+        marker.className = "map-preview-marker";
+        marker.style.left = `${xPct}%`;
+        marker.style.top = `${yCenterPct}%`;
+        marker.style.width = `${(1 / gridW) * 100}%`;
+        marker.style.height = `${(1 / gridH) * 100}%`;
+        marker.style.zIndex = String(10 + preset.y);
+
+        const species = gameDb.getPokemon(preset.dexId);
+        const speciesName = species?.name ?? `#${preset.dexId}`;
+        marker.title = `${preset.isBoss ? "[BOSS] " : ""}${speciesName} Lv.${preset.level}`;
+
+        const unitGen = Math.max(1, selectedMap.gen || 1);
+        const badgeGen = Math.min(5, unitGen);
+
+        const hud = document.createElement("div");
+        hud.className = `unit-hud is-enemy${preset.isBoss ? " is-boss" : ""}`;
+        hud.style.left = `${xPct}%`;
+        hud.style.top = `${((preset.y * 32 + 16 - 40) / worldH) * 100}%`;
+
+        if (preset.isBoss) {
+          const crownRow = document.createElement("div");
+          crownRow.className = "unit-boss-crown-row";
+          crownRow.innerHTML = `<img src="./assets/ui/crown.png" class="unit-boss-crown" alt="Boss" /><span class="unit-boss-pill">BOSS</span>`;
+          hud.append(crownRow);
+        }
+
+        const header = document.createElement("div");
+        header.className = "unit-hud-header";
+        const genBadge = document.createElement("span");
+        genBadge.className = `unit-gen-badge gen-${badgeGen}`;
+        genBadge.textContent = GEN_ROMAN[unitGen - 1] ?? `G${unitGen}`;
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "unit-name";
+        nameSpan.textContent = speciesName;
+        const lvlSpan = document.createElement("span");
+        lvlSpan.className = "unit-lvl-badge";
+        lvlSpan.textContent = `Lv.${preset.level}`;
+        header.append(genBadge, nameSpan, lvlSpan);
+
+        const track = document.createElement("div");
+        track.className = "unit-hp-track";
+        const ghost = document.createElement("div");
+        ghost.className = "unit-hp-ghost";
+        ghost.style.width = "100%";
+        const fill = document.createElement("div");
+        fill.className = `unit-hp-fill ${preset.isBoss ? "boss" : "enemy"}`;
+        fill.style.width = "100%";
+        track.append(ghost, fill);
+
+        if (preset.isBoss) {
+          const hpText = document.createElement("div");
+          hpText.className = "unit-hp-text";
+          const maxHp = PokemonInstance.create(gameDb, preset.dexId, preset.level, {
+            isAlly: false,
+            isBoss: true,
+            gen: unitGen,
+          }).getCalculatedStats(gameDb).hp;
+          hpText.textContent = `${Math.round(maxHp)}/${Math.round(maxHp)}`;
+          track.append(hpText);
+        }
+
+        const energyWrap = document.createElement("div");
+        energyWrap.className = "unit-energy-wrap";
+        const energyTrack = document.createElement("div");
+        energyTrack.className = "unit-energy-track";
+        const energyFill = document.createElement("div");
+        energyFill.className = "unit-energy-fill";
+        energyTrack.append(energyFill);
+        energyWrap.append(energyTrack);
+
+        const barsWrap = document.createElement("div");
+        barsWrap.className = "unit-bars-wrap";
+        barsWrap.append(track, energyWrap);
+        hud.append(header, barsWrap);
+        hudLayer.append(hud);
+
+        const scaledSprite = createArenaScaledSprite(
+          preset.dexId,
+          false,
+          gridW,
+          gridH,
+          preset.isBoss,
+          (hudOffsetY) => {
+            hud.style.top = `${((preset.y * 32 + 16 - hudOffsetY) / worldH) * 100}%`;
+          }
+        );
+        marker.append(scaledSprite);
+        canvasBox.append(marker);
+      }
+
       stageViewport.append(canvasBox);
 
       // 4. Side info column: Wild Encounters (for wild routes) or Preset Enemies (for Gyms / Trainers)

@@ -172,7 +172,8 @@ export function createArenaScaledSprite(
   isShiny: boolean,
   gridW: number,
   gridH: number,
-  isBoss = false
+  isBoss = false,
+  onHudOffsetReady?: (hudOffsetY: number) => void
 ): HTMLElement {
   const wrap = document.createElement("div");
   wrap.className = "map-preview-sprite-wrap";
@@ -181,52 +182,97 @@ export function createArenaScaledSprite(
   wrap.style.height = "100%";
   wrap.style.pointerEvents = "none";
 
-  const shadowScale = isBoss ? 1.32 : 1;
+  const bossMult = isBoss ? 1.26 : 1;
+
   const shadow = document.createElement("div");
   shadow.style.position = "absolute";
   shadow.style.left = "50%";
-  shadow.style.top = "78%";
-  shadow.style.width = `${56 * shadowScale}%`;
-  shadow.style.height = `${25 * shadowScale}%`;
+  shadow.style.top = `${((16 + 9) / 32) * 100}%`;
+  shadow.style.width = `${((20 * bossMult) / 32) * 100}%`;
+  shadow.style.height = `${(Math.round(20 * bossMult * 0.45) / 32) * 100}%`;
   shadow.style.transform = "translate(-50%, -50%)";
   shadow.style.borderRadius = "50%";
   shadow.style.background = "rgba(0, 0, 0, 0.45)";
   wrap.append(shadow);
 
+  let bossAura: HTMLDivElement | null = null;
+  if (isBoss) {
+    bossAura = document.createElement("div");
+    bossAura.className = "map-preview-boss-aura";
+    bossAura.style.left = "50%";
+    bossAura.style.top = `${((16 + 9) / 32) * 100}%`;
+    bossAura.style.width = `${(30 / 32) * 100}%`;
+    bossAura.style.height = `${(14 / 32) * 100}%`;
+    wrap.append(bossAura);
+  }
+
   const spriteEl = document.createElement("div");
   spriteEl.style.position = "absolute";
   spriteEl.style.left = "50%";
   spriteEl.style.top = "50%";
-  spriteEl.style.transform = "translate(-50%, -55%)";
+  spriteEl.style.transform = "translate(-50%, -50%)";
   spriteEl.style.imageRendering = "pixelated";
-  spriteEl.style.filter = "drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75))";
   wrap.append(spriteEl);
 
   const spriteId = padDex(dexId);
   const variant = isShiny ? "shiny" : "normal";
-  const bossMult = isBoss ? 1.26 : 1;
-  const worldW = Math.max(1, gridW) * 32;
-  const worldH = Math.max(1, gridH) * 32;
+  void gridW;
+  void gridH;
 
-  void fetchAnimMeta(spriteId, variant).then((meta) => {
+  void fetchAnimMeta(spriteId, variant).then(async (meta) => {
     if (!meta) return;
     const entry = meta.animations.Idle ?? meta.animations.Walk;
     if (!entry) return;
     const actualFolder = `./assets/sprites/pokemon/${meta.sprite_id}/${meta.variant}`;
+    const sheetUrl = `${actualFolder}/${entry.Sheet}`;
     const cols = Math.max(1, Math.round(entry.SheetWidth / entry.FrameWidth));
     const rows = Math.max(1, Math.round(entry.SheetHeight / entry.FrameHeight));
 
-    // Width/height relative to a 1-tile marker box (tile = 1/gridW x 1/gridH of world)
+    const bounds = await getFirstFrameBounds(sheetUrl, entry.FrameWidth, entry.FrameHeight);
+    const topY = bounds ? bounds.minY : 0;
+    const bottomY = bounds ? bounds.minY + bounds.h - 1 : Math.max(0, entry.FrameHeight - 1);
+
+    const shadowW =
+      (meta.shadow_size === 2 ? 26 : meta.shadow_size === 0 ? 14 : 20) * bossMult;
+    const shadowH = Math.round(shadowW * 0.45);
+
+    const idleShadowPair = entry.ShadowOffsets?.[0]?.[0];
+    const feetFromCenter = (bottomY + 1 - entry.FrameHeight * 0.5) * bossMult;
+    const spriteOffsetY = idleShadowPair
+      ? Math.round(9 - idleShadowPair[1] * bossMult)
+      : Math.min(Math.round(10 - feetFromCenter), Math.round(6 * bossMult));
+
+    const sx = idleShadowPair ? idleShadowPair[0] * bossMult : 0;
+    const sy = idleShadowPair ? spriteOffsetY + idleShadowPair[1] * bossMult : 9;
+
+    const shadowLeftPct = `${((16 + sx) / 32) * 100}%`;
+    const shadowTopPct = `${((16 + sy) / 32) * 100}%`;
+
+    shadow.style.left = shadowLeftPct;
+    shadow.style.top = shadowTopPct;
+    shadow.style.width = `${(shadowW / 32) * 100}%`;
+    shadow.style.height = `${(shadowH / 32) * 100}%`;
+
+    if (bossAura) {
+      bossAura.style.left = shadowLeftPct;
+      bossAura.style.top = shadowTopPct;
+    }
+
     const pctOfTileW = ((entry.FrameWidth * bossMult) / 32) * 100;
     const pctOfTileH = ((entry.FrameHeight * bossMult) / 32) * 100;
+    spriteEl.style.left = "50%";
+    spriteEl.style.top = `${((16 + spriteOffsetY) / 32) * 100}%`;
     spriteEl.style.width = `${pctOfTileW}%`;
     spriteEl.style.height = `${pctOfTileH}%`;
-    spriteEl.style.backgroundImage = `url("${actualFolder}/${entry.Sheet}")`;
+    spriteEl.style.backgroundImage = `url("${sheetUrl}")`;
     spriteEl.style.backgroundRepeat = "no-repeat";
     spriteEl.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
     spriteEl.style.backgroundPosition = "0% 0%";
-    void worldW;
-    void worldH;
+
+    const headTopY = spriteOffsetY + (topY - entry.FrameHeight * 0.5) * bossMult;
+    const clearance = isBoss ? 7 : 5;
+    const hudOffsetY = Math.max(14, Math.round(-headTopY) + clearance);
+    onHudOffsetReady?.(hudOffsetY);
   });
 
   return wrap;
