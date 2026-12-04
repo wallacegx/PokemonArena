@@ -46,6 +46,85 @@ export const GENERATIONS: GenerationDef[] = [
   { gen: 5, name: "Unova", min: 494, max: 649 },
 ];
 
+
+const STATUS_LABELS_PT: Record<string, string> = {
+  CONFUSION: "Confusão",
+  BURN: "Queimar",
+  PARALYSIS: "Paralisar",
+  POISON: "Veneno",
+  BAD_POISON: "Veneno Grave",
+  SLEEP: "Sono",
+  FREEZE: "Congelar",
+  FLINCH: "Flinch",
+};
+
+const STAT_LABELS_PT: Record<string, string> = {
+  atk: "Atk",
+  def: "Def",
+  spa: "SpA",
+  spd: "SpD",
+  spe: "Spe",
+  accuracy: "Acc",
+  evasion: "Eva",
+};
+
+export function formatMoveEffectSummary(
+  eff: PmdoMoveEffectEntry | undefined,
+  chanceMult = 1
+): string {
+  if (!eff) return "";
+  const parts: string[] = [];
+
+  if (eff.hits && eff.hits > 1) {
+    parts.push(`${eff.hits}x hits`);
+  }
+  if (eff.status) {
+    const label = STATUS_LABELS_PT[eff.status] ?? eff.status;
+    const rawPct = eff.statusChance ?? 100;
+    const pct = Math.min(100, Math.round(rawPct * chanceMult));
+    parts.push(pct < 100 ? `${pct}% ${label}` : label);
+  }
+  if (eff.selfStats) {
+    const statList = Object.entries(eff.selfStats)
+      .filter(([, v]) => typeof v === "number" && v !== 0)
+      .map(([k, v]) => `${(v as number) > 0 ? "+" : ""}${v} ${STAT_LABELS_PT[k] ?? k}`);
+    if (statList.length > 0) {
+      const pct = Math.min(100, Math.round((eff.statChance ?? 100) * chanceMult));
+      const prefix = pct < 100 ? `${pct}% ` : "";
+      parts.push(`${prefix}${statList.join(", ")} (si)`);
+    }
+  }
+  if (eff.targetStats) {
+    const statList = Object.entries(eff.targetStats)
+      .filter(([, v]) => typeof v === "number" && v !== 0)
+      .map(([k, v]) => `${(v as number) > 0 ? "+" : ""}${v} ${STAT_LABELS_PT[k] ?? k}`);
+    if (statList.length > 0) {
+      const pct = Math.min(100, Math.round((eff.statChance ?? 100) * chanceMult));
+      const prefix = pct < 100 ? `${pct}% ` : "";
+      parts.push(`${prefix}${statList.join(", ")} (alvo)`);
+    }
+  }
+  if (eff.drainPct && eff.drainPct > 0) {
+    parts.push(`Drena ${eff.drainPct}%`);
+  }
+  if (eff.recoilPct && eff.recoilPct > 0) {
+    parts.push(`Recuo ${eff.recoilPct}%`);
+  }
+  if (eff.highCrit) {
+    parts.push("Crítico alto");
+  }
+  if (eff.selfConfusion) {
+    parts.push("Confunde usuário após");
+  }
+  if (eff.doubleIfStatus && eff.doubleIfStatus.length > 0) {
+    parts.push("2x dano c/ status");
+  } else if (eff.doubleIfUserStatus) {
+    parts.push("2x dano se usuário c/ status");
+  }
+
+  return parts.join(" • ");
+}
+
 export function getGenForDex(dexId: number): number {
   for (const g of GENERATIONS) {
     if (dexId >= g.min && dexId <= g.max) return g.gen;

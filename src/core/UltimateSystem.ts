@@ -1,6 +1,6 @@
 import type { StatStageKey } from "../types/assets";
 import type { WeatherType } from "./BattleField";
-import type { GameDatabase } from "./GameDatabase";
+import { formatMoveEffectSummary, type GameDatabase } from "./GameDatabase";
 import { OHKO_MOVE_SLUGS } from "./StatusCalculator";
 
 export type UltimateKind =
@@ -1380,7 +1380,9 @@ function buildDamagingUltimateSpec(
 
   const pctBonus = Math.round((damageMult - 1) * 100);
   const areaLabel = extraRadius > 0 ? ` + Área Ampliada (+${extraRadius})` : "";
-  let description = `Supremo (${mv.type}): +${pctBonus}% de poder (${mv.category})${areaLabel}, acerto garantido e efeito dobrado.`;
+  const effText = formatMoveEffectSummary(db.getMoveEffect(mv.slug), 2);
+  const effSuffix = effText ? ` (${effText})` : "";
+  let description = `Supremo (${mv.type}): +${pctBonus}% de poder (${mv.category})${areaLabel}, acerto garantido e efeito dobrado${effSuffix}.`;
   if (mv.slug === "super_fang") {
     description = `Supremo (${mv.type}): corta 50% do HP atual dos alvos${areaLabel} (25% em Boss), acerto garantido.`;
   } else if (mv.slug === "crush_grip") {

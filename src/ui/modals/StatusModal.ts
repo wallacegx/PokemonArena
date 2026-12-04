@@ -1,5 +1,5 @@
 import { getAbilityInfo } from "../../core/AbilitySystem";
-import { gameDb } from "../../core/GameDatabase";
+import { formatMoveEffectSummary, gameDb } from "../../core/GameDatabase";
 import { computeHeldItemModifiers } from "../../core/HeldItemSystem";
 import { getIvColorHex, isRainbowIv } from "../../core/IvColors";
 import { playerData } from "../../core/PlayerData";
@@ -766,7 +766,18 @@ export function openStatusModal(
         `<span class="type-badge" style="background:${TYPE_COLORS[moveType] ?? "#777"};font-size:9px;padding:1px 5px;vertical-align:middle">${moveType}</span>`;
 
       const ult = getSpeciesUltimate(instance.dexId, gameDb);
+      const ultMove = gameDb.getMove(ult.moveSlug);
       const focusTag = `${ULTIMATE_TARGET_LABELS[ult.targetMode]}${ult.auraRadius ? ` (≤${ult.auraRadius} tiles)` : ""}`;
+      let ultStatsHtml = "";
+      if (ult.kind === "damage" && ultMove) {
+        const boostedPow = Math.round((ultMove.base_power || 0) * ult.damageMult);
+        const ultRangeLabel = formatRange(ultMove.slug === "tackle" ? "IN_FRONT" : ultMove.range);
+        const areaExtra = ult.extraRadius > 0 ? ` (+${ult.extraRadius} área)` : "";
+        const powText = boostedPow > 0 ? ` • Pow ${boostedPow} (base ${ultMove.base_power})` : "";
+        ultStatsHtml = `<div style="font-size:10.5px;font-weight:700;color:#bae6fd;margin-top:3px">${ultMove.category}${powText} • Alcance: ${ultRangeLabel}${areaExtra}</div>`;
+      } else if (ultMove) {
+        ultStatsHtml = `<div style="font-size:10.5px;font-weight:700;color:#bae6fd;margin-top:3px">${ultMove.category} • Alcance: ${formatRange(ultMove.range)}</div>`;
+      }
       const ultCard = document.createElement("div");
       ultCard.className = "sub-panel";
       ultCard.style.padding = "8px";
@@ -778,6 +789,7 @@ export function openStatusModal(
           <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#7dd3fc">⚡ ${ult.moveName} ${renderMoveTypePill(ult.moveType)}</span>
           <span style="font-size:10px;font-weight:800;color:#fde047;border:1px solid rgba(250,204,21,0.45);border-radius:4px;padding:1px 5px">Ultimate Inata • ${ult.manaCost} Mana</span>
         </div>
+        ${ultStatsHtml}
         <div style="font-size:11px;color:#dbe4f3;margin-top:3px">${ult.description}</div>
         <div style="font-size:10px;font-weight:700;color:#7dd3fc;margin-top:3px">🎯 Foco: ${focusTag}</div>
       `;
@@ -810,6 +822,7 @@ export function openStatusModal(
             <span style="font-size:10px;font-weight:700;color:#ffd54f;border:1px solid rgba(245,194,33,0.45);border-radius:4px;padding:1px 5px">Equipado</span>
           </div>
           <div style="font-size:11px;color:#dbe4f3;margin-top:2px">${equippedMove.category} • Pow ${equippedMove.base_power} • CD ${gameDb.getMoveCooldownSec(equippedMove).toFixed(1)}s • Acc ${equippedMove.accuracy}% • Alcance: ${formatRange(equippedMove.slug === "tackle" ? "IN_FRONT" : equippedMove.range)}</div>
+          ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(equippedMove.slug)); return ef ? `<div style="font-size:10.5px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
         `;
         tabPanel.append(activeCard);
       }
@@ -850,6 +863,7 @@ export function openStatusModal(
             <span style="font-size:10px;font-weight:800;color:${badgeColor};background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.18);border-radius:4px;padding:1px 5px;flex-shrink:0">${badgeText}</span>
           </div>
           <div style="font-size:10.5px;opacity:0.85;text-align:left;margin-top:2px">${mv.category} • Pow ${mv.base_power} • CD ${gameDb.getMoveCooldownSec(mv).toFixed(1)}s • Alcance: ${formatRange(mv.slug === "tackle" ? "IN_FRONT" : mv.range)}</div>
+          ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug)); return ef ? `<div style="font-size:10px;color:#fde047;text-align:left;margin-top:2px">✨ ${ef}</div>` : ""; })()}
         `;
         if (isAlly && unlocked) {
           btn.addEventListener("click", () => {
@@ -901,6 +915,7 @@ export function openStatusModal(
               <span style="font-size:10px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,0.16);border:1px solid rgba(125,211,252,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">${isEq ? "TM • Equipado" : "TM"}</span>
             </div>
             <div style="font-size:10.5px;color:#9aa7c2;margin-top:2px">${mv.category} • Pow ${mv.base_power} • CD ${gameDb.getMoveCooldownSec(mv).toFixed(1)}s • Alcance: ${formatRange(mv.slug === "tackle" ? "IN_FRONT" : mv.range)}</div>
+            ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug)); return ef ? `<div style="font-size:10px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
           `;
           tmList.append(card);
         }
