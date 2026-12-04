@@ -211,19 +211,19 @@ async function playBallCatchAnimation(
     ivValue.className = `capture-iv-pill${isRainbowIv(feedback.ivPct) ? " is-rainbow" : ""}`;
     ivValue.style.borderColor = getIvColorHex(feedback.ivPct);
     ivValue.style.color = getIvColorHex(feedback.ivPct);
-    ivValue.textContent = `IV ${feedback.ivPct}%`;
+    ivValue.textContent = `IV ${feedback.ivPct.toFixed(1)}%`;
     ivBox.append(ivValue);
 
     const recordBadge = document.createElement("div");
     if (feedback.isNewIvRecord) {
       recordBadge.className = "capture-record-badge is-record";
-      recordBadge.textContent = `★ Novo Recorde IV! (antes ${feedback.prevBestIv}%)`;
+      recordBadge.textContent = `★ Novo Recorde IV! (antes ${feedback.prevBestIv.toFixed(1)}%)`;
     } else if (feedback.isFirstOfSpecies) {
       recordBadge.className = "capture-record-badge is-new-species";
       recordBadge.textContent = "✨ Nova espécie na Pokédex!";
     } else {
       recordBadge.className = "capture-record-badge is-muted";
-      recordBadge.textContent = `Melhor da espécie: ${feedback.prevBestIv}%`;
+      recordBadge.textContent = `Melhor da espécie: ${feedback.prevBestIv.toFixed(1)}%`;
     }
     ivBox.append(recordBadge);
     resultWrap.append(ivBox);
