@@ -1090,11 +1090,14 @@ export class ArenaScene extends Phaser.Scene {
       );
       unit.setBattleHooks(this.battleHooks);
       unit.isFixed = Boolean(preset.isFixed);
+      const hasRandomEncounters = found.diff.encounters.some(
+        (e) => e.kind === "random" && !e.isBoss
+      );
       const shouldHide =
         !isNoCaptureBattle(found.map) &&
         !preset.isBoss &&
         !preset.isFixed &&
-        found.diff.encounters.length > 0;
+        hasRandomEncounters;
       unit.setRevealed(!shouldHide);
       if (this.hudOverlayEl) {
         unit.attachHud(this.hudOverlayEl, this.gridWidth * TILE_SIZE, this.gridHeight * TILE_SIZE);
