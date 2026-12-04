@@ -500,6 +500,10 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       maxHp: this.maxHp,
       currentHp: this.currentHp,
     });
+    const activeDexId = this.transformedDexId ?? this.instanceData.dexId;
+    const species = this.db.getPokemon(activeDexId) ?? this.instanceData.getSpecies(this.db);
+    dom.hudEl.dataset.species = species.name;
+    dom.hudEl.dataset.dexId = String(activeDexId);
     layer.append(dom.hudEl);
 
     const qmark = document.createElement("div");
@@ -957,6 +961,10 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.statsRecebidoIndireto = 0;
     this.killedBy = null;
     this.transformedDexId = null;
+    if (this.hudEl) {
+      this.hudEl.dataset.species = this.instanceData.getSpecies(this.db).name;
+      this.hudEl.dataset.dexId = String(this.instanceData.dexId);
+    }
     this.transformedAbility = null;
     this.basicMoveOverride = null;
     this.ultimateSpec = getSpeciesUltimate(this.instanceData.dexId, this.db);
@@ -1640,6 +1648,10 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     const copyDexId = target.transformedDexId ?? target.instanceData.dexId;
     const copySpecies = this.db.getPokemon(copyDexId);
     this.transformedDexId = copyDexId;
+    if (this.hudEl && copySpecies) {
+      this.hudEl.dataset.species = copySpecies.name;
+      this.hudEl.dataset.dexId = String(copyDexId);
+    }
     this.transformedAbility = target.ability;
 
     // Copy calculated stats except own HP (exact Godot Transform rule)

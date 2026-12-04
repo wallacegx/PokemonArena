@@ -85,15 +85,15 @@ test.describe("Mecânicas de Combate, Clima, Abilities, Ultimates & Ditto", () =
     await loadDevStage(page, "Ditto Transform");
 
     await expect(
-      page.locator(".unit-hud.is-ally .unit-micro-plate .unit-micro-label").first()
+      page.locator('.unit-hud.is-ally[data-species="Ditto"]').first()
     ).toBeVisible();
 
     await startAndSpeedUpBattle(page, 1);
 
     await page.waitForFunction(
       () => {
-        const allyNames = Array.from(document.querySelectorAll(".unit-hud.is-ally .unit-name")).map(
-          (el) => el.textContent?.trim() ?? ""
+        const allyNames = Array.from(document.querySelectorAll<HTMLElement>(".unit-hud.is-ally")).map(
+          (el) => el.dataset.species ?? ""
         );
         return allyNames.includes("Charizard") || allyNames.includes("Gyarados");
       },
