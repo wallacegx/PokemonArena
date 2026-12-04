@@ -119,7 +119,7 @@ export interface ArenaCallbacks {
   onArenaDragEnd?: () => void;
 }
 
-const TOUCH_DRAG_OFFSET_Y = 48;
+const TOUCH_DRAG_OFFSET_Y = 0;
 
 export class ArenaScene extends Phaser.Scene {
   public readonly assets = new AssetBridge();

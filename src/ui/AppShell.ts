@@ -39,7 +39,7 @@ const LATE_XP_START_LEVEL = 20.0;
 const LATE_XP_EXPONENT = 0.85;
 const BOSS_REWARD_MULTIPLIER = 3.0;
 
-const TOUCH_DRAG_OFFSET_Y = 48;
+const TOUCH_DRAG_OFFSET_Y = 0;
 
 export class AppShell {
   private root: HTMLElement;
