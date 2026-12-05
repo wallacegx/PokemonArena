@@ -1968,6 +1968,8 @@ body,
   justify-content: center;
   gap: 3px;
   white-space: nowrap;
+  background-origin: border-box;
+  background-clip: padding-box;
   border: 1px solid rgba(255, 255, 255, 0.34);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
 }

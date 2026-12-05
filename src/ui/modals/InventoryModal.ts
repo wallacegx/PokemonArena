@@ -626,12 +626,32 @@ function openStoneTargetPicker(
       topMeta.innerHTML = `<span class="unit-micro-plate gen-${badgeGen}">${romanGen} · Lv.${mon.currentLevel}</span>${mon.isShiny ? `<span style="color:#fde047;font-size:12px">★</span>` : ""}${mon.isFavorite ? `<span style="color:#ff4d6d;font-size:12px">♥</span>` : ""}`;
       btn.append(topMeta);
 
-      btn.append(createPmdPortrait(mon.dexId, mon.isShiny, 40, { trimPadding: true, maxUpscale: 2.0 }));
+      const targetSeen = playerData.pokedexSeen.has(target.targetDexId);
+      const spritesRow = document.createElement("div");
+      spritesRow.style.display = "flex";
+      spritesRow.style.alignItems = "center";
+      spritesRow.style.justifyContent = "center";
+      spritesRow.style.gap = "8px";
+
+      const srcPort = createPmdPortrait(mon.dexId, mon.isShiny, 38, { trimPadding: true, maxUpscale: 1.9 });
+      const arrow = document.createElement("span");
+      arrow.style.color = "#9aa7c2";
+      arrow.style.fontWeight = "800";
+      arrow.style.fontSize = "13px";
+      arrow.textContent = "→";
+
+      const dstPort = createPmdPortrait(target.targetDexId, mon.isShiny, 38, { trimPadding: true, maxUpscale: 1.9 });
+      if (!targetSeen) {
+        dstPort.style.filter = "brightness(0)";
+      }
+
+      spritesRow.append(srcPort, arrow, dstPort);
+      btn.append(spritesRow);
 
       const lbl = document.createElement("div");
       lbl.style.fontSize = "12px";
       lbl.style.fontWeight = "800";
-      lbl.textContent = `${sp.name} → ${target.targetName}`;
+      lbl.textContent = `${sp.name} → ${targetSeen ? target.targetName : "?"}`;
       btn.append(lbl);
 
       const sub = document.createElement("div");
