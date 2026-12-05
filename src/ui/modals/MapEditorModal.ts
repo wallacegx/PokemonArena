@@ -466,6 +466,7 @@ export function openMapEditorModal(
     let encKind: "random" | "fixed" = "random";
     let encIsBoss = false;
     let encMoveSlug = "";
+    let editingEncounterIdx: number | null = null;
 
     const arenaCanvas = document.createElement("canvas");
     arenaCanvas.width = GRID_W * TILE;
@@ -1164,6 +1165,7 @@ export function openMapEditorModal(
       workingWalls = new Set(diff.walls.map((w) => `${w.x},${w.y}`));
       workingObstacles = new Set((diff.obstacles ?? []).map((o) => `${o.x},${o.y}`));
       workingSpawns = diff.presetEnemies.map((e) => ({ ...e }));
+      editingEncounterIdx = null;
       workingEncounters = diff.encounters.map((e) => ({ ...e }));
       selectedSpawnIdx = workingSpawns.length > 0 ? 0 : -1;
       undoStack.length = 0;
@@ -1768,13 +1770,37 @@ export function openMapEditorModal(
         eBossChk.checked = encIsBoss;
         eBossLbl.append(eBossChk, "Boss");
 
+        if (editingEncounterIdx !== null && editingEncounterIdx >= workingEncounters.length) {
+          editingEncounterIdx = null;
+        }
+        const isEditingEnc = editingEncounterIdx !== null;
+
+        const btnGroup = document.createElement("div");
+        btnGroup.style.display = "flex";
+        btnGroup.style.gap = "5px";
+        btnGroup.style.alignItems = "center";
+
+        if (isEditingEnc) {
+          const cancelEditBtn = document.createElement("button");
+          cancelEditBtn.className = "btn btn-secondary";
+          cancelEditBtn.style.padding = "5px 8px";
+          cancelEditBtn.style.fontSize = "11.5px";
+          cancelEditBtn.textContent = "Cancelar";
+          cancelEditBtn.addEventListener("click", () => {
+            editingEncounterIdx = null;
+            renderRightInspector();
+          });
+          btnGroup.append(cancelEditBtn);
+        }
+
         const addEncBtn = document.createElement("button");
         addEncBtn.className = "btn btn-primary";
         addEncBtn.style.padding = "5px 12px";
         addEncBtn.style.fontSize = "12px";
-        addEncBtn.textContent = "+ Adicionar Encontro";
+        addEncBtn.textContent = isEditingEnc ? "💾 Salvar Edição" : "+ Adicionar Encontro";
+        btnGroup.append(addEncBtn);
 
-        bottomFormRow.append(eBossLbl, addEncBtn);
+        bottomFormRow.append(eBossLbl, btnGroup);
         formBox.append(encPicker.element, eMoveSelect, numRow, bottomFormRow);
 
         const onEncLvlChange = () => {
@@ -1793,7 +1819,7 @@ export function openMapEditorModal(
           encIsBoss = eBossChk.checked;
           encMoveSlug = eMoveSelect.value;
 
-          workingEncounters.push({
+          const entry = {
             dexId: encDexId,
             lvlMin: encLvlMin,
             lvlMax: encLvlMax,
@@ -1801,7 +1827,13 @@ export function openMapEditorModal(
             isBoss: encIsBoss,
             kind: encKind,
             ...(encMoveSlug ? { moveSlug: encMoveSlug } : {}),
-          });
+          };
+          if (editingEncounterIdx !== null && editingEncounterIdx < workingEncounters.length) {
+            workingEncounters[editingEncounterIdx] = entry;
+            editingEncounterIdx = null;
+          } else {
+            workingEncounters.push(entry);
+          }
           drawArenaCanvas();
           renderRightInspector();
         });
@@ -1821,13 +1853,18 @@ export function openMapEditorModal(
             enc.kind === "random" && !enc.isBoss && randTotal > 0
               ? (enc.chance / randTotal) * 100
               : 100;
+          const isRowEditing = editingEncounterIdx === idx;
           const row = document.createElement("div");
           row.className = "sub-panel";
           row.style.display = "flex";
           row.style.justifyContent = "space-between";
           row.style.alignItems = "center";
+          row.style.gap = "6px";
           row.style.padding = "6px 8px";
-          row.style.borderColor = getRarityColor(pct);
+          row.style.borderColor = isRowEditing ? "#38bdf8" : getRarityColor(pct);
+          if (isRowEditing) {
+            row.style.background = "rgba(56, 189, 248, 0.12)";
+          }
           row.style.fontSize = "12px";
 
           const mvText = enc.moveSlug
@@ -1836,6 +1873,30 @@ export function openMapEditorModal(
           const info = document.createElement("div");
           info.innerHTML = `<div><strong>#${String(enc.dexId).padStart(3, "0")} ${sp?.name ?? "?"}</strong> ${enc.isBoss ? "[BOSS]" : enc.kind === "fixed" ? "[FIXO]" : `${pct.toFixed(1)}%`}</div><div style="font-size:11px;color:#9aa7c2">Lv.${enc.lvlMin}–${enc.lvlMax} • Peso: ${enc.chance}${mvText}</div>`;
 
+          const rowBtns = document.createElement("div");
+          rowBtns.style.display = "flex";
+          rowBtns.style.gap = "4px";
+          rowBtns.style.flexShrink = "0";
+
+          const editBtn = document.createElement("button");
+          editBtn.className = "btn btn-secondary";
+          editBtn.style.padding = "3px 8px";
+          editBtn.style.fontSize = "11px";
+          editBtn.title = "Editar encontro";
+          editBtn.textContent = "✏️";
+          editBtn.addEventListener("click", () => {
+            encDexId = enc.dexId;
+            encLvlMin = enc.lvlMin;
+            encLvlMax = enc.lvlMax;
+            encChance = enc.chance;
+            encKind = enc.kind;
+            encIsBoss = enc.isBoss;
+            encMoveSlug = enc.moveSlug ?? "";
+            encSearch = "";
+            editingEncounterIdx = idx;
+            renderRightInspector();
+          });
+
           const rem = document.createElement("button");
           rem.className = "btn btn-secondary";
           rem.style.padding = "3px 8px";
@@ -1843,11 +1904,17 @@ export function openMapEditorModal(
           rem.textContent = "X";
           rem.addEventListener("click", () => {
             workingEncounters.splice(idx, 1);
+            if (editingEncounterIdx === idx) {
+              editingEncounterIdx = null;
+            } else if (editingEncounterIdx !== null && editingEncounterIdx > idx) {
+              editingEncounterIdx -= 1;
+            }
             drawArenaCanvas();
             renderRightInspector();
           });
 
-          row.append(info, rem);
+          rowBtns.append(editBtn, rem);
+          row.append(info, rowBtns);
           listWrap.append(row);
         });
 
@@ -3195,7 +3262,8 @@ export function openMapEditorModal(
             workingSpawns = d.presetEnemies;
           }
           if (Array.isArray(d.encounters)) {
-            workingEncounters = d.encounters;
+            editingEncounterIdx = null;
+      workingEncounters = d.encounters;
           }
           genSelect.value = String(workingGen);
           modeSelect.value = workingIsGym ? "gym" : workingIsTrainerBattle ? "trainer" : "wild";
