@@ -187,8 +187,11 @@ export function openHeldItemsModal(onChanged?: () => void): void {
     const grid = document.createElement("div");
     grid.style.display = "grid";
     grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(215px, 1fr))";
+    grid.style.alignContent = "start";
     grid.style.gap = "8px";
-    grid.style.maxHeight = "340px";
+    grid.style.padding = "4px";
+    grid.style.flex = "1";
+    grid.style.minHeight = "0";
     grid.style.overflowY = "auto";
 
     const render = () => {
@@ -472,6 +475,7 @@ export function openHeldItemsModal(onChanged?: () => void): void {
         fGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(215px, 1fr))";
         fGrid.style.alignContent = "start";
         fGrid.style.gap = "8px";
+        fGrid.style.padding = "4px";
         fGrid.style.flex = "1";
         fGrid.style.minHeight = "0";
         fGrid.style.overflowY = "auto";
