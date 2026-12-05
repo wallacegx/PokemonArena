@@ -76,10 +76,62 @@ export function formatMoveEffectSummary(
   moveSlug?: string
 ): string {
   const parts: string[] = [];
-  if (moveSlug === "solar_beam" || moveSlug === "solar_blade") {
-    parts.push("No Sol: -50% CD • Chuva/Areia/Granizo: -33% dano");
-  } else if (moveSlug === "electro_shot") {
-    parts.push("Na Chuva: -50% CD");
+  if (moveSlug) {
+    const specialHints: Record<string, string> = {
+      solar_beam: "Sol: -50% CD • Chuva/Areia/Gelo: -33% dano",
+      solar_blade: "Sol: -50% CD • Chuva/Areia/Gelo: -33% dano",
+      electro_shot: "Chuva: -50% CD",
+      super_fang: "50% HP atual (25% Boss)",
+      self_destruct: "50% HP alvo • -99% HP próprio",
+      explosion: "50% HP alvo • -99% HP próprio",
+      sonic_boom: "Dano 10% HP máx. (5% Boss)",
+      dragon_rage: "Dano = HP perdido",
+      seismic_toss: "Dano = Nível",
+      night_shade: "Dano = Nível",
+      psywave: "Dano 0.5x–1.5x Nível",
+      endeavor: "Iguala HP ao seu",
+      final_gambit: "Dano = HP atual (fica c/ 1)",
+      magnitude: "Pow 10–150 aleatório",
+      low_kick: "Pow por peso (20–120)",
+      grass_knot: "Pow por peso (20–120)",
+      heavy_slam: "Pow por peso (40–120)",
+      heat_crash: "Pow por peso (40–120)",
+      eruption: "Mais dano c/ HP cheio",
+      water_spout: "Mais dano c/ HP cheio",
+      flail: "Mais dano c/ HP baixo",
+      reversal: "Mais dano c/ HP baixo",
+      crush_grip: "Mais dano c/ HP alvo alto",
+      wring_out: "Mais dano c/ HP alvo alto",
+      foul_play: "Usa ATK do alvo",
+      guillotine: "Chance OHKO (20% Boss)",
+      horn_drill: "Chance OHKO (20% Boss)",
+      fissure: "Chance OHKO (20% Boss)",
+      sheer_cold: "Chance OHKO (20% Boss; não afeta Ice)",
+      wrap: "Prende 4.5s (DoT)",
+      bind: "Prende 4.5s (DoT)",
+      fire_spin: "Prende 4.5s (DoT)",
+      whirlpool: "Prende 4.5s (DoT)",
+      sand_tomb: "Prende 4.5s (DoT)",
+      clamp: "Prende 4.5s (DoT)",
+      magma_storm: "Prende 4.5s (DoT)",
+      infestation: "Prende 4.5s (DoT)",
+      fly: "Invulnerável antes do hit",
+      bounce: "Invulnerável antes do hit",
+      dig: "Invulnerável antes do hit",
+      dive: "Invulnerável antes do hit",
+      phantom_force: "Invulnerável • Fura Protect",
+      shadow_force: "Invulnerável • Fura Protect",
+      feint: "Fura Protect",
+      hyperspace_hole: "Fura Protect",
+      hyperspace_fury: "Fura Protect",
+      future_sight: "Cai após 2.5s",
+      doom_desire: "Cai após 2.5s",
+    };
+    const hint = specialHints[moveSlug];
+    if (hint) parts.push(hint);
+    if (moveSlug === "blaze_kick" && !eff?.highCrit) {
+      parts.push("Crítico alto");
+    }
   }
   if (!eff) return parts.join(" • ");
 

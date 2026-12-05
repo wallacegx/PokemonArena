@@ -404,8 +404,8 @@ export function openPokedexModal(initialDexId?: number): void {
                 ${classText}
               </div>
               <div style="display:flex;justify-content:space-between;gap:8px">
-                <span style="color:#9aa7c2">Catch Rate / BST</span>
-                <span>CR <strong>${eggMeta.captureRate}</strong> • BST <strong>${eggMeta.bst}</strong></span>
+                <span style="color:#9aa7c2">Catch Rate / BST / Peso</span>
+                <span>CR <strong>${eggMeta.captureRate}</strong> • BST <strong>${eggMeta.bst}</strong> • <strong>${gameDb.getPokemon(selectedDex)?.weight_kg ?? 50} kg</strong></span>
               </div>
               <div style="display:flex;justify-content:space-between;gap:8px">
                 <span style="color:#9aa7c2">Tier de Drop</span>

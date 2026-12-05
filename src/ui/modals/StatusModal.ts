@@ -365,7 +365,7 @@ export function openStatusModal(
     effLvl !== instance.currentLevel
       ? `Lv.${instance.currentLevel} (Ef.${effLvl})`
       : `Lv.${instance.currentLevel}`;
-  metaLine.innerHTML = `${lvlTxt} • <span style="color:#f5c221">${instance.nature}</span> • IV <strong style="color:${getIvColorHex(perf)}">${perf.toFixed(0)}%</strong>`;
+  metaLine.innerHTML = `${lvlTxt} • <span style="color:#f5c221">${instance.nature}</span> • IV <strong style="color:${getIvColorHex(perf)}">${perf.toFixed(0)}%</strong> • <span style="color:#9aa7c2">${species.weight_kg ?? 50} kg</span>`;
 
   const xpTrack = document.createElement("div");
   xpTrack.className = "progress-track status-top-xp-track";

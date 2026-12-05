@@ -2087,7 +2087,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
         }
 
         if (!this.estaDerrotado && (move.slug === "self_destruct" || move.slug === "explosion")) {
-          const selfCut = Math.max(1, Math.floor(this.currentHp / 2));
+          const selfCut = Math.max(1, Math.floor(this.currentHp * 0.99));
           this.dealDirectDamage(selfCut, ctx, {
             labelPrefix: "-",
             color: "#fb923c",
@@ -2692,7 +2692,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     }
 
     if (!this.estaDerrotado && (move.slug === "self_destruct" || move.slug === "explosion")) {
-      const selfCut = Math.max(1, Math.floor(this.currentHp / 2));
+      const selfCut = Math.max(1, Math.floor(this.currentHp * 0.99));
       this.dealDirectDamage(selfCut, ctx, {
         labelPrefix: "-",
         color: "#fb923c",

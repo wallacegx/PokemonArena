@@ -254,7 +254,7 @@ export function calculateDamage(
     ) {
       fixedDmg = Math.max(1, Math.floor((defender.currentHp ?? 1) / (defender.isBoss ? 4 : 2)));
     } else if (move.slug === "sonic_boom") {
-      fixedDmg = Math.max(1, Math.floor((defender.maxHp ?? 4) / (defender.isBoss ? 8 : 4)));
+      fixedDmg = Math.max(1, Math.floor((defender.maxHp ?? 10) * (defender.isBoss ? 0.05 : 0.1)));
     } else if (move.slug === "dragon_rage") {
       const missingHp = Math.max(1, Math.round((attacker.maxHp ?? 1) - (attacker.currentHp ?? 1)));
       fixedDmg = defender.isBoss
