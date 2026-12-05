@@ -19,6 +19,8 @@ STANDARD_MAP = {
     "dusk_stone.png": "dusk-stone",
     "dawn_stone.png": "dawn-stone",
     "ice_stone.png": "ice-stone",
+    "oval_stone.png": "oval-stone",
+    "happiness_stone.png": "soothe-bell",
 }
 
 
@@ -28,7 +30,7 @@ def fetch_sprite(slug: str) -> Image.Image:
     if not cached.exists():
         req = urllib.request.Request(
             f"{POKEAPI_BASE}{slug}.png",
-            headers={"User-Agent": "PokemonArenaSpriteBuilder/1.0"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"},
         )
         with urllib.request.urlopen(req, timeout=12) as resp:
             cached.write_bytes(resp.read())

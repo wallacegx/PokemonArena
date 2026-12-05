@@ -157,6 +157,26 @@ export const ITEMS_CATALOG: Record<string, ItemDef> = {
     shortLabel: "TC",
     icon: "./assets/items/linkingcord.png",
   },
+  HappinessStone: {
+    id: "HappinessStone",
+    name: "Happiness Stone",
+    description: "Pedra da Amizade para evoluções por felicidade (Eevee vira Espeon de dia 06h–18h e Umbreon à noite).",
+    category: "STONE",
+    price: 1500,
+    color: "#f472b6",
+    shortLabel: "HS",
+    icon: "./assets/items/happiness_stone.png",
+  },
+  OvalStone: {
+    id: "OvalStone",
+    name: "Oval Stone",
+    description: "Pedra oval especial para evoluir Happiny em Chansey.",
+    category: "STONE",
+    price: 1500,
+    color: "#e2e8f0",
+    shortLabel: "OS",
+    icon: "./assets/items/oval_stone.png",
+  },
 };
 
 export const SHOP_ITEM_IDS = [

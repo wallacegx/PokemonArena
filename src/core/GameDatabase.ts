@@ -514,6 +514,32 @@ export class GameDatabase {
     this.buildEvolutionItemDrops();
   }
 
+  private resolvePromotionEvoItem(
+    fromDex: number,
+    toDex: number,
+    details: Array<Record<string, unknown>>
+  ): { itemId: string; label: string } | null {
+    if (fromDex === 440 && toDex === 113) {
+      return { itemId: "OvalStone", label: "Oval Stone" };
+    }
+    if (
+      (fromDex === 133 && (toDex === 196 || toDex === 197)) ||
+      (fromDex === 447 && toDex === 448)
+    ) {
+      return { itemId: "HappinessStone", label: "Happiness Stone" };
+    }
+    for (const det of details) {
+      const itemNum = typeof det.ItemNum === "string" ? det.ItemNum : "";
+      const mapped = PMDO_ITEM_MAP[itemNum];
+      if (mapped) return mapped;
+    }
+    const hasFriendship = details.some((d) => String(d.$type ?? "").includes("EvoFriendship"));
+    if (hasFriendship && !details.some((x) => x.ItemNum)) {
+      return { itemId: "HappinessStone", label: "Happiness Stone (Amizade)" };
+    }
+    return null;
+  }
+
   private buildEvolutionItemDrops(): void {
     const addEvoItem = (targetDex: number, itemId: string) => {
       if (targetDex > MAX_DEX_ID) return;
@@ -526,7 +552,8 @@ export class GameDatabase {
 
     for (const mon of this.pokemonByDex.values()) {
       for (const promo of mon.promotions ?? []) {
-        const hasNonBaseReqForm = (promo.details ?? []).some(
+        const details = promo.details ?? [];
+        const hasNonBaseReqForm = details.some(
           (det) => Array.isArray(det.ReqForms) && !det.ReqForms.includes(0)
         );
         if (hasNonBaseReqForm) continue;
@@ -534,12 +561,9 @@ export class GameDatabase {
         const target = this.pokemonBySlug.get(promo.result);
         if (!target || target.dex_id > MAX_DEX_ID) continue;
 
-        for (const det of promo.details ?? []) {
-          const itemNum = typeof det.ItemNum === "string" ? det.ItemNum : "";
-          const mapped = PMDO_ITEM_MAP[itemNum];
-          if (mapped) {
-            addEvoItem(target.dex_id, mapped.itemId);
-          }
+        const resolved = this.resolvePromotionEvoItem(mon.dex_id, target.dex_id, details);
+        if (resolved) {
+          addEvoItem(target.dex_id, resolved.itemId);
         }
       }
     }
@@ -672,22 +696,25 @@ export class GameDatabase {
     dexId: number,
     itemId: string
   ): { targetDexId: number; targetName: string } | null {
+    if (dexId === 133 && itemId === "HappinessStone") {
+      const hour = new Date().getHours();
+      const targetDex = hour >= 6 && hour < 18 ? 196 : 197; // Espeon (dia) / Umbreon (noite)
+      const sp = this.pokemonByDex.get(targetDex);
+      if (sp) return { targetDexId: sp.dex_id, targetName: sp.name };
+    }
     const mon = this.pokemonByDex.get(dexId);
     if (mon?.promotions) {
       for (const promo of mon.promotions) {
+        const details = promo.details ?? [];
+        const hasNonBaseReqForm = details.some(
+          (det) => Array.isArray(det.ReqForms) && !det.ReqForms.includes(0)
+        );
+        if (hasNonBaseReqForm) continue;
         const target = this.pokemonBySlug.get(promo.result);
         if (!target || target.dex_id > MAX_DEX_ID) continue;
-        for (const det of promo.details) {
-          const itemNum = typeof det.ItemNum === "string" ? det.ItemNum : "";
-          const mapped = PMDO_ITEM_MAP[itemNum];
-          if (mapped && mapped.itemId === itemId) {
-            return { targetDexId: target.dex_id, targetName: target.name };
-          }
-          // Friendship evolutions in PMDO can also use Dawn/Sun/Moon stones when no ribbon is held
-          const typeStr = typeof det.$type === "string" ? det.$type : "";
-          if (typeStr.includes("EvoFriendship") && itemId === "DawnStone" && !promo.details.some((x) => x.ItemNum)) {
-            return { targetDexId: target.dex_id, targetName: target.name };
-          }
+        const resolved = this.resolvePromotionEvoItem(mon.dex_id, target.dex_id, details);
+        if (resolved && resolved.itemId === itemId) {
+          return { targetDexId: target.dex_id, targetName: target.name };
         }
       }
     }
@@ -708,10 +735,15 @@ export class GameDatabase {
     const mon = this.pokemonByDex.get(dexId);
     if (mon?.promotions) {
       for (const promo of mon.promotions) {
+        const details = promo.details ?? [];
+        const hasNonBaseReqForm = details.some(
+          (det) => Array.isArray(det.ReqForms) && !det.ReqForms.includes(0)
+        );
+        if (hasNonBaseReqForm) continue;
         const target = this.pokemonBySlug.get(promo.result);
         if (!target || target.dex_id > MAX_DEX_ID || seen.has(target.dex_id)) continue;
 
-        const lvlDet = promo.details.find((d) => typeof d.Level === "number");
+        const lvlDet = details.find((d) => typeof d.Level === "number");
         if (lvlDet && typeof lvlDet.Level === "number") {
           seen.add(target.dex_id);
           out.push({
@@ -723,27 +755,20 @@ export class GameDatabase {
           continue;
         }
 
-        const itemDet = promo.details.find((d) => typeof d.ItemNum === "string" && PMDO_ITEM_MAP[d.ItemNum]);
-        if (itemDet && typeof itemDet.ItemNum === "string") {
-          const mapped = PMDO_ITEM_MAP[itemDet.ItemNum];
+        const resolved = this.resolvePromotionEvoItem(mon.dex_id, target.dex_id, details);
+        if (resolved) {
           seen.add(target.dex_id);
+          let methodLabel = resolved.label;
+          if (mon.dex_id === 133 && target.dex_id === 196) {
+            methodLabel = "Happiness Stone (Dia 06h–18h)";
+          } else if (mon.dex_id === 133 && target.dex_id === 197) {
+            methodLabel = "Happiness Stone (Noite 18h–06h)";
+          }
           out.push({
             targetDexId: target.dex_id,
             targetName: target.name,
-            method: mapped.label,
-            itemId: mapped.itemId,
-          });
-          continue;
-        }
-
-        const friendDet = promo.details.find((d) => String(d.$type ?? "").includes("EvoFriendship"));
-        if (friendDet) {
-          seen.add(target.dex_id);
-          out.push({
-            targetDexId: target.dex_id,
-            targetName: target.name,
-            method: "Dawn Stone (Amizade)",
-            itemId: "DawnStone",
+            method: methodLabel,
+            itemId: resolved.itemId,
           });
         }
       }
