@@ -44,7 +44,19 @@ export function openInventoryModal(
     let catFilter: InvCategoryFilter = "all";
     let genFilter: number | "all" = "all";
     let selectedItemId: string | null = null;
-    let lastHatched: { pokemon: PokemonInstance; eggName: string } | null = null;
+    let lastHatched: {
+      pokemon: PokemonInstance;
+      eggName: string;
+      poolDexIds: number[];
+      animate: boolean;
+    } | null = null;
+    let rouletteTimer: number | null = null;
+    const clearRouletteTimer = () => {
+      if (rouletteTimer !== null) {
+        window.clearTimeout(rouletteTimer);
+        rouletteTimer = null;
+      }
+    };
 
     const tabStrip = document.createElement("div");
     tabStrip.className = "tab-strip";
@@ -221,42 +233,118 @@ export function openInventoryModal(
         const details = document.createElement("div");
         details.className = "sub-panel inv-details-panel";
 
+        clearRouletteTimer();
         if (lastHatched) {
-          const { pokemon: hMon, eggName } = lastHatched;
-          const sp = hMon.getSpecies(gameDb);
-          const hPct = hMon.getIvPerfectionPercentage();
+          const hatchedState = lastHatched;
+          const { pokemon: hMon, eggName, poolDexIds, animate } = hatchedState;
+          if (animate) {
+            const rBox = document.createElement("div");
+            rBox.className = "sub-panel inv-roulette-box";
 
-          const hatchBanner = document.createElement("div");
-          hatchBanner.className = "sub-panel";
-          hatchBanner.style.borderColor = "#2ebf6b";
-          hatchBanner.style.background = "rgba(46, 191, 107, 0.14)";
-          hatchBanner.style.display = "flex";
-          hatchBanner.style.alignItems = "center";
-          hatchBanner.style.gap = "10px";
-          hatchBanner.style.padding = "8px";
+            const rHead = document.createElement("div");
+            rHead.className = "inv-roulette-head";
+            rHead.innerHTML = `<span>🥚 Chocando ${eggName}...</span>`;
 
-          hatchBanner.append(createPmdPortrait(hMon.dexId, hMon.isShiny, 48, { trimPadding: true, maxUpscale: 2.2 }));
-          const hInfo = document.createElement("div");
-          hInfo.style.flex = "1";
-          hInfo.style.minWidth = "0";
-          hInfo.innerHTML = `
-            <div style="font-size:11px;color:#6ef5a4;font-weight:800">🐣 Chocou de ${eggName}!</div>
-            <div style="font-size:13.5px;color:#fff;font-weight:800">${hMon.isShiny ? "★ " : ""}${sp.name} Lv.${hMon.currentLevel}</div>
-            <div style="font-size:11px;color:#cbd5e1">${hMon.nature} • IV <span style="color:${getIvColorHex(hPct)}">${hPct.toFixed(1)}%</span></div>
-          `;
+            const skipBtn = document.createElement("button");
+            skipBtn.type = "button";
+            skipBtn.className = "btn btn-secondary";
+            skipBtn.style.padding = "2px 8px";
+            skipBtn.style.fontSize = "11px";
+            skipBtn.textContent = "⚡ Pular";
+            rHead.append(skipBtn);
 
-          const viewBtn = document.createElement("button");
-          viewBtn.type = "button";
-          viewBtn.className = "btn btn-card";
-          viewBtn.style.padding = "4px 8px";
-          viewBtn.style.fontSize = "11px";
-          viewBtn.textContent = "📊 Status";
-          viewBtn.addEventListener("click", () => {
-            openStatusModal(hMon, true, false, onRosterChanged, "ivs");
-          });
+            const viewport = document.createElement("div");
+            viewport.className = "inv-roulette-viewport";
+            viewport.title = "Clique para pular animação";
 
-          hatchBanner.append(hInfo, viewBtn);
-          details.append(hatchBanner);
+            const pointer = document.createElement("div");
+            pointer.className = "inv-roulette-pointer";
+
+            const track = document.createElement("div");
+            track.className = "inv-roulette-track";
+
+            const TOTAL_SLOTS = 28;
+            const WINNER_IDX = 23;
+            const SLOT_STEP = 54; // 48px width + 6px gap
+            const pool = poolDexIds.length > 0 ? poolDexIds : [hMon.dexId];
+
+            for (let i = 0; i < TOTAL_SLOTS; i++) {
+              const isWin = i === WINNER_IDX;
+              const slotDex = isWin ? hMon.dexId : pool[Math.floor(Math.random() * pool.length)];
+              const slot = document.createElement("div");
+              slot.className = `inv-roulette-slot${isWin ? " is-winner" : ""}`;
+              slot.append(
+                createPmdPortrait(slotDex, isWin ? hMon.isShiny : false, 36, {
+                  trimPadding: true,
+                  maxUpscale: 2.0,
+                })
+              );
+              track.append(slot);
+            }
+
+            viewport.append(pointer, track);
+            rBox.append(rHead, viewport);
+            details.append(rBox);
+
+            const finishRoulette = () => {
+              clearRouletteTimer();
+              if (lastHatched === hatchedState && hatchedState.animate) {
+                hatchedState.animate = false;
+                render();
+              }
+            };
+
+            skipBtn.addEventListener("click", finishRoulette);
+            viewport.addEventListener("click", finishRoulette);
+
+            requestAnimationFrame(() => {
+              if (!viewport.isConnected) return;
+              const vpW = viewport.clientWidth || 260;
+              const winnerCenter = WINNER_IDX * SLOT_STEP + 24;
+              const jitter = Math.round((Math.random() - 0.5) * 14);
+              const finalOffset = -(winnerCenter - vpW / 2 + jitter);
+              track.style.transform = "translateX(0px)";
+              void track.offsetWidth;
+              track.style.transition = "transform 1.65s cubic-bezier(0.12, 0.86, 0.22, 1)";
+              track.style.transform = `translateX(${finalOffset}px)`;
+              rouletteTimer = window.setTimeout(finishRoulette, 1750);
+            });
+          } else {
+            const sp = hMon.getSpecies(gameDb);
+            const hPct = hMon.getIvPerfectionPercentage();
+
+            const hatchBanner = document.createElement("div");
+            hatchBanner.className = "sub-panel";
+            hatchBanner.style.borderColor = "#2ebf6b";
+            hatchBanner.style.background = "rgba(46, 191, 107, 0.14)";
+            hatchBanner.style.display = "flex";
+            hatchBanner.style.alignItems = "center";
+            hatchBanner.style.gap = "10px";
+            hatchBanner.style.padding = "8px";
+
+            hatchBanner.append(createPmdPortrait(hMon.dexId, hMon.isShiny, 48, { trimPadding: true, maxUpscale: 2.2 }));
+            const hInfo = document.createElement("div");
+            hInfo.style.flex = "1";
+            hInfo.style.minWidth = "0";
+            hInfo.innerHTML = `
+              <div style="font-size:11px;color:#6ef5a4;font-weight:800">🐣 Chocou de ${eggName}!</div>
+              <div style="font-size:13.5px;color:#fff;font-weight:800">${hMon.isShiny ? "★ " : ""}${sp.name} Lv.${hMon.currentLevel}</div>
+              <div style="font-size:11px;color:#cbd5e1">${hMon.nature} • IV <span style="color:${getIvColorHex(hPct)}">${hPct.toFixed(1)}%</span></div>
+            `;
+
+            const viewBtn = document.createElement("button");
+            viewBtn.type = "button";
+            viewBtn.className = "btn btn-card";
+            viewBtn.style.padding = "4px 8px";
+            viewBtn.style.fontSize = "11px";
+            viewBtn.textContent = "📊 Status";
+            viewBtn.addEventListener("click", () => {
+              openStatusModal(hMon, true, false, onRosterChanged, "ivs");
+            });
+
+            hatchBanner.append(hInfo, viewBtn);
+            details.append(hatchBanner);
+          }
         }
 
         const selDef = selectedItemId ? ITEMS_CATALOG[selectedItemId] : undefined;
@@ -358,7 +446,7 @@ export function openInventoryModal(
             hatchBtn.addEventListener("click", () => {
               const res = eggSystem.hatchEgg(eggDef.id);
               if (!res) return;
-              lastHatched = { pokemon: res.pokemon, eggName: eggDef.name };
+              lastHatched = { pokemon: res.pokemon, eggName: eggDef.name, poolDexIds: [...eggDef.hatchPoolDexIds], animate: true };
               onRosterChanged();
               if (playerData.getItemQty(eggDef.id) <= 0) {
                 selectedItemId = null;
