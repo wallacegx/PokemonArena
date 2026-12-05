@@ -470,8 +470,10 @@ export function openHeldItemsModal(onChanged?: () => void): void {
         const fGrid = document.createElement("div");
         fGrid.style.display = "grid";
         fGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(215px, 1fr))";
+        fGrid.style.alignContent = "start";
         fGrid.style.gap = "8px";
-        fGrid.style.maxHeight = "340px";
+        fGrid.style.flex = "1";
+        fGrid.style.minHeight = "0";
         fGrid.style.overflowY = "auto";
 
         const renderForge = () => {
