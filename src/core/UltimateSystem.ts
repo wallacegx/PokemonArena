@@ -12,6 +12,11 @@ export type UltimateKind =
   | "buff_team"
   | "protect"
   | "counter"
+  | "taunt_aura"
+  | "destiny_bond"
+  | "pain_split"
+  | "haze"
+  | "perish_song"
   | "status_enemy";
 
 export type UltimateTargetMode =
@@ -60,6 +65,11 @@ export interface UltimateSpec {
   protectSec?: number;
   counterSec?: number;
   counterMult?: number;
+  tauntSec?: number;
+  destinyBondSec?: number;
+  perishSec?: number;
+  regenSec?: number;
+  regenPct?: number;
 }
 
 interface StatusTemplate {
@@ -83,6 +93,11 @@ interface StatusTemplate {
   protectSec?: number;
   counterSec?: number;
   counterMult?: number;
+  tauntSec?: number;
+  destinyBondSec?: number;
+  perishSec?: number;
+  regenSec?: number;
+  regenPct?: number;
   description: string;
 }
 
@@ -519,6 +534,103 @@ const STATUS_ULTIMATE_TEMPLATES: Record<string, StatusTemplate> = {
     counterMult: 2.0,
     description: "Postura de contra-ataque por 3.5s: fica imóvel e devolve 2x o dano direto recebido ao atacante.",
   },
+  aqua_ring: {
+    kind: "heal_self",
+    manaCost: 90,
+    vfxScale: 1.35,
+    extraRadius: 0,
+    healPct: 0.2,
+    regenSec: 12,
+    regenPct: 0.045,
+    description: "Anel de água: cura 20% na hora e regenera 4.5% do HP máx. a cada 1.5s por 12s.",
+  },
+  hone_claws: {
+    kind: "buff_self",
+    manaCost: 90,
+    vfxScale: 1.35,
+    extraRadius: 0,
+    selfStats: { atk: 1, acc: 1 },
+    description: "Afia as garras: ganha ATK +1 e ACC +1 (+6% Crítico).",
+  },
+  focus_energy: {
+    kind: "buff_self",
+    manaCost: 85,
+    vfxScale: 1.35,
+    extraRadius: 0,
+    selfStats: { acc: 3 },
+    description: "Concentração letal: ganha ACC +3 (+18% Crítico).",
+  },
+  yawn: {
+    kind: "status_enemy",
+    manaCost: 95,
+    vfxScale: 1.35,
+    extraRadius: 0,
+    targetMode: "nearest",
+    enemyStatus: "SLEEP",
+    description: "Bocejo sonolento: coloca o alvo para dormir (SLEEP).",
+  },
+  rage_powder: {
+    kind: "taunt_aura",
+    manaCost: 90,
+    vfxScale: 1.45,
+    extraRadius: 0,
+    auraRadius: 4,
+    tauntSec: 3.5,
+    selfStats: { def: 1 },
+    description: "Pó provocador (4 tiles): ganha DEF +1 e força inimigos próximos a focarem em você por 3.5s.",
+  },
+  follow_me: {
+    kind: "taunt_aura",
+    manaCost: 90,
+    vfxScale: 1.45,
+    extraRadius: 0,
+    auraRadius: 4,
+    tauntSec: 3.5,
+    selfStats: { def: 1, spd: 1 },
+    description: "Chama atenção (4 tiles): ganha DEF +1, SpD +1 e força inimigos a focarem em você por 3.5s.",
+  },
+  taunt: {
+    kind: "taunt_aura",
+    manaCost: 85,
+    vfxScale: 1.35,
+    extraRadius: 0,
+    auraRadius: 3,
+    tauntSec: 3.5,
+    enemyStats: { def: -1 },
+    description: "Provoca inimigos em até 3 tiles: reduz DEF -1 e força foco em você por 3.5s.",
+  },
+  haze: {
+    kind: "haze",
+    manaCost: 85,
+    vfxScale: 1.5,
+    extraRadius: 0,
+    description: "Névoa purificadora: reseta todos os buffs e debuffs de estágio de toda a arena.",
+  },
+  pain_split: {
+    kind: "pain_split",
+    manaCost: 100,
+    vfxScale: 1.4,
+    extraRadius: 0,
+    targetMode: "highest_hp",
+    description: "Iguala o HP atual com o inimigo de maior HP (máx. 20% do HP máx. em Boss).",
+  },
+  destiny_bond: {
+    kind: "destiny_bond",
+    manaCost: 100,
+    vfxScale: 1.4,
+    extraRadius: 0,
+    destinyBondSec: 5.0,
+    description: "Vínculo do destino por 5s: se cair, derruba o atacante junto (20% HP máx. em Boss).",
+  },
+  perish_song: {
+    kind: "perish_song",
+    manaCost: 110,
+    vfxScale: 1.5,
+    extraRadius: 0,
+    auraRadius: 4,
+    perishSec: 4.5,
+    description: "Canto fatal (4 tiles): após 4.5s, inimigos marcados perdem 45% do HP máx. (20% em Boss).",
+  },
   detect: {
     kind: "protect",
     manaCost: 80,
@@ -798,7 +910,7 @@ const CURATED_SPECIES_ULTIMATES: Record<
   128: { slug: "body_slam", manaCost: 110 },
   129: { slug: "splash" },
   130: { slug: "dragon_dance" },
-  131: { slug: "hail" },
+  131: { slug: "perish_song", manaCost: 110 },
   132: { slug: "transform" },
   134: { slug: "wish" },
   135: { slug: "discharge", manaCost: 100 },
@@ -1087,6 +1199,29 @@ const CURATED_SPECIES_ULTIMATES: Record<
   558: { slug: "withdraw" },
   629: { slug: "roost" },
   630: { slug: "roost" },
+
+  66: { slug: "bulk_up" },
+  67: { slug: "bulk_up" },
+  104: { slug: "focus_energy" },
+  105: { slug: "focus_energy" },
+  161: { slug: "follow_me" },
+  198: { slug: "haze" },
+  215: { slug: "hone_claws" },
+  222: { slug: "aqua_ring" },
+  316: { slug: "yawn" },
+  317: { slug: "yawn" },
+  318: { slug: "taunt" },
+  319: { slug: "taunt" },
+  363: { slug: "hail" },
+  364: { slug: "hail" },
+  365: { slug: "hail" },
+  430: { slug: "haze" },
+  461: { slug: "hone_claws" },
+  478: { slug: "destiny_bond" },
+  590: { slug: "rage_powder" },
+  591: { slug: "rage_powder" },
+  607: { slug: "pain_split" },
+  608: { slug: "pain_split" },
 };
 
 const ultimateCache = new Map<number, UltimateSpec>();
@@ -1532,6 +1667,11 @@ function buildStatusUltimateSpec(
     protectSec: tpl.protectSec,
     counterSec: tpl.counterSec,
     counterMult: tpl.counterMult,
+    tauntSec: tpl.tauntSec,
+    destinyBondSec: tpl.destinyBondSec,
+    perishSec: tpl.perishSec,
+    regenSec: tpl.regenSec,
+    regenPct: tpl.regenPct,
     description,
   };
 }

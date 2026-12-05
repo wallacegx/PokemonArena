@@ -298,6 +298,14 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   private protectUntilSec = -1;
   private counterUntilSec = -1;
   private counterMult = 2.0;
+  private forcedTargetUnit: ArenaUnit | null = null;
+  private forcedTargetUntilSec = -1;
+  private destinyBondUntilSec = -1;
+  private perishRemainingSec = 0;
+  private perishBy: ArenaUnit | null = null;
+  private aquaRingRemainingSec = 0;
+  private aquaRingTickSec = 0;
+  private aquaRingPct = 0.045;
   private leechSeedBy: ArenaUnit | null = null;
   private leechSeedRemainingSec = 0;
   private leechSeedTickSec = 0;
@@ -824,6 +832,25 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     return cleared;
   }
 
+  public resetAllStatStages(ctx: ArenaContext): boolean {
+    let changed = false;
+    let changedSpeed = false;
+    for (const key of Object.keys(this.statStages) as StatStageKey[]) {
+      if ((this.statStages[key] ?? 0) !== 0) {
+        this.statStages[key] = 0;
+        changed = true;
+        if (key === "spe") changedSpeed = true;
+      }
+    }
+    if (changed) {
+      this.refreshStatStagesHud();
+    }
+    if (changedSpeed) {
+      ctx.onSpeedChanged?.();
+    }
+    return changed;
+  }
+
   public async loadVisuals(assets: AssetBridge): Promise<void> {
     this.lastAssetBridge = assets;
     await this.loadVisualsForDex(assets, this.transformedDexId ?? this.instanceData.dexId);
@@ -946,11 +973,24 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.statusTickTimerSec = 1.5;
     this.protectUntilSec = -1;
     this.counterUntilSec = -1;
+    this.forcedTargetUnit = null;
+    this.forcedTargetUntilSec = -1;
+    this.destinyBondUntilSec = -1;
+    this.perishRemainingSec = 0;
+    this.perishBy = null;
+    this.aquaRingRemainingSec = 0;
+    this.aquaRingTickSec = 0;
     this.leechSeedBy = null;
     this.leechSeedRemainingSec = 0;
     this.leechSeedTickSec = 0;
     this.leechSeedDrainPct = 0.1;
     this.boundBy = null;
+    this.forcedTargetUnit = null;
+    this.forcedTargetUntilSec = -1;
+    this.destinyBondUntilSec = -1;
+    this.perishRemainingSec = 0;
+    this.perishBy = null;
+    this.aquaRingRemainingSec = 0;
     this.boundMoveName = "";
     this.boundRemainingSec = 0;
     this.boundTickSec = 0;
@@ -1072,6 +1112,45 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
 
     if (this.immobilizedSec > 0) {
       this.immobilizedSec = Math.max(0, this.immobilizedSec - dtSec);
+    }
+
+    if (this.aquaRingRemainingSec > 0 && !this.estaDerrotado) {
+      this.aquaRingRemainingSec -= dtSec;
+      this.aquaRingTickSec -= dtSec;
+      if (this.aquaRingTickSec <= 0 && this.aquaRingRemainingSec >= 0) {
+        this.aquaRingTickSec += 1.5;
+        if (this.currentHp < this.maxHp) {
+          const heal = Math.max(1, Math.round(this.maxHp * this.aquaRingPct));
+          this.healHp(heal, ctx, { label: `+${heal}`, color: "#38bdf8", vfx: "Stat_Green_Ring" });
+        }
+      }
+    }
+
+    if (this.perishRemainingSec > 0 && !this.estaDerrotado) {
+      this.perishRemainingSec -= dtSec;
+      if (this.perishRemainingSec <= 0) {
+        const caster = this.perishBy;
+        this.perishBy = null;
+        const pct = this.isBoss ? 0.2 : 0.45;
+        const dmg = Math.max(1, Math.round(this.maxHp * pct));
+        const casterDex = caster ? caster.transformedDexId ?? caster.instanceData.dexId : undefined;
+        const casterName =
+          caster && casterDex !== undefined
+            ? caster.db.getPokemon(casterDex)?.name ?? caster.instanceData.getSpecies(caster.db).name
+            : "Perish Song";
+        const dealt = this.dealDirectDamage(dmg, ctx, {
+          labelPrefix: "🎵 -",
+          color: "#c084fc",
+          vfx: "Dark_Pulse",
+          allowLethalHook: true,
+          sourceName: casterName,
+          moveName: "Perish Song",
+        });
+        if (dealt > 0 && caster && !caster.estaDerrotado) {
+          caster.statsDanoCausado += dealt;
+          caster.statsDanoUltimate += dealt;
+        }
+      }
     }
 
     if (this.leechSeedRemainingSec > 0) {
@@ -1253,7 +1332,13 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       return { executor: this, type: "wait", startPos: { x: this.gridX, y: this.gridY } };
     }
 
-    if (!this.targetEnemy || this.targetEnemy.estaDerrotado) {
+    if (
+      this.forcedTargetUnit &&
+      !this.forcedTargetUnit.estaDerrotado &&
+      this.forcedTargetUntilSec > this.lastBattleTimeSec
+    ) {
+      this.targetEnemy = this.forcedTargetUnit;
+    } else if (!this.targetEnemy || this.targetEnemy.estaDerrotado) {
       this.findNearestEnemy(ctx);
     }
     if (!this.targetEnemy) {
@@ -1337,9 +1422,16 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
         ult.kind === "buff_self" ||
         ult.kind === "buff_team" ||
         ult.kind === "protect" ||
-        ult.kind === "counter"
+        ult.kind === "counter" ||
+        ult.kind === "taunt_aura" ||
+        ult.kind === "destiny_bond" ||
+        ult.kind === "haze" ||
+        ult.kind === "perish_song"
       ) {
         ultReady = true;
+      } else if (ult.kind === "pain_split") {
+        const foes = ctx.getEnemiesOf(this).filter((e) => !e.estaDerrotado);
+        ultReady = foes.length > 0;
       } else if (ult.kind === "heal_self") {
         ultReady = this.currentHp < this.maxHp * 0.8;
       } else if (ult.kind === "heal_ally") {
@@ -2124,6 +2216,122 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       return;
     }
 
+    if (ult.kind === "taunt_aura") {
+      await this.playAttackAndHit("Special", ctx, async () => {
+        if (ult.selfStats) {
+          for (const [k, delta] of Object.entries(ult.selfStats) as Array<[StatStageKey, number]>) {
+            this.modifyStatStage(k, delta, ctx, this);
+          }
+        }
+        const rad = ult.auraRadius ?? 4;
+        const dur = ult.tauntSec ?? 3.5;
+        for (const enemy of ctx.getEnemiesOf(this)) {
+          if (enemy.estaDerrotado) continue;
+          const dist = Math.max(Math.abs(enemy.gridX - this.gridX), Math.abs(enemy.gridY - this.gridY));
+          if (dist <= rad) {
+            enemy.forcedTargetUnit = this;
+            enemy.forcedTargetUntilSec = nowSec + dur;
+            enemy.targetEnemy = this;
+            ctx.spawnFloatingText(enemy.x, enemy.y - 24, "PROVOCADO!", "#f97316");
+            if (ult.enemyStats) {
+              for (const [k, delta] of Object.entries(ult.enemyStats) as Array<[StatStageKey, number]>) {
+                enemy.modifyStatStage(k, delta, ctx, this);
+              }
+            }
+          }
+        }
+        ctx.playStatusVfx?.(this, "Stat_Red_Ring");
+        ctx.playSfx?.("DUN_Status", 0.24);
+      });
+      if (!this.estaDerrotado) this.applyCooldown(basicMove, ctx);
+      return;
+    }
+
+    if (ult.kind === "destiny_bond") {
+      await this.playAttackAndHit("Special", ctx, async () => {
+        this.destinyBondUntilSec = nowSec + (ult.destinyBondSec ?? 5.0);
+        ctx.spawnFloatingText(this.x, this.y - 28, "VÍNCULO!", "#c084fc");
+        ctx.playStatusVfx?.(this, "Stat_Purple_Ring");
+        ctx.playSfx?.("DUN_Status", 0.24);
+      });
+      if (!this.estaDerrotado) this.applyCooldown(basicMove, ctx);
+      return;
+    }
+
+    if (ult.kind === "haze") {
+      await this.playAttackAndHit("Special", ctx, async () => {
+        for (const u of ctx.getAllUnits()) {
+          if (!u.estaDerrotado) {
+            u.resetAllStatStages(ctx);
+          }
+        }
+        ctx.spawnFloatingText(this.x, this.y - 28, "HAZE! BUFFS ZERADOS", "#94a3b8");
+        ctx.playStatusVfx?.(this, "Stat_Blue_Ring");
+        ctx.playSfx?.("DUN_Status", 0.24);
+      });
+      if (!this.estaDerrotado) this.applyCooldown(basicMove, ctx);
+      return;
+    }
+
+    if (ult.kind === "perish_song") {
+      await this.playAttackAndHit("Special", ctx, async () => {
+        const rad = ult.auraRadius ?? 4;
+        const sec = ult.perishSec ?? 4.5;
+        for (const enemy of ctx.getEnemiesOf(this)) {
+          if (enemy.estaDerrotado) continue;
+          const dist = Math.max(Math.abs(enemy.gridX - this.gridX), Math.abs(enemy.gridY - this.gridY));
+          if (dist <= rad) {
+            enemy.perishRemainingSec = sec;
+            enemy.perishBy = this;
+            ctx.spawnFloatingText(enemy.x, enemy.y - 26, "🎵 CANTO FATAL!", "#c084fc");
+          }
+        }
+        ctx.playStatusVfx?.(this, "Stat_Purple_Ring");
+        ctx.playSfx?.("DUN_Status", 0.25);
+      });
+      if (!this.estaDerrotado) this.applyCooldown(basicMove, ctx);
+      return;
+    }
+
+    if (ult.kind === "pain_split") {
+      await this.playAttackAndHit("Special", ctx, async () => {
+        const foes = ctx
+          .getEnemiesOf(this)
+          .filter((e) => !e.estaDerrotado)
+          .sort((a, b) => b.currentHp - a.currentHp);
+        const target = foes[0];
+        if (target) {
+          const avg = Math.max(1, Math.round((this.currentHp + target.currentHp) / 2));
+          if (avg > this.currentHp) {
+            this.healHp(avg - this.currentHp, ctx, { color: "#4ade80", vfx: "Stat_Green_Ring" });
+          }
+          if (target.currentHp > avg) {
+            const rawDiff = target.currentHp - avg;
+            const cap = target.isBoss ? Math.max(1, Math.round(target.maxHp * 0.2)) : rawDiff;
+            const dmg = Math.min(cap, rawDiff);
+            const selfDex = this.transformedDexId ?? this.instanceData.dexId;
+            const selfName =
+              this.db.getPokemon(selfDex)?.name ?? this.instanceData.getSpecies(this.db).name;
+            const dealt = target.dealDirectDamage(dmg, ctx, {
+              labelPrefix: "PAIN -",
+              color: "#e879f9",
+              vfx: "Dark_Pulse",
+              allowLethalHook: true,
+              sourceName: selfName,
+              moveName: "Pain Split",
+            });
+            if (dealt > 0) {
+              this.statsDanoCausado += dealt;
+              this.statsDanoUltimate += dealt;
+            }
+          }
+        }
+        ctx.playSfx?.("DUN_Status", 0.24);
+      });
+      if (!this.estaDerrotado) this.applyCooldown(basicMove, ctx);
+      return;
+    }
+
     if (ult.kind === "heal_self") {
       await this.playAttackAndHit("Special", ctx, async () => {
         if (ult.cleanseStatus && this.statusCondition !== "NONE") {
@@ -2141,6 +2349,11 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
         const healAmt = Math.max(1, Math.round(this.maxHp * pct));
         this.healHp(healAmt, ctx, { color: "#4ade80", vfx: "Stat_Green_Ring" });
         ctx.playSfx?.("DUN_Heal", 0.25);
+        if (ult.regenSec && ult.regenSec > 0 && !this.estaDerrotado) {
+          this.aquaRingRemainingSec = ult.regenSec;
+          this.aquaRingTickSec = 1.5;
+          this.aquaRingPct = ult.regenPct ?? 0.045;
+        }
         if (ult.selfSleepSec && ult.selfSleepSec > 0 && !this.estaDerrotado) {
           this.statusCondition = "SLEEP";
           this.statusTimeRemainingSec = ult.selfSleepSec;
@@ -2787,7 +3000,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       powerMultiplier: beforeEv.powerMultiplier * beforeEv.damageMultiplier,
       highCrit: beforeEv.highCrit,
       preventCrit: beforeEv.preventCrit,
-      critChanceBonus: beforeEv.critChanceBonus,
+      critChanceBonus: (beforeEv.critChanceBonus ?? 0) + Math.max(0, this.statStages.acc ?? 0) * 0.06,
       critMultBonus: beforeEv.critMultBonus,
       ignoreBurnPenalty: beforeEv.ignoreBurnPenalty,
       ignoreGhostImmunity: beforeEv.ignoreGhostImmunity,
@@ -3090,6 +3303,34 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
         } else {
           attacker.statsDanoBasico += effective;
         }
+      }
+    }
+
+    if (
+      this.currentHp <= 0 &&
+      this.destinyBondUntilSec > nowSec &&
+      attacker &&
+      attacker !== this &&
+      !attacker.estaDerrotado &&
+      attacker.isAlly !== this.isAlly
+    ) {
+      const dbDmg = attacker.isBoss
+        ? Math.max(1, Math.round(attacker.maxHp * 0.2))
+        : attacker.currentHp;
+      const selfDex = this.transformedDexId ?? this.instanceData.dexId;
+      const selfName =
+        this.db.getPokemon(selfDex)?.name ?? this.instanceData.getSpecies(this.db).name;
+      const dealtDb = attacker.dealDirectDamage(dbDmg, ctx, {
+        labelPrefix: "DESTINY -",
+        color: "#c084fc",
+        vfx: "Dark_Pulse",
+        allowLethalHook: !attacker.isBoss,
+        sourceName: selfName,
+        moveName: "Destiny Bond",
+      });
+      if (dealtDb > 0) {
+        this.statsDanoCausado += dealtDb;
+        this.statsDanoUltimate += dealtDb;
       }
     }
 
