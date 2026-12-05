@@ -809,8 +809,19 @@ export class GameDatabase {
           chebyshev: false,
           lineOnly: true,
           isRoomOrFloor: false,
-          isProjectile: true,
+          isProjectile: hb.action_type !== "OffsetAction",
         };
+      case "SPECIAL": {
+        const dist = Math.max(1, Math.min(8, rawRange || 4));
+        const isLine = dist >= 3;
+        return {
+          maxDist: dist,
+          chebyshev: !isLine,
+          lineOnly: isLine,
+          isRoomOrFloor: false,
+          isProjectile: isLine && isProjectile,
+        };
+      }
       case "ROOM":
       case "FLOOR":
         return {

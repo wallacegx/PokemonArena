@@ -39,6 +39,7 @@ const RANGE_LABELS: Record<string, string> = {
   USER: "Usuário",
   IN_FRONT_CORNERS: "1 Tile + Cantos",
   TWO_TILES_CORNERS: "2 Tiles + Cantos",
+  SPECIAL: "Especial / Raio",
 };
 
 function formatRange(range: string): string {

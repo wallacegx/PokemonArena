@@ -248,6 +248,31 @@ export function resolveMoveHitbox(params: ResolveHitboxParams): ResolvedMoveHit 
     addImpactTile(tx, ty);
     tryPickUnit(primaryTarget, hitFlags);
     applyExplosionAt(tx, ty);
+  } else if (hb.action_type === "OffsetAction") {
+    impactCenter = { x: tx, y: ty };
+    addImpactTile(tx, ty);
+    const hitArea = Math.max(0, hb.hit_area ?? 0);
+    if (hitArea === 0) {
+      tryPickUnit(primaryTarget, hitFlags);
+    } else {
+      for (const u of allUnits) {
+        if (u.estaDerrotado) continue;
+        const ux = u.uniqueId === attacker.uniqueId ? ax : u.gridX;
+        const uy = u.uniqueId === attacker.uniqueId ? ay : u.gridY;
+        const dx = Math.abs(ux - tx);
+        const dy = Math.abs(uy - ty);
+        const inArea =
+          hitArea === 1
+            ? dx + dy <= 1
+            : hitArea === 2
+              ? Math.max(dx, dy) <= 1
+              : dx + dy <= 2;
+        if (inArea) {
+          tryPickUnit(u, hitFlags);
+        }
+      }
+    }
+    applyExplosionAt(tx, ty);
   } else if (
     (move.range === "STRAIGHT_LINE" ||
       hb.action_type === "ProjectileAction" ||
