@@ -263,8 +263,8 @@ export function openInventoryModal(
             const track = document.createElement("div");
             track.className = "inv-roulette-track";
 
-            const TOTAL_SLOTS = 28;
-            const WINNER_IDX = 23;
+            const TOTAL_SLOTS = 42;
+            const WINNER_IDX = 35;
             const SLOT_STEP = 54; // 48px width + 6px gap
             const pool = poolDexIds.length > 0 ? poolDexIds : [hMon.dexId];
 
@@ -272,7 +272,7 @@ export function openInventoryModal(
               const isWin = i === WINNER_IDX;
               const slotDex = isWin ? hMon.dexId : pool[Math.floor(Math.random() * pool.length)];
               const slot = document.createElement("div");
-              slot.className = `inv-roulette-slot${isWin ? " is-winner" : ""}`;
+              slot.className = "inv-roulette-slot";
               slot.append(
                 createPmdPortrait(slotDex, isWin ? hMon.isShiny : false, 36, {
                   trimPadding: true,
@@ -305,9 +305,9 @@ export function openInventoryModal(
               const finalOffset = -(winnerCenter - vpW / 2 + jitter);
               track.style.transform = "translateX(0px)";
               void track.offsetWidth;
-              track.style.transition = "transform 1.65s cubic-bezier(0.12, 0.86, 0.22, 1)";
+              track.style.transition = "transform 3.1s cubic-bezier(0.06, 0.92, 0.12, 1)";
               track.style.transform = `translateX(${finalOffset}px)`;
-              rouletteTimer = window.setTimeout(finishRoulette, 1750);
+              rouletteTimer = window.setTimeout(finishRoulette, 3250);
             });
           } else {
             const sp = hMon.getSpecies(gameDb);
