@@ -913,7 +913,7 @@ export function openStatusModal(
           card.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
               <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:${isEq ? "#ffd54f" : "#e5ecf6"}">${mv.name} ${renderMoveTypePill(mv.type)}</span>
-              <span style="font-size:10px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,0.16);border:1px solid rgba(125,211,252,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">${isEq ? "TM • Equipado" : "TM"}</span>
+              <span style="font-size:10px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,0.16);border:1px solid rgba(125,211,252,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">${isEq ? "TM • Equipado" : `TM • ${gameDb.getTmPrice(mv)} G`}</span>
             </div>
             <div style="font-size:10.5px;color:#9aa7c2;margin-top:2px">${mv.category} • Pow ${mv.base_power} • CD ${gameDb.getMoveCooldownSec(mv).toFixed(1)}s • Alcance: ${formatRange(mv.slug === "tackle" ? "IN_FRONT" : mv.range)}</div>
             ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug), 1, mv.slug); return ef ? `<div style="font-size:10px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}

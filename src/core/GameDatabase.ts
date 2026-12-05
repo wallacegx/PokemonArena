@@ -832,6 +832,54 @@ export class GameDatabase {
     return 6;
   }
 
+  public getTmPrice(move: PmdoMove): number {
+    const eff = this.getMoveEffect(move.slug);
+    const hits = Math.max(1, eff?.hits ?? move.number_of_hits ?? 1);
+    const powVal = move.base_power > 0 ? move.base_power : 75;
+    const cdSec = Math.max(0.8, this.getMoveCooldownSec(move));
+    const dps = (powVal * hits) / cdSec;
+
+    const hb = move.pmdo_hitbox;
+    const at = hb.action_type;
+    let rngMult = 1.0;
+    if (
+      move.range === "TWO_TILES" ||
+      move.range === "TWO_TILES_CORNERS" ||
+      move.range === "TRHEE_IN_FRONT"
+    ) {
+      rngMult = 1.15;
+    } else if (move.range === "AROUND" || move.range === "STRAIGHT_LINE") {
+      rngMult = 1.25;
+    } else if (move.range === "SPECIAL" || at === "WaveMotionAction") {
+      rngMult = 1.4;
+    } else if (move.range === "ROOM" || move.range === "FLOOR") {
+      rngMult = 1.5;
+    }
+    if ((hb.explosion_range ?? 0) > 0 || (at === "OffsetAction" && (hb.hit_area ?? 0) > 0)) {
+      rngMult += 0.12;
+    }
+
+    let effMult = 1.0;
+    if (eff?.status) {
+      effMult += 0.15 * ((eff.statusChance ?? 100) / 100);
+    }
+    if (eff?.selfStats || eff?.targetStats) {
+      effMult += 0.12;
+    }
+    if ((eff?.drainPct ?? 0) > 0) {
+      effMult += 0.15;
+    }
+    if (eff?.highCrit) {
+      effMult += 0.12;
+    }
+    if ((eff?.recoilPct ?? 0) > 0 || eff?.selfConfusion) {
+      effMult -= 0.1;
+    }
+
+    const raw = Math.pow(dps, 1.32) * 16.5 * rngMult * effMult;
+    return Math.max(500, Math.min(8000, Math.round(raw / 100) * 100));
+  }
+
   public getMoveCooldownSec(move: PmdoMove): number {
     return Number((this.getMoveCooldownTicks(move) * 0.14).toFixed(2));
   }
