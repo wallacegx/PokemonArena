@@ -3282,7 +3282,9 @@ body,
 }
 
 .inv-slot.is-selected {
-  box-shadow: 0 0 12px rgba(245, 194, 33, 0.5);
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
   background: #323952;
 }
 

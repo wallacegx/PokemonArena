@@ -195,7 +195,7 @@ export function openInventoryModal(
           const slot = document.createElement("button");
           slot.type = "button";
           slot.className = `inv-slot${isSel ? " is-selected" : ""}`;
-          slot.style.borderColor = isSel ? "#f5c221" : def.color;
+          slot.style.borderColor = def.color;
           slot.title = `${def.name} (x${qty})`;
 
           if (def.category === "EGG" && def.gen) {
