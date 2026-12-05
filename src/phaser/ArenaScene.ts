@@ -480,6 +480,7 @@ export class ArenaScene extends Phaser.Scene {
       isNoCaptureBattle(this.currentMap) ||
       unit.isBoss ||
       unit.isFixed ||
+      !this.currentDiff.encounters.some((e) => e.kind === "random" && !e.isBoss) ||
       this.currentDiff.encounters.length === 0
     ) {
       return true;
