@@ -1,0 +1,136 @@
+{
+  "sprite_id": "0593",
+  "variant": "normal",
+  "dex_id": 593,
+  "name": "Jellicent",
+  "form": "normal",
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 56,
+      "SheetWidth": 168,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        16,
+        10,
+        16,
+        16,
+        10,
+        10,
+        16
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 56,
+      "SheetWidth": 168,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        8,
+        6,
+        6,
+        8,
+        6,
+        6,
+        6
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Attack": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 56,
+      "SheetWidth": 168,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        16,
+        10,
+        16,
+        16,
+        10,
+        10,
+        16
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Hurt": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 56,
+      "SheetWidth": 168,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        16,
+        10,
+        16,
+        16,
+        10,
+        10,
+        16
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Special": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 56,
+      "SheetWidth": 168,
+      "SheetHeight": 448,
+      "Directions": 8,
+      "FrameCount": 7,
+      "Durations": [
+        16,
+        10,
+        16,
+        16,
+        10,
+        10,
+        16
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    }
+  }
+}

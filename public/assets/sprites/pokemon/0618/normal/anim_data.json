@@ -1,0 +1,106 @@
+{
+  "sprite_id": "0618",
+  "variant": "normal",
+  "dex_id": 618,
+  "name": "Stunfisk",
+  "form": "normal",
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 24,
+      "FrameHeight": 16,
+      "SheetWidth": 24,
+      "SheetHeight": 128,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        8
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Walk": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 16,
+      "SheetWidth": 24,
+      "SheetHeight": 128,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        8
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Attack": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 16,
+      "SheetWidth": 24,
+      "SheetHeight": 128,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        8
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Hurt": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 16,
+      "SheetWidth": 24,
+      "SheetHeight": 128,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        8
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Special": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 24,
+      "FrameHeight": 16,
+      "SheetWidth": 24,
+      "SheetHeight": 128,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        8
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    }
+  }
+}
