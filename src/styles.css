@@ -1923,8 +1923,13 @@ body,
   align-items: center;
   gap: 1.5px;
   pointer-events: none;
-  will-change: left, top;
+  will-change: left, top, opacity;
+  transition: opacity 0.14s ease;
   z-index: 10;
+}
+
+.unit-hud.is-occluded {
+  opacity: 0.55;
 }
 
 .unit-hud.is-boss {
@@ -2015,6 +2020,7 @@ body,
 
 .unit-hud.is-hit-focus {
   z-index: 45 !important;
+  opacity: 1;
 }
 
 .unit-hp-track {

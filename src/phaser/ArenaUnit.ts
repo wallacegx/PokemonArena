@@ -609,6 +609,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
 
   public setOcclusionFade(occluded: boolean): void {
     this.isOccludedFront = occluded;
+    this.hudEl?.classList.toggle("is-occluded", occluded && !this.estaDerrotado);
     if (this.estaDerrotado || this.semiInvulnState !== "NONE" || !this.sprite?.scene) {
       return;
     }
