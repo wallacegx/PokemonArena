@@ -11,6 +11,7 @@ export type UltimateKind =
   | "buff_self"
   | "buff_team"
   | "protect"
+  | "counter"
   | "status_enemy";
 
 export type UltimateTargetMode =
@@ -57,6 +58,8 @@ export interface UltimateSpec {
   enemyStatus?: string;
   enemyStats?: Partial<Record<StatStageKey, number>>;
   protectSec?: number;
+  counterSec?: number;
+  counterMult?: number;
 }
 
 interface StatusTemplate {
@@ -78,6 +81,8 @@ interface StatusTemplate {
   enemyStatus?: string;
   enemyStats?: Partial<Record<StatStageKey, number>>;
   protectSec?: number;
+  counterSec?: number;
+  counterMult?: number;
   description: string;
 }
 
@@ -505,6 +510,15 @@ const STATUS_ULTIMATE_TEMPLATES: Record<string, StatusTemplate> = {
     protectSec: 2.2,
     description: "Ergue barreira invulnerável por 2.2s!",
   },
+  counter: {
+    kind: "counter",
+    manaCost: 100,
+    vfxScale: 1.4,
+    extraRadius: 0,
+    counterSec: 3.5,
+    counterMult: 2.0,
+    description: "Postura de contra-ataque por 3.5s: fica imóvel e devolve 2x o dano direto recebido ao atacante.",
+  },
   detect: {
     kind: "protect",
     manaCost: 80,
@@ -911,7 +925,7 @@ const CURATED_SPECIES_ULTIMATES: Record<
   407: { slug: "leaf_storm", manaCost: 110 },
   414: { slug: "quiver_dance" },
   415: { slug: "tailwind" },
-  416: { slug: "attack_order", manaCost: 110 },
+  416: { slug: "heal_order", manaCost: 100 },
   424: { slug: "double_hit", manaCost: 100 },
   425: { slug: "shadow_ball", manaCost: 80 },
   426: { slug: "shadow_ball", manaCost: 100 },
@@ -1017,6 +1031,62 @@ const CURATED_SPECIES_ULTIMATES: Record<
   647: { slug: "secret_sword", manaCost: 120 },
   648: { slug: "hyper_voice", manaCost: 120 },
   649: { slug: "techno_blast", manaCost: 130 },
+
+  // === Status & Counter Ultimates (curated for previously-unassigned templates) ===
+  23: { slug: "coil" },
+  24: { slug: "coil" },
+  48: { slug: "stun_spore" },
+  49: { slug: "stun_spore" },
+  52: { slug: "screech" },
+  53: { slug: "screech" },
+  77: { slug: "agility" },
+  78: { slug: "agility" },
+  95: { slug: "sandstorm" },
+  122: { slug: "light_screen" },
+  124: { slug: "fake_tears" },
+  170: { slug: "thunder_wave" },
+  171: { slug: "thunder_wave" },
+  191: { slug: "growth" },
+  192: { slug: "growth" },
+  194: { slug: "amnesia" },
+  195: { slug: "amnesia" },
+  202: { slug: "counter" },
+  208: { slug: "sandstorm" },
+  226: { slug: "confuse_ray" },
+  238: { slug: "fake_tears" },
+  261: { slug: "scary_face" },
+  262: { slug: "scary_face" },
+  300: { slug: "charm" },
+  301: { slug: "charm" },
+  302: { slug: "detect" },
+  336: { slug: "glare" },
+  337: { slug: "cosmic_power" },
+  338: { slug: "cosmic_power" },
+  355: { slug: "curse" },
+  356: { slug: "curse" },
+  357: { slug: "synthesis" },
+  358: { slug: "heal_pulse" },
+  359: { slug: "detect" },
+  360: { slug: "counter" },
+  370: { slug: "safeguard" },
+  410: { slug: "metal_sound" },
+  411: { slug: "metal_sound" },
+  433: { slug: "heal_pulse" },
+  439: { slug: "light_screen" },
+  441: { slug: "feather_dance" },
+  442: { slug: "curse" },
+  471: { slug: "barrier" },
+  477: { slug: "curse" },
+  546: { slug: "cotton_spore" },
+  547: { slug: "cotton_spore" },
+  548: { slug: "aromatherapy" },
+  549: { slug: "aromatherapy" },
+  554: { slug: "work_up" },
+  555: { slug: "work_up" },
+  557: { slug: "withdraw" },
+  558: { slug: "withdraw" },
+  629: { slug: "roost" },
+  630: { slug: "roost" },
 };
 
 const ultimateCache = new Map<number, UltimateSpec>();
@@ -1460,6 +1530,8 @@ function buildStatusUltimateSpec(
     enemyStatus: tpl.enemyStatus,
     enemyStats: tpl.enemyStats,
     protectSec: tpl.protectSec,
+    counterSec: tpl.counterSec,
+    counterMult: tpl.counterMult,
     description,
   };
 }

@@ -296,6 +296,8 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   private immobilizedSec = 0;
   private statusTickTimerSec = 1.5;
   private protectUntilSec = -1;
+  private counterUntilSec = -1;
+  private counterMult = 2.0;
   private leechSeedBy: ArenaUnit | null = null;
   private leechSeedRemainingSec = 0;
   private leechSeedTickSec = 0;
@@ -943,6 +945,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.immobilizedSec = 0;
     this.statusTickTimerSec = 1.5;
     this.protectUntilSec = -1;
+    this.counterUntilSec = -1;
     this.leechSeedBy = null;
     this.leechSeedRemainingSec = 0;
     this.leechSeedTickSec = 0;
@@ -1232,6 +1235,9 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       return { executor: this, type: "wait", startPos: { x: this.gridX, y: this.gridY } };
     }
     this.lastBattleTimeSec = ctx.getBattleTime?.() ?? 0;
+    if (this.counterUntilSec > this.lastBattleTimeSec) {
+      return { executor: this, type: "wait", startPos: { x: this.gridX, y: this.gridY } };
+    }
 
     if (this.attackCooldownSec > 0 && this.moveCooldownSec > 0) {
       return { executor: this, type: "wait", startPos: { x: this.gridX, y: this.gridY } };
@@ -1330,7 +1336,8 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
         ult.kind === "weather" ||
         ult.kind === "buff_self" ||
         ult.kind === "buff_team" ||
-        ult.kind === "protect"
+        ult.kind === "protect" ||
+        ult.kind === "counter"
       ) {
         ultReady = true;
       } else if (ult.kind === "heal_self") {
@@ -2098,6 +2105,18 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     if (ult.kind === "protect") {
       await this.playAttackAndHit("Special", ctx, async () => {
         this.protectUntilSec = nowSec + (ult.protectSec ?? 2.2);
+        ctx.playStatusVfx?.(this, "Protect_Yellow");
+        ctx.playSfx?.("DUN_Protect", 0.25);
+      });
+      if (!this.estaDerrotado) this.applyCooldown(basicMove, ctx);
+      return;
+    }
+
+    if (ult.kind === "counter") {
+      await this.playAttackAndHit("Special", ctx, async () => {
+        this.counterUntilSec = nowSec + (ult.counterSec ?? 3.5);
+        this.counterMult = ult.counterMult ?? 2.0;
+        ctx.spawnFloatingText(this.x, this.y - 28, "CONTRA-ATAQUE!", "#f97316");
         ctx.playStatusVfx?.(this, "Protect_Yellow");
         ctx.playSfx?.("DUN_Protect", 0.25);
       });
@@ -3013,6 +3032,37 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       }
     }
     this.currentHp -= effective;
+
+    const nowSec = ctx.getBattleTime?.() ?? this.lastBattleTimeSec;
+    if (
+      effective > 0 &&
+      this.counterUntilSec > nowSec &&
+      attacker &&
+      attacker !== this &&
+      !attacker.estaDerrotado &&
+      move &&
+      attacker.isAlly !== this.isAlly
+    ) {
+      const cap = attacker.isBoss
+        ? Math.max(1, Math.round(attacker.maxHp * 0.25))
+        : attacker.maxHp;
+      const reflectDmg = Math.min(cap, Math.max(1, Math.round(effective * this.counterMult)));
+      const selfDex = this.transformedDexId ?? this.instanceData.dexId;
+      const selfName =
+        this.db.getPokemon(selfDex)?.name ?? this.instanceData.getSpecies(this.db).name;
+      const reflected = attacker.dealDirectDamage(reflectDmg, ctx, {
+        labelPrefix: "COUNTER -",
+        color: "#fb923c",
+        vfx: "Hit_Neutral",
+        allowLethalHook: true,
+        sourceName: selfName,
+        moveName: "Counter",
+      });
+      if (reflected > 0) {
+        this.statsDanoCausado += reflected;
+        this.statsDanoUltimate += reflected;
+      }
+    }
 
     const ratio = res.damage > 0 ? effective / res.damage : 1;
     this.statsDanoRecebido += effective;
