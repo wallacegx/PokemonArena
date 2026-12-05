@@ -516,6 +516,14 @@ export function createHeldItemCombatHook(): BattleHook {
         event.damageMultiplier *= 1 + attackerMods.lifeOrbDamagePct;
       }
 
+      if (attackerMods.bossSlayerBonusPct > 0 && def.isBoss) {
+        event.damageMultiplier *= 1 + attackerMods.bossSlayerBonusPct;
+      }
+
+      if (defenderMods.bossWardReductionMult < 1 && event.attacker.isBoss) {
+        event.damageMultiplier *= defenderMods.bossWardReductionMult;
+      }
+
       if (attackerMods.expertBeltBonusPct > 0) {
         const eff = getTypeEffectiveness(event.move.type, def.types);
         if (eff >= 2) {

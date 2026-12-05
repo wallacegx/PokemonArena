@@ -4,6 +4,7 @@ import {
   getHeldItemTemplate,
   HELD_ITEM_TEMPLATE_LIST,
   MAX_HELD_ITEM_LEVEL,
+  ALLIN_DURATION_SEC,
   SCALING_MAX_DURATION_SEC,
   type HeldItemInstance,
   type HeldItemStatKey,
@@ -43,6 +44,8 @@ export interface AggregatedHeldModifiers {
   weatherRockBonus: Partial<Record<"SUN" | "RAIN" | "SANDSTORM" | "HAIL", number>>;
   energyGainPct: number;
   energyFlatOnAttack: number;
+  bossSlayerBonusPct: number;
+  bossWardReductionMult: number;
 }
 
 export function createHeldItemInstance(templateId: string, level: number): HeldItemInstance {
@@ -104,8 +107,11 @@ export function computeHeldItemModifiers(
   const weatherRockBonus: Partial<Record<"SUN" | "RAIN" | "SANDSTORM" | "HAIL", number>> = {};
   let energyGainPct = 0;
   let energyFlatOnAttack = 0;
+  let bossSlayerBonusPct = 0;
+  let bossWardReductionMult = 1;
 
   const progress = Math.max(0, Math.min(1, battleTimeSec / SCALING_MAX_DURATION_SEC));
+  const allInDecay = Math.max(0, 1 - battleTimeSec / ALLIN_DURATION_SEC);
 
   for (const item of items) {
     const tpl = getHeldItemTemplate(item.templateId);
@@ -166,6 +172,13 @@ export function computeHeldItemModifiers(
         if (tpl.statKey) {
           const { minPct, maxPct } = calcHeldItemScalingRange(tpl, item.level);
           statAdds[tpl.statKey] += minPct + (maxPct - minPct) * progress;
+        }
+        break;
+      }
+      case "allin": {
+        hasScaling = true;
+        if (tpl.statKey) {
+          statAdds[tpl.statKey] += calcHeldItemPrimaryPct(tpl, item.level) * allInDecay;
         }
         break;
       }
@@ -260,6 +273,12 @@ export function computeHeldItemModifiers(
           case "energy_root":
             energyFlatOnAttack += val;
             break;
+          case "boss_slayer":
+            bossSlayerBonusPct += val;
+            break;
+          case "boss_ward":
+            bossWardReductionMult *= Math.max(0.15, 1 - val);
+            break;
         }
         break;
       }
@@ -305,6 +324,8 @@ export function computeHeldItemModifiers(
     weatherRockBonus,
     energyGainPct: Math.min(1.2, energyGainPct),
     energyFlatOnAttack: Math.min(25, energyFlatOnAttack),
+    bossSlayerBonusPct: Math.min(1.2, bossSlayerBonusPct),
+    bossWardReductionMult: Math.max(0.15, bossWardReductionMult),
   };
 }
 
@@ -377,4 +398,57 @@ export function autoFuseAllHeldItems(store: PlayerDataStore): {
     store.notify();
   }
   return { fusionsCount, created };
+}
+
+export const FORGE_NEW_HELD_ITEM_DUST_COST = 150;
+
+export function getHeldItemRecycleDust(level: number): number {
+  const L = Math.max(0, Math.min(MAX_HELD_ITEM_LEVEL, Math.floor(level)));
+  return Math.round(10 * Math.pow(1.35, L));
+}
+
+export function getHeldItemUpgradeDustCost(level: number): number {
+  const L = Math.max(0, Math.min(MAX_HELD_ITEM_LEVEL - 1, Math.floor(level)));
+  return Math.round(40 * Math.pow(1.42, L));
+}
+
+export function recycleHeldItems(store: PlayerDataStore, uids: Set<string>): number {
+  const equipped = store.getEquippedHeldItemUids();
+  const validUids = new Set<string>();
+  let totalDust = 0;
+  for (const uid of uids) {
+    if (equipped.has(uid)) continue;
+    const item = store.getHeldItemByUid(uid);
+    if (!item) continue;
+    validUids.add(uid);
+    totalDust += getHeldItemRecycleDust(item.level);
+  }
+  if (validUids.size === 0) return 0;
+  store.removeHeldItemsByUid(validUids, false);
+  store.addTowerDust(totalDust, true);
+  return totalDust;
+}
+
+export function upgradeHeldItemWithDust(
+  store: PlayerDataStore,
+  uid: string
+): HeldItemInstance | null {
+  const item = store.getHeldItemByUid(uid);
+  if (!item || item.level >= MAX_HELD_ITEM_LEVEL) return null;
+  if (store.getEquippedHeldItemUids().has(uid)) return null;
+  const cost = getHeldItemUpgradeDustCost(item.level);
+  if (!store.spendTowerDust(cost, false)) return null;
+  store.removeHeldItemsByUid(new Set([uid]), false);
+  const upgraded = store.addHeldItem(item.templateId, item.level + 1, true);
+  return upgraded;
+}
+
+export function forgeHeldItemWithDust(
+  store: PlayerDataStore,
+  templateId: string
+): HeldItemInstance | null {
+  if (!getHeldItemTemplate(templateId)) return null;
+  if (!store.spendTowerDust(FORGE_NEW_HELD_ITEM_DUST_COST, false)) return null;
+  const created = store.addHeldItem(templateId, 0, true);
+  return created;
 }

@@ -3,6 +3,7 @@ import { ALL_TYPES, TYPE_COLORS } from "../core/TypeChart";
 export const MAX_HELD_ITEM_LEVEL = 26;
 export const MAX_HELD_ITEM_SLOTS = 1;
 export const SCALING_MAX_DURATION_SEC = 90;
+export const ALLIN_DURATION_SEC = 30;
 
 export type HeldItemCategory =
   | "stat"
@@ -11,6 +12,7 @@ export type HeldItemCategory =
   | "type_reduction"
   | "sustain"
   | "scaling"
+  | "allin"
   | "reactive";
 
 export type HeldItemStatKey = "hp" | "atk" | "def" | "spa" | "spd" | "spe";
@@ -45,7 +47,9 @@ export type HeldItemReactiveKind =
   | "smooth_rock"
   | "icy_rock"
   | "cell_battery"
-  | "energy_root";
+  | "energy_root"
+  | "boss_slayer"
+  | "boss_ward";
 
 export interface HeldItemRarity {
   id: "common" | "uncommon" | "rare" | "epic" | "legendary";
@@ -615,6 +619,43 @@ registerTemplate({
   perLevelPct: 0.008,
 });
 
+// 9b. 5 Itens All-In / Explosão Inicial (2.5x do Stat no início -> decai até 0% em 30s)
+for (const key of ["atk", "def", "spa", "spd", "spe"] as HeldItemStatKey[]) {
+  registerTemplate({
+    id: `allin_${key}`,
+    name: `Ímpeto Inicial (${STAT_SHORT[key]})`,
+    category: "allin",
+    shortTag: `⚡${STAT_SHORT[key]}`,
+    accentColor: STAT_COLORS[key],
+    statKey: key,
+    basePct: 0.25,
+    perLevelPct: 0.025,
+  });
+}
+
+// 9c. 2 Itens Anti-Boss dedicados (maior buff situacional do jogo)
+registerTemplate({
+  id: "reactive_boss_slayer",
+  name: "Caçador de Chefes",
+  category: "reactive",
+  shortTag: "vs BOSS",
+  accentColor: "#f59e0b",
+  reactiveKind: "boss_slayer",
+  basePct: 0.25,
+  perLevelPct: 0.02,
+});
+
+registerTemplate({
+  id: "reactive_boss_ward",
+  name: "Égide Titânica",
+  category: "reactive",
+  shortTag: "DEF BOSS",
+  accentColor: "#60a5fa",
+  reactiveKind: "boss_ward",
+  basePct: 0.25,
+  perLevelPct: 0.972,
+});
+
 // 10. 2 Itens de Energia / Ultimate
 registerTemplate({
   id: "reactive_cell_battery",
@@ -649,9 +690,12 @@ export function calcHeldItemPrimaryPct(template: HeldItemTemplate, level: number
   if (template.category === "tradeoff") {
     return calcBaseStatPct(L) * 1.5;
   }
-  if (template.category === "type_reduction") {
+  if (template.category === "type_reduction" || template.reactiveKind === "boss_ward") {
     const keepBase = 1 - template.basePct;
     return 1 - keepBase * Math.pow(template.perLevelPct, L);
+  }
+  if (template.category === "allin") {
+    return calcBaseStatPct(L) * 2.5;
   }
   return template.basePct + L * template.perLevelPct;
 }
@@ -701,6 +745,9 @@ export function formatHeldItemSummary(template: HeldItemTemplate, level: number)
     case "scaling": {
       const { minPct, maxPct } = calcHeldItemScalingRange(template, level);
       return `+${fmt(minPct)}% → +${fmt(maxPct)}% ${STAT_LABELS[template.statKey!]} (em ${SCALING_MAX_DURATION_SEC}s)`;
+    }
+    case "allin": {
+      return `+${fmt(pct)}% → 0% ${STAT_LABELS[template.statKey!]} (decai em ${ALLIN_DURATION_SEC}s)`;
     }
     case "reactive": {
       const val = calcHeldItemPrimaryPct(template, level);
@@ -763,6 +810,10 @@ export function formatHeldItemSummary(template: HeldItemTemplate, level: number)
           return `+${fmt(val)}% geração de Energia (atacando e apanhando)`;
         case "energy_root":
           return `+${val.toFixed(1).replace(/\.0$/, "")} de Energia extra por ataque básico`;
+        case "boss_slayer":
+          return `+${fmt(val)}% Dano contra Bosses`;
+        case "boss_ward":
+          return `-${(val * 100).toFixed(1)}% Dano recebido de Bosses`;
         default:
           return "Efeito reativo especial";
       }

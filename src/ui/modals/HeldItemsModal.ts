@@ -2,7 +2,13 @@ import { gameDb } from "../../core/GameDatabase";
 import {
   autoFuseAllHeldItems,
   canFuseHeldItems,
+  FORGE_NEW_HELD_ITEM_DUST_COST,
+  forgeHeldItemWithDust,
   fuseHeldItems,
+  getHeldItemRecycleDust,
+  getHeldItemUpgradeDustCost,
+  recycleHeldItems,
+  upgradeHeldItemWithDust,
 } from "../../core/HeldItemSystem";
 import { playerData } from "../../core/PlayerData";
 import type { PokemonInstance } from "../../core/PokemonInstance";
@@ -10,11 +16,12 @@ import {
   formatHeldItemSummary,
   getHeldItemRarity,
   getHeldItemTemplate,
+  HELD_ITEM_TEMPLATE_LIST,
   MAX_HELD_ITEM_LEVEL,
   type HeldItemCategory,
   type HeldItemInstance,
 } from "../../data/heldItems";
-import { openModalOverlay } from "./modalUtils";
+import { openConfirmModal, openModalOverlay } from "./modalUtils";
 
 const CATEGORY_FILTERS: Array<{ id: "all" | HeldItemCategory; label: string }> = [
   { id: "all", label: "Todos" },
@@ -24,6 +31,7 @@ const CATEGORY_FILTERS: Array<{ id: "all" | HeldItemCategory; label: string }> =
   { id: "type_reduction", label: "Resist Buff" },
   { id: "sustain", label: "Sustentação" },
   { id: "scaling", label: "Scaling 90s" },
+  { id: "allin", label: "All-In 30s" },
   { id: "reactive", label: "Reativos" },
 ];
 
@@ -129,9 +137,39 @@ export function openHeldItemsModal(onChanged?: () => void): void {
     filterRow.className = "tab-strip";
     filterRow.style.flexWrap = "wrap";
 
+    const dustBar = document.createElement("div");
+    dustBar.className = "sub-panel";
+    dustBar.style.display = "flex";
+    dustBar.style.flexWrap = "wrap";
+    dustBar.style.alignItems = "center";
+    dustBar.style.justifyContent = "space-between";
+    dustBar.style.gap = "8px";
+    dustBar.style.padding = "8px 10px";
+
+    const dustLabel = document.createElement("div");
+    dustLabel.style.fontSize = "13px";
+    dustLabel.style.fontWeight = "800";
+    dustLabel.style.color = "#c084fc";
+
+    const dustActions = document.createElement("div");
+    dustActions.style.display = "flex";
+    dustActions.style.flexWrap = "wrap";
+    dustActions.style.gap = "6px";
+
     const autoFuseBtn = document.createElement("button");
     autoFuseBtn.className = "btn btn-accent";
     autoFuseBtn.textContent = "⚡ Auto-Fundir Pares";
+
+    const forgeNewBtn = document.createElement("button");
+    forgeNewBtn.className = "btn btn-primary";
+    forgeNewBtn.textContent = `🔨 Forjar +0 (${FORGE_NEW_HELD_ITEM_DUST_COST} ✨)`;
+
+    const recycleTabBtn = document.createElement("button");
+    recycleTabBtn.className = "btn btn-secondary";
+    recycleTabBtn.textContent = "♻️ Reciclar Livres";
+
+    dustActions.append(autoFuseBtn, forgeNewBtn, recycleTabBtn);
+    dustBar.append(dustLabel, dustActions);
 
     const feedbackBanner = document.createElement("div");
     feedbackBanner.style.fontSize = "12px";
@@ -176,11 +214,32 @@ export function openHeldItemsModal(onChanged?: () => void): void {
         feedbackBanner.style.display = "none";
       }
 
+      dustLabel.textContent = `✨ Poeira da Torre: ${playerData.towerDust.toLocaleString("pt-BR")}`;
+      forgeNewBtn.disabled = playerData.towerDust < FORGE_NEW_HELD_ITEM_DUST_COST;
+
       const equippedSet = playerData.getEquippedHeldItemUids();
+      const freeInFilter = playerData.heldItems.filter((it) => {
+        if (equippedSet.has(it.uid)) return false;
+        if (activeFilter === "all") return true;
+        return getHeldItemTemplate(it.templateId)?.category === activeFilter;
+      });
+      const totalTabDust = freeInFilter.reduce(
+        (acc, it) => acc + getHeldItemRecycleDust(it.level),
+        0
+      );
+      recycleTabBtn.disabled = freeInFilter.length === 0;
+      recycleTabBtn.textContent =
+        freeInFilter.length > 0
+          ? `♻️ Reciclar ${freeInFilter.length} (+${totalTabDust} ✨)`
+          : "♻️ Reciclar Livres";
+
       const itemA = slotA ? playerData.getHeldItemByUid(slotA) : undefined;
       const itemB = slotB ? playerData.getHeldItemByUid(slotB) : undefined;
       const canFuse =
         Boolean(itemA && itemB) && canFuseHeldItems(itemA!, itemB!, equippedSet);
+      const canDustUpgrade =
+        Boolean(itemA && !itemB && itemA.level < MAX_HELD_ITEM_LEVEL && !equippedSet.has(itemA.uid));
+      const dustUpgradeCost = itemA ? getHeldItemUpgradeDustCost(itemA.level) : 0;
 
       fusionPanel.innerHTML = "";
       const fTitle = document.createElement("div");
@@ -245,6 +304,36 @@ export function openHeldItemsModal(onChanged?: () => void): void {
         }
       });
 
+      const btnCol = document.createElement("div");
+      btnCol.style.display = "flex";
+      btnCol.style.flexDirection = "column";
+      btnCol.style.gap = "5px";
+      btnCol.append(fuseBtn);
+
+      if (canDustUpgrade && itemA) {
+        const dustUpBtn = document.createElement("button");
+        dustUpBtn.className = "btn btn-accent";
+        dustUpBtn.style.fontSize = "11px";
+        dustUpBtn.style.padding = "5px 9px";
+        dustUpBtn.disabled = playerData.towerDust < dustUpgradeCost;
+        dustUpBtn.textContent = `✨ +1 (${dustUpgradeCost.toLocaleString("pt-BR")} ✨)`;
+        dustUpBtn.title =
+          playerData.towerDust >= dustUpgradeCost
+            ? `Subir ${getHeldItemTemplate(itemA.templateId)?.name ?? itemA.templateId} para +${itemA.level + 1} usando Poeira`
+            : `Poeira insuficiente (precisa ${dustUpgradeCost})`;
+        dustUpBtn.addEventListener("click", () => {
+          const next = upgradeHeldItemWithDust(playerData, itemA.uid);
+          if (next) {
+            const tpl = getHeldItemTemplate(next.templateId);
+            feedbackText = `Forja concluída: ${tpl?.name ?? next.templateId} +${next.level}!`;
+            slotA = next.level < MAX_HELD_ITEM_LEVEL ? next.uid : null;
+            onChanged?.();
+            render();
+          }
+        });
+        btnCol.append(dustUpBtn);
+      }
+
       fRow.append(
         renderSlotBox(itemA, "Item 1", () => {
           slotA = null;
@@ -255,7 +344,7 @@ export function openHeldItemsModal(onChanged?: () => void): void {
           slotB = null;
           render();
         }),
-        fuseBtn
+        btnCol
       );
       fusionPanel.append(fTitle, fRow);
 
@@ -287,6 +376,34 @@ export function openHeldItemsModal(onChanged?: () => void): void {
           if (selected) {
             card.style.boxShadow = "0 0 0 2px #f5c221";
           }
+          if (!holder) {
+            const recRow = document.createElement("div");
+            recRow.style.display = "flex";
+            recRow.style.justifyContent = "flex-end";
+            recRow.style.marginTop = "2px";
+            const dustVal = getHeldItemRecycleDust(it.level);
+            const recBtn = document.createElement("button");
+            recBtn.type = "button";
+            recBtn.className = "btn btn-secondary";
+            recBtn.style.fontSize = "10px";
+            recBtn.style.padding = "2px 7px";
+            recBtn.textContent = `♻️ +${dustVal} ✨`;
+            recBtn.title = `Reciclar por ${dustVal} Poeira da Torre`;
+            recBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const gained = recycleHeldItems(playerData, new Set([it.uid]));
+              if (gained > 0) {
+                if (slotA === it.uid) slotA = null;
+                if (slotB === it.uid) slotB = null;
+                feedbackText = `Reciclado por +${gained} ✨ Poeira da Torre.`;
+                onChanged?.();
+                render();
+              }
+            });
+            recRow.append(recBtn);
+            card.append(recRow);
+          }
+
           const isFree = !holder && it.level < MAX_HELD_ITEM_LEVEL;
           card.style.cursor = isFree ? "pointer" : "default";
           if (isFree) {
@@ -323,8 +440,122 @@ export function openHeldItemsModal(onChanged?: () => void): void {
       render();
     });
 
-    topControls.append(filterRow, autoFuseBtn);
-    body.append(topControls, feedbackBanner, fusionPanel, grid);
+    forgeNewBtn.addEventListener("click", () => {
+      openModalOverlay(`🔨 Forjar Held Item (+0 • ${FORGE_NEW_HELD_ITEM_DUST_COST} ✨)`, (fBody, fClose, fOverlay) => {
+        fOverlay.querySelector(".modal-card")?.classList.add("modal-card-wide");
+        let fCat: "all" | HeldItemCategory = "all";
+        let search = "";
+
+        const fTop = document.createElement("div");
+        fTop.style.display = "flex";
+        fTop.style.flexWrap = "wrap";
+        fTop.style.gap = "8px";
+        fTop.style.alignItems = "center";
+        fTop.style.justifyContent = "space-between";
+
+        const fTabs = document.createElement("div");
+        fTabs.className = "tab-strip";
+        fTabs.style.flexWrap = "wrap";
+
+        const searchInput = document.createElement("input");
+        searchInput.type = "text";
+        searchInput.placeholder = "Buscar item...";
+        searchInput.style.padding = "6px 10px";
+        searchInput.style.borderRadius = "8px";
+        searchInput.style.border = "1px solid var(--border)";
+        searchInput.style.background = "var(--bg-card)";
+        searchInput.style.color = "#fff";
+        searchInput.style.fontSize = "12px";
+
+        const fGrid = document.createElement("div");
+        fGrid.style.display = "grid";
+        fGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(215px, 1fr))";
+        fGrid.style.gap = "8px";
+        fGrid.style.maxHeight = "340px";
+        fGrid.style.overflowY = "auto";
+
+        const renderForge = () => {
+          fTabs.innerHTML = "";
+          for (const c of CATEGORY_FILTERS) {
+            const b = document.createElement("button");
+            b.className = `tab-pill ${fCat === c.id ? "active" : ""}`;
+            b.textContent = c.label;
+            b.addEventListener("click", () => {
+              fCat = c.id;
+              renderForge();
+            });
+            fTabs.append(b);
+          }
+
+          fGrid.innerHTML = "";
+          const q = search.trim().toLowerCase();
+          const list = HELD_ITEM_TEMPLATE_LIST.filter((t) => {
+            if (fCat !== "all" && t.category !== fCat) return false;
+            if (!q) return true;
+            return (
+              t.name.toLowerCase().includes(q) ||
+              formatHeldItemSummary(t, 0).toLowerCase().includes(q)
+            );
+          });
+
+          for (const tpl of list) {
+            const c = renderHeldItemBadge({ uid: "preview", templateId: tpl.id, level: 0 }, null);
+            c.style.cursor = playerData.towerDust >= FORGE_NEW_HELD_ITEM_DUST_COST ? "pointer" : "not-allowed";
+            c.addEventListener("click", () => {
+              const created = forgeHeldItemWithDust(playerData, tpl.id);
+              if (created) {
+                feedbackText = `Forjado: ${tpl.name} +0 (-${FORGE_NEW_HELD_ITEM_DUST_COST} ✨)!`;
+                onChanged?.();
+                fClose();
+                render();
+              }
+            });
+            fGrid.append(c);
+          }
+        };
+
+        searchInput.addEventListener("input", () => {
+          search = searchInput.value;
+          renderForge();
+        });
+
+        fTop.append(fTabs, searchInput);
+        fBody.append(fTop, fGrid);
+        renderForge();
+      });
+    });
+
+    recycleTabBtn.addEventListener("click", () => {
+      const eq = playerData.getEquippedHeldItemUids();
+      const targets = playerData.heldItems.filter((it) => {
+        if (eq.has(it.uid)) return false;
+        if (activeFilter === "all") return true;
+        return getHeldItemTemplate(it.templateId)?.category === activeFilter;
+      });
+      if (targets.length === 0) return;
+      const totalDust = targets.reduce((acc, it) => acc + getHeldItemRecycleDust(it.level), 0);
+      openConfirmModal(
+        "Reciclar Held Items",
+        `Reciclar ${targets.length} Held Item(ns) livre(s) por +${totalDust.toLocaleString("pt-BR")} ✨ Poeira da Torre?`,
+        `Reciclar (+${totalDust} ✨)`,
+        () => {
+          const gained = recycleHeldItems(
+            playerData,
+            new Set(targets.map((t) => t.uid))
+          );
+          if (gained > 0) {
+            slotA = null;
+            slotB = null;
+            feedbackText = `Reciclados ${targets.length} item(ns) por +${gained.toLocaleString("pt-BR")} ✨!`;
+            onChanged?.();
+            render();
+          }
+        }
+      );
+    });
+
+    topControls.append(filterRow);
+    body.append(dustBar, topControls, feedbackBanner, fusionPanel, grid);
     render();
   });
 }

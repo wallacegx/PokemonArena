@@ -63,6 +63,7 @@ interface SavePayload {
   pokedexCapturedShiny: number[];
   pokedexStats: Record<number, PokedexSpeciesStats>;
   heldItems?: HeldItemInstance[];
+  towerDust?: number;
   battleTowerMaxFloor?: number;
 }
 
@@ -78,6 +79,7 @@ export class PlayerDataStore {
   public mapBestTimes: Record<string, number> = {};
   public roster: PokemonInstance[] = [];
   public heldItems: HeldItemInstance[] = [];
+  public towerDust = 0;
   public battleTowerMaxFloor = 1;
 
   public pokedexSeen = new Set<number>();
@@ -134,6 +136,7 @@ export class PlayerDataStore {
     this.mapBestTimes = {};
     this.roster = [];
     this.heldItems = [];
+    this.towerDust = 0;
     this.battleTowerMaxFloor = 1;
     this.pokedexSeen.clear();
     this.pokedexCaptured.clear();
@@ -176,6 +179,7 @@ export class PlayerDataStore {
         level: Math.max(0, Math.min(MAX_HELD_ITEM_LEVEL, Number(hi.level) || 0)),
       }))
       : [];
+    this.towerDust = Math.max(0, Math.floor(Number(p.towerDust) || 0));
     this.battleTowerMaxFloor = Math.max(1, Math.min(100, Number(p.battleTowerMaxFloor) || 1));
     this.pokedexSeen = new Set(p.pokedexSeen ?? []);
     this.pokedexCaptured = new Set(p.pokedexCaptured ?? []);
@@ -202,6 +206,7 @@ export class PlayerDataStore {
       pokedexCapturedShiny: Array.from(this.pokedexCapturedShiny),
       pokedexStats: Object.fromEntries(this.pokedexStats.entries()),
       heldItems: this.heldItems,
+      towerDust: this.towerDust,
       battleTowerMaxFloor: this.battleTowerMaxFloor,
     };
     localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
@@ -314,6 +319,19 @@ export class PlayerDataStore {
     if (this.money < amount) return false;
     this.money -= amount;
     this.notify();
+    return true;
+  }
+
+  public addTowerDust(amount: number, shouldNotify = true): void {
+    this.towerDust = Math.max(0, Math.floor(this.towerDust + amount));
+    if (shouldNotify) this.notify();
+  }
+
+  public spendTowerDust(amount: number, shouldNotify = true): boolean {
+    const cost = Math.max(0, Math.floor(amount));
+    if (this.towerDust < cost) return false;
+    this.towerDust -= cost;
+    if (shouldNotify) this.notify();
     return true;
   }
 
