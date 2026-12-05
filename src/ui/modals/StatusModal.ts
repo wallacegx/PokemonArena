@@ -250,7 +250,7 @@ export function openStatusModal(
     // Allow touch scrolling inside the modal body on tablets/touch laptops;
     // touch-drag moves the floating window only from its header bar.
     if (e.pointerType !== "mouse" && !target?.closest(".status-float-header")) return;
-    if (target && target.closest("button, input, select, a, .tab-pill")) return;
+    if (target && target.closest("button, input, select, a, summary, details, .tab-pill")) return;
     if (e.button !== 0 && e.pointerType === "mouse") return;
 
     dragging = true;
@@ -888,7 +888,7 @@ export function openStatusModal(
       tmSummary.style.fontSize = "12px";
       tmSummary.style.fontWeight = "700";
       tmSummary.style.marginBottom = "6px";
-      tmSummary.textContent = `💿 TMs / HMs Compatíveis (${tmMoves.length})`;
+      tmSummary.textContent = `💿 TMs Compatíveis (${tmMoves.length})`;
       tmDetails.append(tmSummary);
 
       if (tmMoves.length === 0) {
