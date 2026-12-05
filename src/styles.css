@@ -1934,8 +1934,8 @@ body,
 .unit-boss-crown-row {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  margin-bottom: 0;
+  justify-content: center;
+  margin-bottom: -1px;
 }
 
 .unit-boss-crown {

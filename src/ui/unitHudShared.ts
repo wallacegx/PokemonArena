@@ -33,7 +33,7 @@ export function createUnitHudDom(opts: UnitHudBuildOptions): UnitHudDomRefs {
   if (opts.isBoss) {
     const crownRow = document.createElement("div");
     crownRow.className = "unit-boss-crown-row";
-    crownRow.innerHTML = `<img src="./assets/ui/crown.png" class="unit-boss-crown" alt="Boss" /><span class="unit-boss-pill">BOSS</span>`;
+    crownRow.innerHTML = `<img src="./assets/ui/crown.png" class="unit-boss-crown" alt="Boss" />`;
     hud.append(crownRow);
   }
 
