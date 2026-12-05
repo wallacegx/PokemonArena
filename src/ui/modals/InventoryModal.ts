@@ -4,7 +4,7 @@ import { getIvColorHex } from "../../core/IvColors";
 import { KANTO_BADGES, playerData } from "../../core/PlayerData";
 import type { PokemonInstance } from "../../core/PokemonInstance";
 import { ITEMS_CATALOG, type ItemDef } from "../../data/items";
-import { createPmdPortrait } from "../spriteThumb";
+import { createPmdPortrait, createTrimmedItemIcon } from "../spriteThumb";
 import { openEvolutionModal } from "./EvolutionModal";
 import { openModalOverlay } from "./modalUtils";
 import { openStatusModal } from "./StatusModal";
@@ -15,14 +15,7 @@ type InvCategoryFilter = "all" | "EGG" | "BALL" | "MISC";
 
 function renderItemIcon(def: ItemDef, sizePx: number): HTMLElement {
   if (def.icon) {
-    const img = document.createElement("img");
-    img.src = def.icon;
-    img.alt = def.name;
-    img.style.width = `${sizePx}px`;
-    img.style.height = `${sizePx}px`;
-    img.style.objectFit = "contain";
-    img.style.imageRendering = "pixelated";
-    return img;
+    return createTrimmedItemIcon(def.icon, def.name, sizePx, 2.4);
   }
   const badge = document.createElement("div");
   badge.style.width = `${sizePx}px`;
@@ -242,7 +235,7 @@ export function openInventoryModal(
           hatchBanner.style.gap = "10px";
           hatchBanner.style.padding = "8px";
 
-          hatchBanner.append(createPmdPortrait(hMon.dexId, hMon.isShiny, 44));
+          hatchBanner.append(createPmdPortrait(hMon.dexId, hMon.isShiny, 48, { trimPadding: true, maxUpscale: 2.2 }));
           const hInfo = document.createElement("div");
           hInfo.style.flex = "1";
           hInfo.style.minWidth = "0";
@@ -345,7 +338,7 @@ export function openInventoryModal(
               const chip = document.createElement("div");
               chip.className = "inv-hatch-mon";
               chip.title = `#${String(dexId).padStart(3, "0")} ${sp?.name ?? dexId}`;
-              chip.append(createPmdPortrait(dexId, false, 24));
+              chip.append(createPmdPortrait(dexId, false, 30, { trimPadding: true, maxUpscale: 1.9 }));
               poolWrap.append(chip);
             }
             details.append(poolWrap);
@@ -528,7 +521,7 @@ function openStoneTargetPicker(
       btn.style.padding = "8px";
       btn.disabled = playerData.getItemQty(stone.id) <= 0;
 
-      btn.append(createPmdPortrait(mon.dexId, mon.isShiny, 40));
+      btn.append(createPmdPortrait(mon.dexId, mon.isShiny, 40, { trimPadding: true, maxUpscale: 2.0 }));
       const lbl = document.createElement("div");
       lbl.style.fontSize = "12px";
       lbl.textContent = `${sp.name} → ${target.targetName}`;

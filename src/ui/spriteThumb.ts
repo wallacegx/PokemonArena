@@ -323,3 +323,118 @@ export function loadPmdSpriteFrame(dexId: number): Promise<PmdSpriteFrame | null
   frameLoading.set(dexId, p);
   return p;
 }
+
+const itemBoundsCache = new Map<
+  string,
+  Promise<{ minX: number; minY: number; w: number; h: number; imgW: number; imgH: number } | null>
+>();
+
+function getItemImageBounds(
+  src: string
+): Promise<{ minX: number; minY: number; w: number; h: number; imgW: number; imgH: number } | null> {
+  const existing = itemBoundsCache.get(src);
+  if (existing) return existing;
+
+  const p = new Promise<{
+    minX: number;
+    minY: number;
+    w: number;
+    h: number;
+    imgW: number;
+    imgH: number;
+  } | null>((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const imgW = img.naturalWidth;
+        const imgH = img.naturalHeight;
+        if (imgW <= 0 || imgH <= 0) {
+          resolve(null);
+          return;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = imgW;
+        canvas.height = imgH;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        const data = ctx.getImageData(0, 0, imgW, imgH).data;
+        let minX = imgW;
+        let minY = imgH;
+        let maxX = -1;
+        let maxY = -1;
+        for (let y = 0; y < imgH; y++) {
+          for (let x = 0; x < imgW; x++) {
+            const a = data[(y * imgW + x) * 4 + 3];
+            if (a > 12) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX < minX || maxY < minY) {
+          resolve(null);
+          return;
+        }
+        resolve({
+          minX,
+          minY,
+          w: maxX - minX + 1,
+          h: maxY - minY + 1,
+          imgW,
+          imgH,
+        });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+
+  itemBoundsCache.set(src, p);
+  return p;
+}
+
+export function createTrimmedItemIcon(
+  src: string,
+  alt: string,
+  displaySize = 36,
+  maxUpscale = 2.4
+): HTMLElement {
+  const box = document.createElement("div");
+  box.setAttribute("aria-label", alt);
+  box.style.width = `${displaySize}px`;
+  box.style.height = `${displaySize}px`;
+  box.style.display = "inline-flex";
+  box.style.alignItems = "center";
+  box.style.justifyContent = "center";
+  box.style.flexShrink = "0";
+  box.style.overflow = "hidden";
+  box.style.imageRendering = "pixelated";
+  box.style.backgroundRepeat = "no-repeat";
+  box.style.backgroundImage = `url("${src}")`;
+  box.style.backgroundSize = "contain";
+  box.style.backgroundPosition = "center";
+
+  void getItemImageBounds(src).then((bounds) => {
+    if (!bounds) return;
+    const scale = Math.min(displaySize / bounds.w, displaySize / bounds.h, maxUpscale);
+    const drawW = Math.round(bounds.w * scale);
+    const drawH = Math.round(bounds.h * scale);
+    const bgW = Math.round(bounds.imgW * scale);
+    const bgH = Math.round(bounds.imgH * scale);
+    box.style.width = `${drawW}px`;
+    box.style.height = `${drawH}px`;
+    box.style.backgroundSize = `${bgW}px ${bgH}px`;
+    box.style.backgroundPosition = `${-Math.round(bounds.minX * scale)}px ${-Math.round(bounds.minY * scale)}px`;
+  });
+
+  return box;
+}
