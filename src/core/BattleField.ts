@@ -56,7 +56,7 @@ export const WEATHER_META: Record<WeatherType, WeatherMeta> = {
     color: "#7dd3fc",
     tintHex: 0x93c5fd,
     tintAlpha: 0.11,
-    description: "Dano por ação (imunes: Ice) • Ativa Ice Body / Snow Cloak",
+    description: "Dano por ação (imunes: Ice) • Ativa Ice Body / Snow Cloak • -33% Solar Beam",
   },
 };
 

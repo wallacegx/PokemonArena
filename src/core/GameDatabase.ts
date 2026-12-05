@@ -72,10 +72,16 @@ const STAT_LABELS_PT: Record<string, string> = {
 
 export function formatMoveEffectSummary(
   eff: PmdoMoveEffectEntry | undefined,
-  chanceMult = 1
+  chanceMult = 1,
+  moveSlug?: string
 ): string {
-  if (!eff) return "";
   const parts: string[] = [];
+  if (moveSlug === "solar_beam" || moveSlug === "solar_blade") {
+    parts.push("No Sol: -50% CD • Chuva/Areia/Granizo: -33% dano");
+  } else if (moveSlug === "electro_shot") {
+    parts.push("Na Chuva: -50% CD");
+  }
+  if (!eff) return parts.join(" • ");
 
   if (eff.hits && eff.hits > 1) {
     parts.push(`${eff.hits}x hits`);

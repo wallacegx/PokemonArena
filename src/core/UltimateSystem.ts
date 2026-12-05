@@ -1585,7 +1585,7 @@ function buildDamagingUltimateSpec(
 
   const pctBonus = Math.round((damageMult - 1) * 100);
   const areaLabel = extraRadius > 0 ? ` + Área Ampliada (+${extraRadius})` : "";
-  const effText = formatMoveEffectSummary(db.getMoveEffect(mv.slug), 2);
+  const effText = formatMoveEffectSummary(db.getMoveEffect(mv.slug), 2, mv.slug);
   const effSuffix = effText ? ` (${effText})` : "";
   let description = `Supremo (${mv.type}): +${pctBonus}% de poder (${mv.category})${areaLabel}, acerto garantido e efeito dobrado${effSuffix}.`;
   if (mv.slug === "super_fang") {

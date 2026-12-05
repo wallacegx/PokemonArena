@@ -823,7 +823,7 @@ export function openStatusModal(
             <span style="font-size:10px;font-weight:700;color:#ffd54f;border:1px solid rgba(245,194,33,0.45);border-radius:4px;padding:1px 5px">Equipado</span>
           </div>
           <div style="font-size:11px;color:#dbe4f3;margin-top:2px">${equippedMove.category} • Pow ${equippedMove.base_power} • CD ${gameDb.getMoveCooldownSec(equippedMove).toFixed(1)}s • Acc ${equippedMove.accuracy}% • Alcance: ${formatRange(equippedMove.slug === "tackle" ? "IN_FRONT" : equippedMove.range)}</div>
-          ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(equippedMove.slug)); return ef ? `<div style="font-size:10.5px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
+          ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(equippedMove.slug), 1, equippedMove.slug); return ef ? `<div style="font-size:10.5px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
         `;
         tabPanel.append(activeCard);
       }
@@ -864,7 +864,7 @@ export function openStatusModal(
             <span style="font-size:10px;font-weight:800;color:${badgeColor};background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.18);border-radius:4px;padding:1px 5px;flex-shrink:0">${badgeText}</span>
           </div>
           <div style="font-size:10.5px;opacity:0.85;text-align:left;margin-top:2px">${mv.category} • Pow ${mv.base_power} • CD ${gameDb.getMoveCooldownSec(mv).toFixed(1)}s • Alcance: ${formatRange(mv.slug === "tackle" ? "IN_FRONT" : mv.range)}</div>
-          ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug)); return ef ? `<div style="font-size:10px;color:#fde047;text-align:left;margin-top:2px">✨ ${ef}</div>` : ""; })()}
+          ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug), 1, mv.slug); return ef ? `<div style="font-size:10px;color:#fde047;text-align:left;margin-top:2px">✨ ${ef}</div>` : ""; })()}
         `;
         if (isAlly && unlocked) {
           btn.addEventListener("click", () => {
@@ -916,7 +916,7 @@ export function openStatusModal(
               <span style="font-size:10px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,0.16);border:1px solid rgba(125,211,252,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">${isEq ? "TM • Equipado" : "TM"}</span>
             </div>
             <div style="font-size:10.5px;color:#9aa7c2;margin-top:2px">${mv.category} • Pow ${mv.base_power} • CD ${gameDb.getMoveCooldownSec(mv).toFixed(1)}s • Alcance: ${formatRange(mv.slug === "tackle" ? "IN_FRONT" : mv.range)}</div>
-            ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug)); return ef ? `<div style="font-size:10px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
+            ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug), 1, mv.slug); return ef ? `<div style="font-size:10px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
           `;
           tmList.append(card);
         }
