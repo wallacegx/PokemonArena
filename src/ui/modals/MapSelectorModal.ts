@@ -211,12 +211,7 @@ export function openMapSelectorModal(
     regionsCloseBtn.textContent = "Voltar";
     regionsCloseBtn.addEventListener("click", close);
 
-    const regionsContinueBtn = document.createElement("button");
-    regionsContinueBtn.type = "button";
-    regionsContinueBtn.className = "btn btn-primary";
-    regionsContinueBtn.textContent = `Continuar (${selectedMap.name})`;
-
-    regionsFooter.append(regionsCloseBtn, regionsContinueBtn);
+    regionsFooter.append(regionsCloseBtn);
     regionsView.append(regionsHeader, regionsGrid, regionsFooter);
 
     // View 2: Selected region maps + preview
@@ -874,14 +869,12 @@ export function openMapSelectorModal(
       activeResizeObserver = null;
       layout.style.display = "none";
       regionsView.style.display = "flex";
-      regionsContinueBtn.textContent = `Continuar (${selectedMap.name})`;
       renderRegions();
     };
 
     backRegionsBtn.addEventListener("click", showRegionsView);
-    regionsContinueBtn.addEventListener("click", () => showMapsForRegion(selectedMap.gen || 1));
 
-    showRegionsView();
+    showMapsForRegion(selectedMap.gen || 1);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
