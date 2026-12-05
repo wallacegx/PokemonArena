@@ -27,6 +27,7 @@ export interface SerializedPokemonInstance {
   basicMoveSlug: string;
   ivs: CalculatedStats;
   heldItemIds?: string[];
+  learnedTms?: string[];
   isFavorite?: boolean;
 }
 
@@ -42,6 +43,7 @@ export class PokemonInstance {
   public basicMoveSlug: string;
   public ivs: CalculatedStats;
   public heldItemIds: string[] = [];
+  public learnedTms: string[] = [];
   public isFavorite = false;
   public isBoss = false;
 
@@ -58,6 +60,9 @@ export class PokemonInstance {
     this.ivs = data.ivs;
     this.heldItemIds = Array.isArray(data.heldItemIds)
       ? data.heldItemIds.filter(Boolean).slice(0, MAX_HELD_ITEM_SLOTS)
+      : [];
+    this.learnedTms = Array.isArray(data.learnedTms)
+      ? Array.from(new Set(data.learnedTms.filter(Boolean)))
       : [];
     this.isFavorite = Boolean(data.isFavorite);
   }
@@ -173,6 +178,16 @@ export class PokemonInstance {
     return db.getMove(this.basicMoveSlug);
   }
 
+  public hasLearnedTm(slug: string): boolean {
+    return this.learnedTms.includes(slug) || this.basicMoveSlug === slug;
+  }
+
+  public learnTm(slug: string): void {
+    if (slug && !this.learnedTms.includes(slug)) {
+      this.learnedTms.push(slug);
+    }
+  }
+
   public getAbility(db: GameDatabase): string {
     if (this.ability) return this.ability;
     const fallback = db.getPokemon(this.dexId)?.abilities?.[0] ?? "";
@@ -261,6 +276,7 @@ export class PokemonInstance {
       basicMoveSlug: this.basicMoveSlug,
       ivs: { ...this.ivs },
       heldItemIds: [...this.heldItemIds],
+      ...(this.learnedTms.length > 0 ? { learnedTms: [...this.learnedTms] } : {}),
       ...(this.isFavorite ? { isFavorite: true } : {}),
     };
   }

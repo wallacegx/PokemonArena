@@ -386,6 +386,7 @@ export function openStatusModal(
   body.append(topCard);
 
   let activeTab: StatusTab = requestedTab;
+  let tmDetailsOpen = false;
 
   const tabStrip = document.createElement("div");
   tabStrip.className = "tab-strip";
@@ -879,8 +880,11 @@ export function openStatusModal(
       tabPanel.append(moveList);
 
       const tmDetails = document.createElement("details");
-      tmDetails.open = false;
+      tmDetails.open = tmDetailsOpen;
       tmDetails.style.marginTop = "10px";
+      tmDetails.addEventListener("toggle", () => {
+        tmDetailsOpen = tmDetails.open;
+      });
 
       const tmSummary = document.createElement("summary");
       tmSummary.style.cursor = "pointer";
@@ -905,19 +909,80 @@ export function openStatusModal(
 
         for (const mv of tmMoves) {
           const isEq = instance.basicMoveSlug === mv.slug;
-          const card = document.createElement("div");
-          card.style.background = isEq ? "rgba(245, 194, 33, 0.14)" : "rgba(255, 255, 255, 0.04)";
-          card.style.border = `1px solid ${isEq ? "rgba(245, 194, 33, 0.72)" : "rgba(255, 255, 255, 0.12)"}`;
-          card.style.borderRadius = "6px";
-          card.style.padding = "6px 8px";
+          const isOwned = isAlly && instance.hasLearnedTm(mv.slug);
+          const price = gameDb.getTmPrice(mv);
+          const canAfford = playerData.money >= price;
+
+          const card = document.createElement(isAlly ? "button" : "div");
+          if (card instanceof HTMLButtonElement) {
+            card.type = "button";
+            card.className = `btn ${isEq ? "btn-accent" : "btn-card"}`;
+            card.style.flexDirection = "column";
+            card.style.alignItems = "stretch";
+            card.style.textAlign = "left";
+            card.style.padding = "7px 8px";
+            if (!isOwned && !canAfford) {
+              card.style.opacity = "0.62";
+              card.title = `Gold insuficiente (precisa ${price} G)`;
+            } else if (isOwned && !isEq) {
+              card.title = `Equipar ${mv.name} (já comprado neste Pokémon)`;
+            } else if (!isOwned) {
+              card.title = `Comprar ${mv.name} para ${species.name} por ${price} G`;
+            }
+          } else {
+            card.style.background = isEq ? "rgba(245, 194, 33, 0.14)" : "rgba(255, 255, 255, 0.04)";
+            card.style.border = `1px solid ${isEq ? "rgba(245, 194, 33, 0.72)" : "rgba(255, 255, 255, 0.12)"}`;
+            card.style.borderRadius = "6px";
+            card.style.padding = "6px 8px";
+          }
+
+          let badgeHtml: string;
+          if (isEq) {
+            badgeHtml = `<span style="font-size:10px;font-weight:800;color:#ffd54f;background:rgba(245,194,33,0.16);border:1px solid rgba(245,194,33,0.5);border-radius:4px;padding:1px 5px;flex-shrink:0">TM • Equipado</span>`;
+          } else if (isOwned) {
+            badgeHtml = `<span style="font-size:10px;font-weight:800;color:#6ef5a4;background:rgba(46,191,107,0.16);border:1px solid rgba(110,245,164,0.45);border-radius:4px;padding:1px 5px;flex-shrink:0">TM • Comprado</span>`;
+          } else if (isAlly && !canAfford) {
+            badgeHtml = `<span style="font-size:10px;font-weight:800;color:#fb7185;background:rgba(224,66,66,0.14);border:1px solid rgba(251,113,133,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">TM • ${price} G</span>`;
+          } else {
+            badgeHtml = `<span style="font-size:10px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,0.16);border:1px solid rgba(125,211,252,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">TM • ${price} G</span>`;
+          }
+
           card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%">
               <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:${isEq ? "#ffd54f" : "#e5ecf6"}">${mv.name} ${renderMoveTypePill(mv.type)}</span>
-              <span style="font-size:10px;font-weight:800;color:#7dd3fc;background:rgba(14,165,233,0.16);border:1px solid rgba(125,211,252,0.4);border-radius:4px;padding:1px 5px;flex-shrink:0">${isEq ? "TM • Equipado" : `TM • ${gameDb.getTmPrice(mv)} G`}</span>
+              ${badgeHtml}
             </div>
             <div style="font-size:10.5px;color:#9aa7c2;margin-top:2px">${mv.category} • Pow ${mv.base_power} • CD ${gameDb.getMoveCooldownSec(mv).toFixed(1)}s • Alcance: ${formatRange(mv.slug === "tackle" ? "IN_FRONT" : mv.range)}</div>
             ${(() => { const ef = formatMoveEffectSummary(gameDb.getMoveEffect(mv.slug), 1, mv.slug); return ef ? `<div style="font-size:10px;color:#fde047;margin-top:2px">✨ ${ef}</div>` : ""; })()}
           `;
+
+          if (isAlly && !isEq) {
+            card.addEventListener("click", () => {
+              if (instance.hasLearnedTm(mv.slug)) {
+                instance.learnTm(mv.slug);
+                instance.basicMoveSlug = mv.slug;
+                playerData.notify();
+                onUpdated?.();
+                renderTab();
+                return;
+              }
+              if (playerData.money < price) return;
+              openConfirmModal(
+                "Comprar TM",
+                `Ensinar TM ${mv.name} para ${species.name} por ${price} G? (Fica salvo apenas neste Pokémon.)`,
+                `Comprar (${price} G)`,
+                () => {
+                  if (!playerData.spendMoney(price)) return;
+                  instance.learnTm(mv.slug);
+                  instance.basicMoveSlug = mv.slug;
+                  playerData.notify();
+                  onUpdated?.();
+                  renderTab();
+                }
+              );
+            });
+          }
+
           tmList.append(card);
         }
         tmDetails.append(tmList);
