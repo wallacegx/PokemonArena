@@ -1676,12 +1676,37 @@ export class ArenaScene extends Phaser.Scene {
     }
   }
 
+  private updateOcclusionAlphas(): void {
+    for (const front of this.allUnits) {
+      if (front.estaDerrotado || !front.isSpriteRevealed()) {
+        front.setOcclusionFade(false);
+        continue;
+      }
+      if (front.hudOffsetY < 26) {
+        front.setOcclusionFade(false);
+        continue;
+      }
+      let blocksBack = false;
+      for (const back of this.allUnits) {
+        if (back === front || back.estaDerrotado || !back.isSpriteRevealed()) continue;
+        if (back.gridX !== front.gridX) continue;
+        const dy = front.gridY - back.gridY;
+        if (dy === 1 || (dy === 2 && front.hudOffsetY >= 40)) {
+          blocksBack = true;
+          break;
+        }
+      }
+      front.setOcclusionFade(blocksBack);
+    }
+  }
+
   public update(_time: number, deltaMs: number): void {
     const worldW = this.gridWidth * TILE_SIZE;
     const worldH = this.gridHeight * TILE_SIZE;
     for (const u of this.allUnits) {
       u.syncHudPosition(worldW, worldH);
     }
+    this.updateOcclusionAlphas();
     if (!this.battleStarted || this.battleFinished) return;
     const stepMs = 50 / this.speedMult;
     this.tickAccumulator = Math.min(this.tickAccumulator + deltaMs, stepMs * 4);

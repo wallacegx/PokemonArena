@@ -346,6 +346,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
   public killedBy: { sourceName: string; moveName: string; damage: number; isUltimate?: boolean } | null = null;
 
   public hudOffsetY = 22;
+  private isOccludedFront = false;
 
   private db: GameDatabase;
   private sprite: Phaser.GameObjects.Sprite;
@@ -600,6 +601,18 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       this.qmarkEl.style.left = `${xPct}%`;
       this.qmarkEl.style.top = `${(this.y / worldH) * 100}%`;
     }
+  }
+
+  public isSpriteRevealed(): boolean {
+    return this.revealed;
+  }
+
+  public setOcclusionFade(occluded: boolean): void {
+    this.isOccludedFront = occluded;
+    if (this.estaDerrotado || this.semiInvulnState !== "NONE" || !this.sprite?.scene) {
+      return;
+    }
+    this.sprite.setAlpha(occluded ? 0.58 : 1);
   }
 
   public get uniqueId(): string {
@@ -997,6 +1010,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
     this.semiInvulnState = "NONE";
     this.scene?.tweens?.killTweensOf([this.sprite, this.shadow]);
     this.sprite?.setY(this.baseSpriteOffsetY);
+    this.isOccludedFront = false;
     this.sprite?.setAlpha(1);
     this.shadow?.setScale(1, 1);
     this.shadow?.setAlpha(1);
@@ -2817,7 +2831,7 @@ export class ArenaUnit extends Phaser.GameObjects.Container implements BattleUni
       this.scene?.tweens?.killTweensOf([this.sprite, this.shadow]);
       if (!this.estaDerrotado && this.sprite?.scene) {
         this.sprite.setY(origY);
-        this.sprite.setAlpha(1);
+        this.sprite.setAlpha(this.isOccludedFront ? 0.58 : 1);
       }
       if (!this.estaDerrotado && this.shadow?.scene) {
         this.shadow.setScale(1, 1);
