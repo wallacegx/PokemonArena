@@ -603,17 +603,42 @@ function openStoneTargetPicker(
     for (const mon of eligible) {
       const sp = mon.getSpecies(gameDb);
       const target = gameDb.getItemEvolutionTarget(mon.dexId, stone.id)!;
+      const ivPct = mon.getIvPerfectionPercentage();
+      const ivColor = getIvColorHex(ivPct);
+      const unitGen = Math.max(1, mon.gen || 1);
+      const badgeGen = Math.min(5, unitGen);
+      const romanGen = GEN_ROMAN[unitGen - 1] ?? `G${unitGen}`;
+
       const btn = document.createElement("button");
       btn.className = "btn btn-card";
       btn.style.flexDirection = "column";
+      btn.style.alignItems = "center";
+      btn.style.gap = "4px";
       btn.style.padding = "8px";
+      btn.style.borderColor = ivColor;
       btn.disabled = playerData.getItemQty(stone.id) <= 0;
 
+      const topMeta = document.createElement("div");
+      topMeta.style.display = "flex";
+      topMeta.style.alignItems = "center";
+      topMeta.style.justifyContent = "center";
+      topMeta.style.gap = "5px";
+      topMeta.innerHTML = `<span class="unit-micro-plate gen-${badgeGen}">${romanGen} · Lv.${mon.currentLevel}</span>${mon.isShiny ? `<span style="color:#fde047;font-size:12px">★</span>` : ""}${mon.isFavorite ? `<span style="color:#ff4d6d;font-size:12px">♥</span>` : ""}`;
+      btn.append(topMeta);
+
       btn.append(createPmdPortrait(mon.dexId, mon.isShiny, 40, { trimPadding: true, maxUpscale: 2.0 }));
+
       const lbl = document.createElement("div");
       lbl.style.fontSize = "12px";
+      lbl.style.fontWeight = "800";
       lbl.textContent = `${sp.name} → ${target.targetName}`;
       btn.append(lbl);
+
+      const sub = document.createElement("div");
+      sub.style.fontSize = "11px";
+      sub.style.color = "#cbd5e1";
+      sub.innerHTML = `${mon.nature} • IV <strong style="color:${ivColor}">${ivPct.toFixed(0)}%</strong>`;
+      btn.append(sub);
 
       btn.addEventListener("click", () => {
         if (playerData.getItemQty(stone.id) <= 0) return;
