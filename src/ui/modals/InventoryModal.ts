@@ -205,11 +205,11 @@ export function openInventoryModal(
             slot.append(gBadge);
           }
 
-          if (def.category === "EGG" && qty >= 5 && eggSystem.getNextEggRarityId(id)) {
+          if (def.category === "EGG" && qty >= 3 && eggSystem.getNextEggRarityId(id)) {
             const fuseTag = document.createElement("span");
             fuseTag.className = "inv-slot-fuse-tag";
-            fuseTag.textContent = "5+";
-            fuseTag.title = "Pronto para fundir 5 → 1!";
+            fuseTag.textContent = "3+";
+            fuseTag.title = "Pronto para fundir 3 → 1!";
             slot.append(fuseTag);
           }
 
@@ -463,13 +463,13 @@ export function openInventoryModal(
               fuseBtn.type = "button";
               fuseBtn.className = "btn btn-accent";
               fuseBtn.style.flex = "1";
-              fuseBtn.disabled = selQty < 5;
+              fuseBtn.disabled = selQty < 3;
               fuseBtn.textContent =
-                selQty >= 5
-                  ? `🧬 Fundir 5 → 1 ${nextMeta.label}`
-                  : `🧬 Fundir 5 → 1 (${selQty}/5)`;
+                selQty >= 3
+                  ? `🧬 Fundir 3 → 1 ${nextMeta.label}`
+                  : `🧬 Fundir 3 → 1 (${selQty}/3)`;
               fuseBtn.addEventListener("click", () => {
-                const created = eggSystem.fuseFiveEggs(eggDef.id);
+                const created = eggSystem.fuseEggs(eggDef.id);
                 if (!created) return;
                 if (playerData.getItemQty(eggDef.id) <= 0) {
                   selectedItemId = created.id;

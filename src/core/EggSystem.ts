@@ -58,7 +58,7 @@ export const EGG_RARITY_META: EggRarityMeta[] = [
     color: "#596b94",
     minIv: 0,
     shinyChance: 1 / 2048,
-    mysteryLegendPct: 1,
+    mysteryLegendPct: 0.4,
   },
   {
     rarity: 1,
@@ -68,7 +68,7 @@ export const EGG_RARITY_META: EggRarityMeta[] = [
     color: "#32cd32",
     minIv: 17,
     shinyChance: 1 / 1024,
-    mysteryLegendPct: 5,
+    mysteryLegendPct: 1.5,
   },
   {
     rarity: 2,
@@ -78,7 +78,7 @@ export const EGG_RARITY_META: EggRarityMeta[] = [
     color: "#4169e1",
     minIv: 20,
     shinyChance: 1 / 512,
-    mysteryLegendPct: 15,
+    mysteryLegendPct: 5,
   },
   {
     rarity: 3,
@@ -88,7 +88,7 @@ export const EGG_RARITY_META: EggRarityMeta[] = [
     color: "#8a2be2",
     minIv: 24,
     shinyChance: 1 / 256,
-    mysteryLegendPct: 25,
+    mysteryLegendPct: 16,
   },
   {
     rarity: 4,
@@ -381,7 +381,6 @@ class EggSystemManager {
   public getNextEggRarityId(eggId: string): string | null {
     const egg = this.getEgg(eggId);
     if (!egg) return null;
-    if (egg.groupId === "Mystery") return null;
     if (egg.rarity >= 4) return null;
 
     const curWord = RARITY_SUFFIX_WORDS[egg.rarity];
@@ -392,17 +391,21 @@ class EggSystemManager {
     return this.eggsById.has(nextId) ? nextId : null;
   }
 
-  public fuseFiveEggs(eggId: string): EggDef | null {
+  public fuseEggs(eggId: string): EggDef | null {
     const canonId = migrateLegacyItemId(eggId);
     const nextId = this.getNextEggRarityId(canonId);
     if (!nextId) return null;
     const nextEgg = this.eggsById.get(nextId);
     if (!nextEgg) return null;
 
-    if (playerData.getItemQty(canonId) < 5) return null;
-    playerData.removeItem(canonId, 5);
+    if (playerData.getItemQty(canonId) < 3) return null;
+    playerData.removeItem(canonId, 3);
     playerData.addItem(nextId, 1);
     return nextEgg;
+  }
+
+  public fuseFiveEggs(eggId: string): EggDef | null {
+    return this.fuseEggs(eggId);
   }
 
   private rollMysteryLegendaryDex(eggGen: number): number {
