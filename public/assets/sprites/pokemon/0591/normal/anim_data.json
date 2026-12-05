@@ -1,0 +1,112 @@
+{
+  "sprite_id": "0591",
+  "variant": "normal",
+  "dex_id": 591,
+  "name": "Amoonguss",
+  "form": "normal",
+  "shadow_size": 1,
+  "frame_rate_base": 60,
+  "direction_order": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "animations": {
+    "Idle": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "SheetWidth": 64,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        12
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Walk": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": null,
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "SheetWidth": 192,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 3,
+      "Durations": [
+        6,
+        6,
+        6
+      ],
+      "RushFrame": -1,
+      "HitFrame": 1,
+      "ReturnFrame": -1
+    },
+    "Attack": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": "Walk",
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "SheetWidth": 192,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 3,
+      "Durations": [
+        6,
+        6,
+        6
+      ],
+      "RushFrame": -1,
+      "HitFrame": 1,
+      "ReturnFrame": -1
+    },
+    "Hurt": {
+      "Sheet": "Idle-Anim.png",
+      "SourceAnim": "Idle",
+      "CopyOf": "Idle",
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "SheetWidth": 64,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 1,
+      "Durations": [
+        12
+      ],
+      "RushFrame": -1,
+      "HitFrame": -1,
+      "ReturnFrame": -1
+    },
+    "Special": {
+      "Sheet": "Walk-Anim.png",
+      "SourceAnim": "Walk",
+      "CopyOf": "Walk",
+      "FrameWidth": 64,
+      "FrameHeight": 64,
+      "SheetWidth": 192,
+      "SheetHeight": 512,
+      "Directions": 8,
+      "FrameCount": 3,
+      "Durations": [
+        6,
+        6,
+        6
+      ],
+      "RushFrame": -1,
+      "HitFrame": 1,
+      "ReturnFrame": -1
+    }
+  }
+}
