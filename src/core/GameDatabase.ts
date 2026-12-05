@@ -1065,7 +1065,7 @@ export class GameDatabase {
         out.push(mv);
       }
     }
-    return out.sort((a, b) => a.name.localeCompare(b.name));
+    return out.sort((a, b) => this.getTmPrice(a) - this.getTmPrice(b) || a.name.localeCompare(b.name));
   }
 
   public getMoveEffect(slug: string): PmdoMoveEffectEntry | undefined {
