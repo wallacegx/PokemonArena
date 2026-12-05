@@ -163,5 +163,4 @@ export const SHOP_ITEM_IDS = [
   "PokeBall",
   "GreatBall",
   "UltraBall",
-  "TradeCable",
 ];
