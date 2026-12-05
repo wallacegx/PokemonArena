@@ -3,6 +3,7 @@ import {
   CAPTURE_SPEED_LIMIT_SECONDS,
   getCaptureSpeedBonusPercent,
   getChancePreview,
+  resolveBallMultiplier,
 } from "../../core/CaptureManager";
 import { isNoCaptureBattle } from "../../data/kantoMaps";
 import { EGG_RARITY_META, type DroppedLootItem } from "../../core/EggSystem";
@@ -16,7 +17,7 @@ import type { BattleResultSummary, UnitBattleStats } from "../../phaser/ArenaSce
 import { createPmdPortrait } from "../spriteThumb";
 import { openModalOverlay } from "./modalUtils";
 
-const BALL_PRIORITY = ["PokeBall", "GreatBall", "UltraBall"];
+const BALL_PRIORITY = ["PokeBall", "GreatBall", "UltraBall", "QuickBall", "TimerBall", "HeavyBall", "RepeatBall", "DuskBall", "SunBall"];
 
 const STAT_ABBR: Record<StatKey, string> = {
   hp: "HP",
@@ -519,14 +520,26 @@ export function openPostBattleModal(
 
         const renderBallsAndTargets = () => {
           ballRow.innerHTML = "";
+          const now = new Date();
           for (const ballId of BALL_PRIORITY) {
             const def = ITEMS_CATALOG[ballId];
+            if (!def) continue;
             const qty = playerData.getItemQty(ballId);
-            const mult = def.catchMultiplier ?? 1;
+            let multText = `${def.catchMultiplier ?? 1}x`;
+            if (ballId === "QuickBall" || ballId === "TimerBall" || ballId === "DuskBall" || ballId === "SunBall") {
+              const r = resolveBallMultiplier(ballId, { battleSeconds: summary.durationSeconds, date: now });
+              multText = `${r.multiplier}x`;
+            } else if (ballId === "HeavyBall") {
+              multText = "1–5.5x";
+            } else if (ballId === "RepeatBall") {
+              multText = "1–6x";
+            }
             const btn = document.createElement("button");
             btn.className = `btn capture-ball-btn ${selectedBall === ballId ? "btn-accent is-selected" : "btn-card"}`;
             btn.disabled = qty <= 0 || captureResolved;
-            btn.innerHTML = `<span>${def.name} (${qty})</span><span class="capture-ball-mult">${mult}x</span>`;
+            btn.title = def.description;
+            const iconHtml = def.icon ? `<img src="${def.icon}" alt="" style="width:16px;height:16px;object-fit:contain;image-rendering:pixelated" />` : "";
+            btn.innerHTML = `${iconHtml}<span>${def.name} (${qty})</span><span class="capture-ball-mult">${multText}</span>`;
             btn.addEventListener("click", () => {
               selectedBall = ballId;
               renderBallsAndTargets();
@@ -535,13 +548,18 @@ export function openPostBattleModal(
           }
 
           targetsGrid.innerHTML = "";
-          const ballDef = ITEMS_CATALOG[selectedBall];
-          const ballMult = ballDef?.catchMultiplier ?? 1.0;
           const ballQty = playerData.getItemQty(selectedBall);
 
           catchable.forEach((enemy) => {
             const species = enemy.getSpecies(gameDb);
             const catchRate = gameDb.getCatchRate(enemy.dexId);
+            const alreadyCaught = playerData.pokedexCaptured.has(enemy.dexId);
+            const { multiplier: ballMult, reason: ballReason } = resolveBallMultiplier(selectedBall, {
+              battleSeconds: summary.durationSeconds,
+              weightKg: species.weight_kg ?? 0,
+              alreadyCaught,
+              date: now,
+            });
             const chance = getChancePreview(
               catchRate,
               enemy.currentLevel,
@@ -549,7 +567,6 @@ export function openPostBattleModal(
               ballMult,
               isTutorialCapture
             );
-            const alreadyCaught = playerData.pokedexCaptured.has(enemy.dexId);
             const prevBestIv = playerData.pokedexStats.get(enemy.dexId)?.bestPerfection ?? 0;
 
             const card = document.createElement("button");
@@ -607,7 +624,7 @@ export function openPostBattleModal(
             const chanceLbl = document.createElement("div");
             chanceLbl.className = "capture-chance-lbl";
             chanceLbl.style.color = chanceColor;
-            chanceLbl.textContent = `Chance: ${chance.toFixed(1)}%`;
+            chanceLbl.textContent = ballReason ? `Chance: ${chance.toFixed(1)}% (${ballMult}x • ${ballReason})` : `Chance: ${chance.toFixed(1)}%`;
 
             const chanceBar = document.createElement("div");
             chanceBar.className = "capture-chance-bar";

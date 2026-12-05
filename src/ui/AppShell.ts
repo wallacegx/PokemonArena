@@ -12,6 +12,7 @@ import {
   getHeldItemRarity,
   getHeldItemTemplate,
 } from "../data/heldItems";
+import { isDaytime } from "../core/CaptureManager";
 import { isNoCaptureBattle } from "../data/kantoMaps";
 import { ArenaScene, type BattleResultSummary } from "../phaser/ArenaScene";
 import { GRID_HEIGHT, GRID_WIDTH, TILE_SIZE } from "../phaser/ArenaUnit";
@@ -50,6 +51,7 @@ export class AppShell {
 
   private goldTextEl!: HTMLElement;
   private capTextEl!: HTMLButtonElement;
+  private dayNightEl!: HTMLElement;
   private allyCounterEl!: HTMLElement;
   private stageBadgeEl!: HTMLElement;
   private timerBadgeEl!: HTMLElement;
@@ -76,6 +78,18 @@ export class AppShell {
 
   constructor(root: HTMLElement) {
     this.root = root;
+  }
+
+  private updateDayNightUi(): void {
+    if (!this.dayNightEl) return;
+    const day = isDaytime();
+    this.dayNightEl.textContent = day ? "☀️ Dia" : "🌙 Noite";
+    this.dayNightEl.classList.toggle("is-day", day);
+    this.dayNightEl.classList.toggle("is-night", !day);
+    this.dayNightEl.title = day
+      ? "Período atual: Dia (06h–17h59) • Sun Ball 4x e Eevee → Espeon"
+      : "Período atual: Noite (18h–05h59) • Dusk Ball 4x e Eevee → Umbreon";
+    this.arenaWrapperEl?.classList.toggle("is-night-ambience", !day);
   }
 
   private updateWeatherBadge(snap: WeatherSnapshot): void {
@@ -263,10 +277,14 @@ export class AppShell {
       openInventoryModal(() => this.renderRoster(), "badges")
     );
 
+    this.dayNightEl = document.createElement("div");
+    this.dayNightEl.className = "day-night-pill";
+
     this.goldTextEl = document.createElement("div");
     this.goldTextEl.className = "gold-pill";
 
-    topRight.append(this.capTextEl, this.goldTextEl);
+    topRight.append(this.dayNightEl, this.capTextEl, this.goldTextEl);
+    window.setInterval(() => this.updateDayNightUi(), 60_000);
     topBar.append(navTabs, topRight);
 
     // 2. Main Body (Arena + Right Sidebar)
@@ -652,6 +670,7 @@ export class AppShell {
   private refreshHeaderStats(): void {
     this.goldTextEl.innerHTML = `<img src="./assets/ui/moeda.png" class="coin-icon" alt="G" /><span>${playerData.money} G</span>`;
     this.capTextEl.textContent = `Level Cap: ${playerData.getCurrentLevelCap()}`;
+    this.updateDayNightUi();
     if (this.towerBtn) {
       this.towerBtn.style.display = playerData.isBattleTowerUnlocked() ? "inline-flex" : "none";
     }

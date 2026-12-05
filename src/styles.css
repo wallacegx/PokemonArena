@@ -94,6 +94,36 @@ body,
   font-size: 12px;
 }
 
+.day-night-pill {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.day-night-pill.is-day {
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+.day-night-pill.is-night {
+  color: #c4b5fd;
+  border-color: rgba(139, 92, 246, 0.55);
+  background: rgba(30, 27, 75, 0.75);
+}
+
+.arena-wrapper.is-night-ambience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(circle at center, rgba(15, 23, 66, 0.10) 0%, rgba(10, 15, 44, 0.28) 100%);
+}
+
 /* Buttons matching UIThemeHelper.gd */
 .btn {
   display: inline-flex;
