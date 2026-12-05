@@ -56,6 +56,8 @@ const STATUS_LABELS_PT: Record<string, string> = {
   SLEEP: "Sono",
   FREEZE: "Congelar",
   FLINCH: "Flinch",
+  IMMOBILIZED: "Imobilizado",
+  TRI_ATTACK: "Queimar/Paralisar/Congelar",
 };
 
 const STAT_LABELS_PT: Record<string, string> = {
