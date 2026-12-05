@@ -25,14 +25,14 @@ import { openConfirmModal, openModalOverlay } from "./modalUtils";
 
 const CATEGORY_FILTERS: Array<{ id: "all" | HeldItemCategory; label: string }> = [
   { id: "all", label: "Todos" },
-  { id: "stat", label: "Stats" },
-  { id: "tradeoff", label: "Trade-off" },
-  { id: "type_boost", label: "Damage Buff" },
-  { id: "type_reduction", label: "Resist Buff" },
+  { id: "stat", label: "Atributos" },
+  { id: "tradeoff", label: "Troca (±)" },
+  { id: "type_boost", label: "+Dano" },
+  { id: "type_reduction", label: "Resistência" },
   { id: "sustain", label: "Sustentação" },
-  { id: "scaling", label: "Scaling 90s" },
-  { id: "allin", label: "All-In 30s" },
-  { id: "reactive", label: "Reativos" },
+  { id: "scaling", label: "Crescente" },
+  { id: "allin", label: "Ímpeto" },
+  { id: "reactive", label: "Especiais" },
 ];
 
 export function renderHeldItemBadge(
