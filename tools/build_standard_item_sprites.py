@@ -21,6 +21,18 @@ STANDARD_MAP = {
     "ice_stone.png": "ice-stone",
     "oval_stone.png": "oval-stone",
     "happiness_stone.png": "soothe-bell",
+    "electirizer.png": "electirizer",
+    "magmarizer.png": "magmarizer",
+    "protector.png": "protector",
+    "reaper_cloth.png": "reaper-cloth",
+    "prism_scale.png": "prism-scale",
+    "kings_rock.png": "kings-rock",
+    "dragon_scale.png": "dragon-scale",
+    "metal_coat.png": "metal-coat",
+    "razor_fang.png": "razor-fang",
+    "razor_claw.png": "razor-claw",
+    "up_grade.png": "up-grade",
+    "dubious_disc.png": "dubious-disc",
 }
 
 

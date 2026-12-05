@@ -227,14 +227,14 @@ const PMDO_ITEM_MAP: Record<string, { itemId: string; label: string }> = {
   evo_dawn_stone: { itemId: "DawnStone", label: "Dawn Stone" },
   evo_ice_stone: { itemId: "IceStone", label: "Ice Stone" },
   evo_link_cable: { itemId: "TradeCable", label: "Trade Cable" },
-  evo_kings_rock: { itemId: "TradeCable", label: "Trade Cable" },
-  evo_electirizer: { itemId: "TradeCable", label: "Trade Cable" },
-  evo_magmarizer: { itemId: "TradeCable", label: "Trade Cable" },
-  evo_protector: { itemId: "TradeCable", label: "Trade Cable" },
-  evo_reaper_cloth: { itemId: "TradeCable", label: "Trade Cable" },
-  evo_prism_scale: { itemId: "TradeCable", label: "Trade Cable" },
-  held_metal_coat: { itemId: "TradeCable", label: "Trade Cable" },
-  held_dragon_scale: { itemId: "TradeCable", label: "Trade Cable" },
+  evo_kings_rock: { itemId: "KingsRock", label: "King's Rock" },
+  evo_electirizer: { itemId: "Electirizer", label: "Electirizer" },
+  evo_magmarizer: { itemId: "Magmarizer", label: "Magmarizer" },
+  evo_protector: { itemId: "Protector", label: "Protector" },
+  evo_reaper_cloth: { itemId: "ReaperCloth", label: "Reaper Cloth" },
+  evo_prism_scale: { itemId: "PrismScale", label: "Prism Scale" },
+  held_metal_coat: { itemId: "MetalCoat", label: "Metal Coat" },
+  held_dragon_scale: { itemId: "DragonScale", label: "Dragon Scale" },
 };
 
 const MANUAL_ITEM_EVOLUTIONS: Array<{ fromDex: number; toDex: number; itemId: string; label: string }> = [
@@ -521,6 +521,18 @@ export class GameDatabase {
   ): { itemId: string; label: string } | null {
     if (fromDex === 440 && toDex === 113) {
       return { itemId: "OvalStone", label: "Oval Stone" };
+    }
+    if (fromDex === 207 && toDex === 472) {
+      return { itemId: "RazorFang", label: "Razor Fang" };
+    }
+    if (fromDex === 215 && toDex === 461) {
+      return { itemId: "RazorClaw", label: "Razor Claw" };
+    }
+    if (fromDex === 137 && toDex === 233) {
+      return { itemId: "UpGrade", label: "Up-Grade" };
+    }
+    if (fromDex === 233 && toDex === 474) {
+      return { itemId: "DubiousDisc", label: "Dubious Disc" };
     }
     if (
       (fromDex === 133 && (toDex === 196 || toDex === 197)) ||
