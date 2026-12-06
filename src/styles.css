@@ -3940,3 +3940,39 @@ body,
     grid-template-columns: 1fr;
   }
 }
+
+.inv-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inv-filter-select {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-height: 520px) and (orientation: landscape), (max-width: 960px) and (max-height: 560px) {
+  .inv-details-panel {
+    padding: 7px;
+    gap: 6px;
+  }
+
+  .inv-hatch-pool {
+    min-height: 92px;
+    max-height: 150px;
+  }
+
+  .inv-details-panel .btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    min-height: 30px;
+  }
+}

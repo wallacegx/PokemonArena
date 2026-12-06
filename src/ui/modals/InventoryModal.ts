@@ -38,10 +38,11 @@ export function openInventoryModal(
   onRosterChanged: () => void,
   initialTab: "items" | "badges" = "items"
 ): void {
-  openModalOverlay("Mochila & Insígnias de Kanto", (body, close, overlayEl) => {
+  openModalOverlay("Mochila", (body, close, overlayEl) => {
     overlayEl.querySelector(".modal-card")?.classList.add("modal-card-wide");
 
     let activeTab: "items" | "badges" = initialTab;
+    let badgeRegionGen = 1;
     let catFilter: InvCategoryFilter = "all";
     let genFilter: number | "all" = "all";
     let selectedItemId: string | null = null;
@@ -60,17 +61,23 @@ export function openInventoryModal(
     };
 
     const tabStrip = document.createElement("div");
-    tabStrip.className = "tab-strip";
+    tabStrip.className = "tab-strip post-battle-header-tabs";
 
     const itemsTabBtn = document.createElement("button");
     itemsTabBtn.className = "tab-pill";
-    itemsTabBtn.textContent = "🎒 Itens & Ovos";
+    itemsTabBtn.textContent = "🎒 Itens";
 
     const badgesTabBtn = document.createElement("button");
     badgesTabBtn.className = "tab-pill";
-    badgesTabBtn.textContent = "🏅 Insígnias de Kanto";
+    badgesTabBtn.textContent = "🏅 Insígnias";
 
     tabStrip.append(itemsTabBtn, badgesTabBtn);
+
+    const modalHeader = overlayEl.querySelector(".modal-header") as HTMLElement | null;
+    const headerCloseBtn = modalHeader?.querySelector(":scope > button") as HTMLElement | null;
+    if (modalHeader && headerCloseBtn) {
+      modalHeader.insertBefore(tabStrip, headerCloseBtn);
+    }
 
     const content = document.createElement("div");
     content.style.display = "flex";
@@ -85,54 +92,56 @@ export function openInventoryModal(
       content.innerHTML = "";
 
       if (activeTab === "items") {
-        // Category filter pills
-        const filterStrip = document.createElement("div");
-        filterStrip.className = "tab-strip";
+        // Compact single-line dropdown filters
+        const filterBar = document.createElement("div");
+        filterBar.className = "inv-filter-bar";
+
+        const catSelect = document.createElement("select");
+        catSelect.className = "inv-filter-select";
         const filters: Array<{ key: InvCategoryFilter; label: string }> = [
-          { key: "all", label: "Todos" },
+          { key: "all", label: "Filtro: Todos" },
           { key: "EGG", label: "🥚 Ovos" },
           { key: "BALL", label: "🔴 Pokébolas" },
           { key: "MISC", label: "💎 Evolutivos" },
         ];
         for (const f of filters) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = `tab-pill ${catFilter === f.key ? "active" : ""}`;
-          b.textContent = f.label;
-          b.addEventListener("click", () => {
-            catFilter = f.key;
-            render();
-          });
-          filterStrip.append(b);
+          const opt = document.createElement("option");
+          opt.value = f.key;
+          opt.textContent = f.label;
+          opt.selected = catFilter === f.key;
+          catSelect.append(opt);
         }
-        content.append(filterStrip);
+        catSelect.addEventListener("change", () => {
+          catFilter = catSelect.value as InvCategoryFilter;
+          render();
+        });
+        filterBar.append(catSelect);
 
         if (catFilter === "EGG") {
-          const genStrip = document.createElement("div");
-          genStrip.className = "tab-strip";
+          const genSelect = document.createElement("select");
+          genSelect.className = "inv-filter-select";
           const genOpts: Array<{ key: number | "all"; label: string }> = [
             { key: "all", label: "Todas Gens" },
-            { key: 1, label: "G1" },
-            { key: 2, label: "G2" },
-            { key: 3, label: "G3" },
-            { key: 4, label: "G4" },
-            { key: 5, label: "G5" },
+            { key: 1, label: "Gen 1" },
+            { key: 2, label: "Gen 2" },
+            { key: 3, label: "Gen 3" },
+            { key: 4, label: "Gen 4" },
+            { key: 5, label: "Gen 5" },
           ];
           for (const gOpt of genOpts) {
-            const gb = document.createElement("button");
-            gb.type = "button";
-            gb.className = `tab-pill ${genFilter === gOpt.key ? "active" : ""}`;
-            gb.style.fontSize = "11px";
-            gb.style.padding = "3px 9px";
-            gb.textContent = gOpt.label;
-            gb.addEventListener("click", () => {
-              genFilter = gOpt.key;
-              render();
-            });
-            genStrip.append(gb);
+            const opt = document.createElement("option");
+            opt.value = String(gOpt.key);
+            opt.textContent = gOpt.label;
+            opt.selected = genFilter === gOpt.key;
+            genSelect.append(opt);
           }
-          content.append(genStrip);
+          genSelect.addEventListener("change", () => {
+            genFilter = genSelect.value === "all" ? "all" : Number(genSelect.value);
+            render();
+          });
+          filterBar.append(genSelect);
         }
+        content.append(filterBar);
 
         const owned: Array<[string, number]> =
           catFilter === "MISC"
@@ -608,7 +617,40 @@ export function openInventoryModal(
         layout.append(gridPanel, details);
         content.append(layout);
       } else {
-        // Kanto Badges tab
+        // Region Badges tab
+        const regionStrip = document.createElement("div");
+        regionStrip.className = "tab-strip";
+        const regions = [
+          { gen: 1, name: "Kanto" },
+          { gen: 2, name: "Johto" },
+          { gen: 3, name: "Hoenn" },
+          { gen: 4, name: "Sinnoh" },
+          { gen: 5, name: "Unova" },
+        ];
+        for (const r of regions) {
+          const rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = `tab-pill ${badgeRegionGen === r.gen ? "active" : ""}`;
+          rb.textContent = r.name;
+          rb.addEventListener("click", () => {
+            badgeRegionGen = r.gen;
+            render();
+          });
+          regionStrip.append(rb);
+        }
+        content.append(regionStrip);
+
+        if (badgeRegionGen !== 1) {
+          const rName = regions.find((r) => r.gen === badgeRegionGen)?.name ?? "Região";
+          const soon = document.createElement("div");
+          soon.className = "sub-panel";
+          soon.style.color = "#9aa7c2";
+          soon.style.fontSize = "12.5px";
+          soon.textContent = `As Insígnias de ${rName} chegarão em breve junto com os mapas da geração!`;
+          content.append(soon);
+          return;
+        }
+
         const capBanner = document.createElement("div");
         capBanner.className = "sub-panel";
         capBanner.style.display = "flex";
@@ -679,12 +721,11 @@ export function openInventoryModal(
       render();
     });
 
-    const closeBtn = document.createElement("button");
-    closeBtn.className = "btn btn-card";
-    closeBtn.textContent = "Fechar";
-    closeBtn.addEventListener("click", close);
-
-    body.append(tabStrip, content, closeBtn);
+    if (!modalHeader || !headerCloseBtn) {
+      body.append(tabStrip, content);
+    } else {
+      body.append(content);
+    }
     render();
   });
 }
