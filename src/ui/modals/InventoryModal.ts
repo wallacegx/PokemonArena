@@ -254,9 +254,13 @@ export function openInventoryModal(
 
         gridPanel.append(grid);
 
-        // Right: Selected Item Details + Hatch/Fuse + Last Hatched Result
+        // Right: Selected Item Details (scrollable body + pinned action footer)
         const details = document.createElement("div");
         details.className = "sub-panel inv-details-panel";
+
+        const detailsScroll = document.createElement("div");
+        detailsScroll.className = "inv-details-scroll";
+        details.append(detailsScroll);
 
         clearRouletteTimer();
         if (lastHatched) {
@@ -309,7 +313,7 @@ export function openInventoryModal(
 
             viewport.append(pointer, track);
             rBox.append(rHead, viewport);
-            details.append(rBox);
+            detailsScroll.append(rBox);
 
             const finishRoulette = () => {
               clearRouletteTimer();
@@ -364,11 +368,12 @@ export function openInventoryModal(
             viewBtn.style.fontSize = "11px";
             viewBtn.textContent = "📊 Status";
             viewBtn.addEventListener("click", () => {
+              close();
               openStatusModal(hMon, true, false, onRosterChanged, "ivs");
             });
 
             hatchBanner.append(hInfo, viewBtn);
-            details.append(hatchBanner);
+            detailsScroll.append(hatchBanner);
           }
         }
 
@@ -378,7 +383,7 @@ export function openInventoryModal(
           noneMsg.style.color = "#9aa7c2";
           noneMsg.style.fontSize = "12px";
           noneMsg.textContent = "Selecione um item à esquerda para ver detalhes ou usar.";
-          details.append(noneMsg);
+          detailsScroll.append(noneMsg);
         } else {
           const selQty = playerData.getItemQty(selDef.id);
           const head = document.createElement("div");
@@ -407,7 +412,7 @@ export function openInventoryModal(
             }
           `;
           head.append(titleWrap);
-          details.append(head);
+          detailsScroll.append(head);
 
           const descEl = document.createElement("div");
           descEl.style.fontSize = "11.5px";
@@ -415,7 +420,7 @@ export function openInventoryModal(
           descEl.style.lineHeight = "1.4";
           descEl.style.whiteSpace = "pre-line";
           descEl.textContent = selDef.description;
-          details.append(descEl);
+          detailsScroll.append(descEl);
 
           const eggDef = selDef.category === "EGG" ? eggSystem.getEgg(selDef.id) : undefined;
           if (eggDef && rarityMeta) {
@@ -435,14 +440,14 @@ export function openInventoryModal(
                   : ""
               }
             `;
-            details.append(eggStatsRow);
+            detailsScroll.append(eggStatsRow);
 
             // Hatch pool mini portraits
             const poolTitle = document.createElement("div");
             poolTitle.style.fontSize = "11px";
             poolTitle.style.color = "#9aa7c2";
             poolTitle.textContent = `Espécies que podem nascer (${eggDef.hatchPoolDexIds.length}${isMyst ? " + Lendários" : ""}):`;
-            details.append(poolTitle);
+            detailsScroll.append(poolTitle);
 
             const poolWrap = document.createElement("div");
             poolWrap.className = "inv-hatch-pool";
@@ -454,14 +459,14 @@ export function openInventoryModal(
               chip.append(createPmdPortrait(dexId, false, 30, { trimPadding: true, maxUpscale: 1.9 }));
               poolWrap.append(chip);
             }
-            details.append(poolWrap);
+            detailsScroll.append(poolWrap);
 
             // Actions: Hatch + Fuse 5 -> 1
             const actionsRow = document.createElement("div");
             actionsRow.style.display = "flex";
             actionsRow.style.flexWrap = "wrap";
             actionsRow.style.gap = "8px";
-            actionsRow.style.marginTop = "auto";
+            actionsRow.style.flexShrink = "0";
 
             const hatchBtn = document.createElement("button");
             hatchBtn.type = "button";
@@ -511,7 +516,7 @@ export function openInventoryModal(
               const evLabel = document.createElement("div");
               evLabel.className = "inv-pool-label";
               evLabel.textContent = `Evoluções (${evos.length}):`;
-              details.append(evLabel);
+              detailsScroll.append(evLabel);
 
               const evGrid = document.createElement("div");
               evGrid.className = "inv-hatch-pool";
@@ -534,21 +539,21 @@ export function openInventoryModal(
                 cell.append(port);
                 evGrid.append(cell);
               }
-              details.append(evGrid);
+              detailsScroll.append(evGrid);
             }
 
             const dropLocs = gameDb.getDropLocationsForEvoItem(selDef.id);
             const dropLabel = document.createElement("div");
             dropLabel.className = "inv-pool-label";
             dropLabel.textContent = `Onde dropar (${dropLocs.length}):`;
-            details.append(dropLabel);
+            detailsScroll.append(dropLabel);
 
             if (dropLocs.length === 0) {
               const noDrop = document.createElement("div");
               noDrop.style.fontSize = "11px";
               noDrop.style.color = "#9aa7c2";
               noDrop.textContent = "Nenhum mapa selvagem de Kanto dropa este item ainda.";
-              details.append(noDrop);
+              detailsScroll.append(noDrop);
             } else {
               const dropList = document.createElement("div");
               dropList.style.display = "flex";
@@ -597,13 +602,13 @@ export function openInventoryModal(
                 row.append(info, goBtn);
                 dropList.append(row);
               }
-              details.append(dropList);
+              detailsScroll.append(dropList);
             }
 
             const useBtn = document.createElement("button");
             useBtn.type = "button";
             useBtn.className = "btn btn-accent";
-            useBtn.style.marginTop = "auto";
+            useBtn.style.flexShrink = "0";
             useBtn.disabled = selQty <= 0;
             useBtn.textContent = selQty > 0 ? `Usar ${selDef.name}` : `Sem estoque (${selDef.name})`;
             useBtn.addEventListener("click", () => {
