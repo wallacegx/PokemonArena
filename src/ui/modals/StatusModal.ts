@@ -1020,10 +1020,11 @@ export function openStatusModal(
 
   if (isAlly && sellConfig) {
     const totalStats = stats.hp + stats.atk + stats.def + stats.spa + stats.spd + stats.spe;
-    const sellPrice = Math.max(
+    const baseSellPrice = Math.max(
       1,
       Math.floor((totalStats / 10) * (1.0 + instance.currentLevel * 0.01))
     );
+    const sellPrice = instance.isShiny ? baseSellPrice * 124 : baseSellPrice;
 
     const sellBtn = document.createElement("button");
     sellBtn.type = "button";

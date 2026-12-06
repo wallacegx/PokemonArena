@@ -5,7 +5,8 @@ import type { PokemonInstance } from "../../core/PokemonInstance";
 import type { StatKey } from "../../core/StatusCalculator";
 import { createPmdPortrait } from "../spriteThumb";
 
-const LOCK_COSTS = [0, 100, 200, 500, 1500, 5000, 999999];
+const LOCK_COSTS = [0, 100, 200, 500, 1500, 5000, 10000, 20000, 999999];
+const MAX_LOCKS = 7;
 const STAT_ROWS: Array<{ key: StatKey; label: string }> = [
   { key: "hp", label: "HP" },
   { key: "atk", label: "Attack" },
@@ -45,11 +46,44 @@ export function mountFusionOverlay(
     spd: false,
     spe: false,
   };
+  let lockedNature = false;
+  let lockedAbility = false;
 
-  const getLockCount = () => Object.values(lockedStats).filter(Boolean).length;
-  const getLockCost = () => LOCK_COSTS[Math.min(6, getLockCount())];
+  const resolveCandidateSacAbility = (
+    base: PokemonInstance | null,
+    sac: PokemonInstance | null
+  ): string | null => {
+    if (!base || !sac) return null;
+    const baseAbs = gameDb.getPokemon(base.dexId)?.abilities ?? [];
+    const sacAbs = gameDb.getPokemon(sac.dexId)?.abilities ?? [];
+    const baseAb = base.getAbility(gameDb);
+    if (baseAbs.length <= 1 || sacAbs.length <= 1) return baseAb;
+    const sacAb = sac.getAbility(gameDb);
+    if (base.dexId === sac.dexId) return sacAb;
+    const sacIdx = Math.max(0, sacAbs.indexOf(sacAb));
+    const targetIdx = Math.min(sacIdx, baseAbs.length - 1);
+    return baseAbs[targetIdx] ?? baseAb;
+  };
+
+  const canRollNature = (): boolean =>
+    Boolean(baseMon && sacMon && baseMon.nature !== sacMon.nature);
+
+  const canRollAbility = (): boolean => {
+    if (!baseMon || !sacMon) return false;
+    const cand = resolveCandidateSacAbility(baseMon, sacMon);
+    return Boolean(cand && cand !== baseMon.getAbility(gameDb));
+  };
+
+  const getLockCount = () =>
+    Object.values(lockedStats).filter(Boolean).length +
+    (canRollNature() && lockedNature ? 1 : 0) +
+    (canRollAbility() && lockedAbility ? 1 : 0);
+
+  const getLockCost = () => LOCK_COSTS[Math.min(MAX_LOCKS + 1, getLockCount())];
 
   const autoLockBetterStats = () => {
+    lockedNature = false;
+    lockedAbility = false;
     if (!baseMon || !sacMon) {
       for (const k of Object.keys(lockedStats) as StatKey[]) {
         lockedStats[k] = false;
@@ -164,14 +198,14 @@ export function mountFusionOverlay(
     const canAfford = playerData.money >= cost;
 
     walletEl.innerHTML = `<img src="./assets/ui/moeda.png" class="coin-icon" alt="G" /> <span>${playerData.money} G</span>`;
-    if (locks >= 6) {
-      costEl.innerHTML = `<span style="color:#ff7b7b">Máx. 5 travas!</span>`;
+    if (locks > MAX_LOCKS) {
+      costEl.innerHTML = `<span style="color:#ff7b7b">Máx. ${MAX_LOCKS} travas!</span>`;
     } else {
       costEl.innerHTML = `<span style="color:${canAfford ? "#f5c221" : "#ff7b7b"}">Locks (${locks}): ${cost} G</span> <img src="./assets/ui/moeda.png" class="coin-icon" alt="G" />`;
     }
 
     swapBtn.disabled = !baseMon || !sacMon;
-    fuseBtn.disabled = !baseMon || !sacMon || locks >= 6 || !canAfford;
+    fuseBtn.disabled = !baseMon || !sacMon || locks > MAX_LOCKS || !canAfford;
 
     // Base Panel
     basePanel.innerHTML = "";
@@ -268,6 +302,55 @@ export function mountFusionOverlay(
         row.append(statLeft, lockBtn);
         basePanel.append(row);
       }
+
+      // Nature Row
+      const natRow = document.createElement("div");
+      natRow.style.display = "flex";
+      natRow.style.alignItems = "center";
+      natRow.style.justifyContent = "space-between";
+      natRow.style.gap = "6px";
+      natRow.style.fontSize = "12px";
+      natRow.style.paddingTop = "3px";
+      natRow.style.borderTop = "1px solid rgba(255,255,255,0.08)";
+      natRow.innerHTML = `<span style="color:#f5c221">Nature: ${baseMon.nature}</span>`;
+      if (canRollNature()) {
+        const natLockBtn = document.createElement("button");
+        natLockBtn.type = "button";
+        natLockBtn.className = `btn ${lockedNature ? "btn-accent" : "btn-card"}`;
+        natLockBtn.style.padding = "3px 8px";
+        natLockBtn.style.fontSize = "11px";
+        natLockBtn.innerHTML = `<img src="./assets/ui/${lockedNature ? "lock" : "unlock"}.png" style="width:13px;height:13px" alt="" /> ${lockedNature ? "Travado" : "Travar"}`;
+        natLockBtn.addEventListener("click", () => {
+          lockedNature = !lockedNature;
+          render();
+        });
+        natRow.append(natLockBtn);
+      }
+      basePanel.append(natRow);
+
+      // Ability Row
+      const baseAb = baseMon.getAbility(gameDb);
+      const abRow = document.createElement("div");
+      abRow.style.display = "flex";
+      abRow.style.alignItems = "center";
+      abRow.style.justifyContent = "space-between";
+      abRow.style.gap = "6px";
+      abRow.style.fontSize = "12px";
+      abRow.innerHTML = `<span style="color:#7dd3fc">Ability: ${baseAb || "—"}</span>`;
+      if (canRollAbility()) {
+        const abLockBtn = document.createElement("button");
+        abLockBtn.type = "button";
+        abLockBtn.className = `btn ${lockedAbility ? "btn-accent" : "btn-card"}`;
+        abLockBtn.style.padding = "3px 8px";
+        abLockBtn.style.fontSize = "11px";
+        abLockBtn.innerHTML = `<img src="./assets/ui/${lockedAbility ? "lock" : "unlock"}.png" style="width:13px;height:13px" alt="" /> ${lockedAbility ? "Travado" : "Travar"}`;
+        abLockBtn.addEventListener("click", () => {
+          lockedAbility = !lockedAbility;
+          render();
+        });
+        abRow.append(abLockBtn);
+      }
+      basePanel.append(abRow);
     }
 
     // Sacrifice Panel
@@ -348,6 +431,46 @@ export function mountFusionOverlay(
         row.innerHTML = `<span style="color:${color}">${label}: ${sVal}</span>${rightPreview}`;
         sacPanel.append(row);
       }
+
+      // Nature Row (Sacrifice)
+      const natSame = baseMon ? baseMon.nature === sacMon.nature : true;
+      const sacNatRow = document.createElement("div");
+      sacNatRow.style.display = "flex";
+      sacNatRow.style.alignItems = "center";
+      sacNatRow.style.justifyContent = "space-between";
+      sacNatRow.style.gap = "6px";
+      sacNatRow.style.fontSize = "12px";
+      sacNatRow.style.paddingTop = "3px";
+      sacNatRow.style.borderTop = "1px solid rgba(255,255,255,0.08)";
+      const natRight = !baseMon || natSame
+        ? `<span style="color:#7d8aa6">Igual</span>`
+        : lockedNature
+          ? `<span style="color:#7d8aa6">Travado</span>`
+          : `<span style="color:#f5c221">50/50</span>`;
+      sacNatRow.innerHTML = `<span style="color:#f5c221">Nature: ${sacMon.nature}</span>${natRight}`;
+      sacPanel.append(sacNatRow);
+
+      // Ability Row (Sacrifice)
+      const sacAb = sacMon.getAbility(gameDb);
+      const candAb = resolveCandidateSacAbility(baseMon, sacMon);
+      const sacAbsLen = (gameDb.getPokemon(sacMon.dexId)?.abilities ?? []).length;
+      const baseAbsLen = baseMon ? (gameDb.getPokemon(baseMon.dexId)?.abilities ?? []).length : 1;
+      const sacAbRow = document.createElement("div");
+      sacAbRow.style.display = "flex";
+      sacAbRow.style.alignItems = "center";
+      sacAbRow.style.justifyContent = "space-between";
+      sacAbRow.style.gap = "6px";
+      sacAbRow.style.fontSize = "12px";
+      let abRight = `<span style="color:#7d8aa6">Igual</span>`;
+      if (baseMon && (baseAbsLen <= 1 || sacAbsLen <= 1)) {
+        abRight = `<span style="color:#7d8aa6">Protegida (1 hab.)</span>`;
+      } else if (baseMon && candAb && candAb !== baseMon.getAbility(gameDb)) {
+        abRight = lockedAbility
+          ? `<span style="color:#7d8aa6">Travado</span>`
+          : `<span style="color:#7dd3fc">50/50 → ${candAb}</span>`;
+      }
+      sacAbRow.innerHTML = `<span style="color:#7dd3fc">Ability: ${sacAb || "—"}</span>${abRight}`;
+      sacPanel.append(sacAbRow);
     }
   };
 
@@ -366,7 +489,7 @@ export function mountFusionOverlay(
     if (!baseMon || !sacMon) return;
     const locks = getLockCount();
     const cost = getLockCost();
-    if (locks >= 6 || playerData.money < cost) return;
+    if (locks > MAX_LOCKS || playerData.money < cost) return;
 
     if (cost > 0 && !playerData.spendMoney(cost)) return;
 
@@ -381,6 +504,15 @@ export function mountFusionOverlay(
         baseMon.ivs[key] = newVal;
         lastFusionChanges[key] = newVal - bVal;
       }
+    }
+
+    if (canRollNature() && !lockedNature && Math.random() < 0.5) {
+      baseMon.nature = sacMon.nature;
+    }
+
+    const candAbility = resolveCandidateSacAbility(baseMon, sacMon);
+    if (canRollAbility() && !lockedAbility && candAbility && Math.random() < 0.5) {
+      baseMon.ability = candAbility;
     }
 
     if (sacMon.isShiny) baseMon.isShiny = true;
