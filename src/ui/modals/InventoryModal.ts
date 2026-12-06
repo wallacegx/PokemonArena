@@ -645,14 +645,56 @@ export function openInventoryModal(
         }
         content.append(regionStrip);
 
+        const FUTURE_REGION_BADGES: Record<number, string[]> = {
+          2: ["Zephyr", "Hive", "Plain", "Fog", "Storm", "Mineral", "Glacier", "Rising"],
+          3: ["Stone", "Knuckle", "Dynamo", "Heat", "Balance", "Feather", "Mind", "Rain"],
+          4: ["Coal", "Forest", "Cobble", "Fen", "Relic", "Mine", "Icicle", "Beacon"],
+          5: ["Trio", "Basic", "Insect", "Bolt", "Quake", "Jet", "Freeze", "Legend"],
+        };
+
         if (badgeRegionGen !== 1) {
           const rName = regions.find((r) => r.gen === badgeRegionGen)?.name ?? "Região";
           const soon = document.createElement("div");
           soon.className = "sub-panel";
           soon.style.color = "#9aa7c2";
-          soon.style.fontSize = "12.5px";
-          soon.textContent = `As Insígnias de ${rName} chegarão em breve junto com os mapas da geração!`;
+          soon.style.fontSize = "12px";
+          soon.textContent = `Insígnias de ${rName} — serão desbloqueadas junto com os mapas da geração.`;
           content.append(soon);
+
+          const fGrid = document.createElement("div");
+          fGrid.style.display = "grid";
+          fGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(150px, 1fr))";
+          fGrid.style.gap = "8px";
+          const names = FUTURE_REGION_BADGES[badgeRegionGen] ?? [];
+          const baseNum = (badgeRegionGen - 1) * 8 + 1;
+          names.forEach((bName, i) => {
+            const card = document.createElement("div");
+            card.className = "sub-panel";
+            card.style.display = "flex";
+            card.style.flexDirection = "column";
+            card.style.alignItems = "center";
+            card.style.textAlign = "center";
+            card.style.gap = "6px";
+            card.style.opacity = "0.6";
+            const img = document.createElement("img");
+            img.src = `./assets/badges/badge_${String(baseNum + i).padStart(2, "0")}.png`;
+            img.alt = bName;
+            img.style.width = "40px";
+            img.style.height = "40px";
+            img.style.objectFit = "contain";
+            img.style.filter = "grayscale(1) brightness(0.45)";
+            const lbl = document.createElement("div");
+            lbl.style.fontSize = "12px";
+            lbl.style.color = "#cbd5e1";
+            lbl.textContent = `${bName} Badge`;
+            const sub = document.createElement("div");
+            sub.style.fontSize = "10.5px";
+            sub.style.color = "#7f8ea8";
+            sub.textContent = "Em breve";
+            card.append(img, lbl, sub);
+            fGrid.append(card);
+          });
+          content.append(fGrid);
           return;
         }
 
@@ -694,8 +736,16 @@ export function openInventoryModal(
           emblem.style.justifyContent = "center";
           emblem.style.background = unlocked ? badge.color : "#141824";
           emblem.style.border = `2px solid ${unlocked ? "#fff" : "#3f4c6b"}`;
-          emblem.style.fontSize = "18px";
-          emblem.textContent = unlocked ? "🏅" : "🔒";
+          const badgeImg = document.createElement("img");
+          badgeImg.src = `./assets/badges/badge_${String(badge.index + 1).padStart(2, "0")}.png`;
+          badgeImg.alt = badge.name;
+          badgeImg.style.width = "30px";
+          badgeImg.style.height = "30px";
+          badgeImg.style.objectFit = "contain";
+          if (!unlocked) {
+            badgeImg.style.filter = "grayscale(1) brightness(0.45)";
+          }
+          emblem.append(badgeImg);
 
           const title = document.createElement("div");
           title.style.fontSize = "13px";
