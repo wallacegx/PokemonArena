@@ -2,6 +2,7 @@ import { EGG_RARITY_META, eggSystem } from "../../core/EggSystem";
 import { gameDb } from "../../core/GameDatabase";
 import { getIvColorHex } from "../../core/IvColors";
 import { KANTO_BADGES, playerData } from "../../core/PlayerData";
+import { getKantoMaps } from "../../data/kantoMaps";
 import type { PokemonInstance } from "../../core/PokemonInstance";
 import { ITEMS_CATALOG, type ItemDef } from "../../data/items";
 import { createPmdPortrait, createTrimmedItemIcon } from "../spriteThumb";
@@ -91,7 +92,7 @@ export function openInventoryModal(
           { key: "all", label: "Todos" },
           { key: "EGG", label: "🥚 Ovos" },
           { key: "BALL", label: "🔴 Pokébolas" },
-          { key: "MISC", label: "💎 Pedras" },
+          { key: "MISC", label: "💎 Evolutivos" },
         ];
         for (const f of filters) {
           const b = document.createElement("button");
@@ -133,33 +134,47 @@ export function openInventoryModal(
           content.append(genStrip);
         }
 
-        const owned = Object.entries(playerData.items)
-          .filter(([id, qty]) => {
-            if (qty <= 0) return false;
-            const def = ITEMS_CATALOG[id];
-            if (!def) return false;
-            if (catFilter === "EGG") {
-              if (def.category !== "EGG") return false;
-              if (genFilter !== "all" && (def.gen ?? 1) !== genFilter) return false;
-              return true;
-            }
-            if (catFilter === "BALL") return def.category === "BALL";
-            if (catFilter === "MISC") return def.category === "STONE";
-            return true;
-          })
-          .sort((a, b) => {
-            const da = ITEMS_CATALOG[a[0]];
-            const db = ITEMS_CATALOG[b[0]];
-            if (da.category === "EGG" && db.category !== "EGG") return -1;
-            if (db.category === "EGG" && da.category !== "EGG") return 1;
-            return (
-              (db.gen ?? 0) - (da.gen ?? 0) ||
-              (db.rarity ?? -1) - (da.rarity ?? -1) ||
-              da.name.localeCompare(db.name)
-            );
-          });
+        const owned: Array<[string, number]> =
+          catFilter === "MISC"
+            ? Object.values(ITEMS_CATALOG)
+                .filter((def) => def.category === "STONE")
+                .map((def): [string, number] => [def.id, playerData.getItemQty(def.id)])
+                .sort((a, b) => {
+                  const hasA = a[1] > 0 ? 1 : 0;
+                  const hasB = b[1] > 0 ? 1 : 0;
+                  if (hasA !== hasB) return hasB - hasA;
+                  return ITEMS_CATALOG[a[0]].name.localeCompare(ITEMS_CATALOG[b[0]].name);
+                })
+            : Object.entries(playerData.items)
+                .filter(([id, qty]) => {
+                  if (qty <= 0) return false;
+                  const def = ITEMS_CATALOG[id];
+                  if (!def) return false;
+                  if (catFilter === "EGG") {
+                    if (def.category !== "EGG") return false;
+                    if (genFilter !== "all" && (def.gen ?? 1) !== genFilter) return false;
+                    return true;
+                  }
+                  if (catFilter === "BALL") return def.category === "BALL";
+                  return true;
+                })
+                .sort((a, b) => {
+                  const da = ITEMS_CATALOG[a[0]];
+                  const db = ITEMS_CATALOG[b[0]];
+                  if (da.category === "EGG" && db.category !== "EGG") return -1;
+                  if (db.category === "EGG" && da.category !== "EGG") return 1;
+                  return (
+                    (db.gen ?? 0) - (da.gen ?? 0) ||
+                    (db.rarity ?? -1) - (da.rarity ?? -1) ||
+                    da.name.localeCompare(db.name)
+                  );
+                });
 
-        if (selectedItemId && (!ITEMS_CATALOG[selectedItemId] || playerData.getItemQty(selectedItemId) <= 0)) {
+        if (
+          selectedItemId &&
+          (!ITEMS_CATALOG[selectedItemId] ||
+            (catFilter !== "MISC" && playerData.getItemQty(selectedItemId) <= 0))
+        ) {
           selectedItemId = null;
         }
         if (!selectedItemId && owned.length > 0) {
@@ -196,6 +211,7 @@ export function openInventoryModal(
           slot.type = "button";
           slot.className = `inv-slot${isSel ? " is-selected" : ""}`;
           slot.style.borderColor = def.color;
+          if (qty <= 0) slot.style.opacity = "0.45";
           slot.title = `${def.name} (x${qty})`;
 
           if (def.category === "EGG" && def.gen) {
@@ -481,12 +497,108 @@ export function openInventoryModal(
 
             details.append(actionsRow);
           } else if (selDef.category === "STONE") {
+            const evos = gameDb.getEvolutionsForItem(selDef.id);
+            if (evos.length > 0) {
+              const evLabel = document.createElement("div");
+              evLabel.className = "inv-pool-label";
+              evLabel.textContent = `Evoluções (${evos.length}):`;
+              details.append(evLabel);
+
+              const evGrid = document.createElement("div");
+              evGrid.className = "inv-hatch-pool";
+              for (const ev of evos) {
+                const seenTarget = playerData.pokedexSeen.has(ev.targetDexId);
+                const seenFrom = playerData.pokedexSeen.has(ev.fromDexId);
+                const fromName = gameDb.getPokemon(ev.fromDexId)?.name ?? `#${ev.fromDexId}`;
+                const cell = document.createElement("div");
+                cell.className = "inv-pool-mon";
+                cell.title = seenTarget
+                  ? `${seenFrom ? fromName : "???"} → ${ev.targetName}`
+                  : "??? (Não avistado na Pokédex)";
+                const port = createPmdPortrait(ev.targetDexId, false, 30, {
+                  trimPadding: true,
+                  maxUpscale: 1.8,
+                });
+                if (!seenTarget) {
+                  port.style.filter = "brightness(0)";
+                }
+                cell.append(port);
+                evGrid.append(cell);
+              }
+              details.append(evGrid);
+            }
+
+            const dropLocs = gameDb.getDropLocationsForEvoItem(selDef.id);
+            const dropLabel = document.createElement("div");
+            dropLabel.className = "inv-pool-label";
+            dropLabel.textContent = `Onde dropar (${dropLocs.length}):`;
+            details.append(dropLabel);
+
+            if (dropLocs.length === 0) {
+              const noDrop = document.createElement("div");
+              noDrop.style.fontSize = "11px";
+              noDrop.style.color = "#9aa7c2";
+              noDrop.textContent = "Nenhum mapa selvagem de Kanto dropa este item ainda.";
+              details.append(noDrop);
+            } else {
+              const dropList = document.createElement("div");
+              dropList.style.display = "flex";
+              dropList.style.flexDirection = "column";
+              dropList.style.gap = "5px";
+              const allMaps = getKantoMaps();
+              for (const loc of dropLocs) {
+                const mapDef = allMaps.find((m) => m.id === loc.mapId);
+                const unlocked = mapDef ? playerData.isMapUnlocked(mapDef.requirementStageKey) : false;
+
+                const row = document.createElement("div");
+                row.className = "sub-panel";
+                row.style.display = "flex";
+                row.style.justifyContent = "space-between";
+                row.style.alignItems = "center";
+                row.style.gap = "8px";
+                row.style.padding = "6px 8px";
+                row.style.fontSize = "11.5px";
+
+                const info = document.createElement("div");
+                info.style.minWidth = "0";
+                info.innerHTML = `
+                  <div style="color:#fff;font-weight:700">${loc.mapName}</div>
+                  <div style="font-size:10.5px;color:#9aa7c2">Dif. ${loc.diffLabel} • Lv.${loc.lvlMin}–${loc.lvlMax} • ${loc.speciesNames.join(", ")}</div>
+                `;
+
+                const goBtn = document.createElement("button");
+                goBtn.type = "button";
+                goBtn.className = `btn ${unlocked ? "btn-primary" : "btn-secondary"}`;
+                goBtn.style.fontSize = "10.5px";
+                goBtn.style.padding = "3px 8px";
+                goBtn.style.flexShrink = "0";
+                goBtn.disabled = !unlocked;
+                goBtn.textContent = unlocked ? "Ir para ➔" : "🔒 Bloqueado";
+                if (unlocked) {
+                  goBtn.addEventListener("click", () => {
+                    close();
+                    window.dispatchEvent(
+                      new CustomEvent("pokemon-arena:navigate-stage", {
+                        detail: { mapId: loc.mapId, difficulty: loc.difficulty },
+                      })
+                    );
+                  });
+                }
+
+                row.append(info, goBtn);
+                dropList.append(row);
+              }
+              details.append(dropList);
+            }
+
             const useBtn = document.createElement("button");
             useBtn.type = "button";
             useBtn.className = "btn btn-accent";
             useBtn.style.marginTop = "auto";
-            useBtn.textContent = `Usar ${selDef.name}`;
+            useBtn.disabled = selQty <= 0;
+            useBtn.textContent = selQty > 0 ? `Usar ${selDef.name}` : `Sem estoque (${selDef.name})`;
             useBtn.addEventListener("click", () => {
+              if (selQty <= 0) return;
               openStoneTargetPicker(selDef, render, onRosterChanged);
             });
             details.append(useBtn);

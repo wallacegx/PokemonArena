@@ -658,6 +658,78 @@ export class GameDatabase {
     return this.evoItemsByEvolvedDex.get(dexId) ?? [];
   }
 
+  public getEvolutionsForItem(
+    itemId: string
+  ): Array<{ fromDexId: number; targetDexId: number; targetName: string }> {
+    const out: Array<{ fromDexId: number; targetDexId: number; targetName: string }> = [];
+    for (let d = 1; d <= MAX_DEX_ID; d++) {
+      if (d === 133 && itemId === "HappinessStone") {
+        const esp = this.getPokemon(196);
+        const umb = this.getPokemon(197);
+        if (esp) out.push({ fromDexId: 133, targetDexId: 196, targetName: esp.name });
+        if (umb) out.push({ fromDexId: 133, targetDexId: 197, targetName: umb.name });
+        continue;
+      }
+      const target = this.getItemEvolutionTarget(d, itemId);
+      if (target) {
+        out.push({ fromDexId: d, targetDexId: target.targetDexId, targetName: target.targetName });
+      }
+    }
+    return out;
+  }
+
+  public getDropLocationsForEvoItem(
+    itemId: string
+  ): Array<{
+    mapId: string;
+    mapName: string;
+    difficulty: number;
+    diffLabel: string;
+    lvlMin: number;
+    lvlMax: number;
+    speciesNames: string[];
+  }> {
+    const dropDexIds: number[] = [];
+    for (const [dexId, items] of this.evoItemsByEvolvedDex.entries()) {
+      if (items.includes(itemId)) dropDexIds.push(dexId);
+    }
+    const byKey = new Map<
+      string,
+      {
+        mapId: string;
+        mapName: string;
+        difficulty: number;
+        diffLabel: string;
+        lvlMin: number;
+        lvlMax: number;
+        speciesNames: string[];
+      }
+    >();
+    for (const d of dropDexIds) {
+      const spName = this.getPokemon(d)?.name ?? `#${d}`;
+      for (const loc of this.getSpeciesLocations(d)) {
+        const key = `${loc.mapId}_${loc.difficulty}`;
+        const prev = byKey.get(key);
+        if (prev) {
+          prev.lvlMin = Math.min(prev.lvlMin, loc.lvlMin);
+          prev.lvlMax = Math.max(prev.lvlMax, loc.lvlMax);
+          if (!prev.speciesNames.includes(spName)) prev.speciesNames.push(spName);
+        } else {
+          byKey.set(key, {
+            mapId: loc.mapId,
+            mapName: loc.mapName,
+            difficulty: loc.difficulty,
+            diffLabel: loc.diffLabel,
+            lvlMin: loc.lvlMin,
+            lvlMax: loc.lvlMax,
+            speciesNames: [spName],
+          });
+        }
+      }
+    }
+    return Array.from(byKey.values()).sort((a, b) => a.lvlMin - b.lvlMin || a.mapName.localeCompare(b.mapName));
+  }
+
   public getSpeciesEggMeta(dexId: number): SpeciesEggMeta | undefined {
     return this.speciesEggMetaByDex.get(dexId);
   }
