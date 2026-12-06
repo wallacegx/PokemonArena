@@ -297,7 +297,7 @@ export function openPokedexModal(initialDexId?: number): void {
         const tabs = document.createElement("div");
         tabs.className = "tab-strip";
         const tabDefs: Array<[DexTab, string]> = [
-          ["status", "📊 Stats & Drops"],
+          ["status", "📊 Dados"],
           ["evolutions", "Evoluções"],
           ["eggs", "🥚 Ovos & Família"],
           ["locations", "Locais"],
