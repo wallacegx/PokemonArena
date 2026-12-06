@@ -52,6 +52,10 @@ export function openInventoryModal(
       poolDexIds: number[];
       animate: boolean;
     } | null = null;
+    let lastBatchHatched: {
+      eggName: string;
+      mons: PokemonInstance[];
+    } | null = null;
     let rouletteTimer: number | null = null;
     const clearRouletteTimer = () => {
       if (rouletteTimer !== null) {
@@ -263,7 +267,60 @@ export function openInventoryModal(
         details.append(detailsScroll);
 
         clearRouletteTimer();
-        if (lastHatched) {
+        if (lastBatchHatched) {
+          const batch = lastBatchHatched;
+          const sorted = [...batch.mons].sort((a, b) => {
+            if (a.isShiny !== b.isShiny) return a.isShiny ? -1 : 1;
+            return b.getIvPerfectionPercentage() - a.getIvPerfectionPercentage();
+          });
+          const shinyCount = sorted.filter((m) => m.isShiny).length;
+          const bPanel = document.createElement("div");
+          bPanel.className = "sub-panel";
+          bPanel.style.borderColor = "#f5c221";
+          bPanel.style.background = "rgba(245, 194, 33, 0.08)";
+          bPanel.style.display = "flex";
+          bPanel.style.flexDirection = "column";
+          bPanel.style.gap = "6px";
+          bPanel.style.padding = "8px";
+          bPanel.innerHTML = `<div style="font-size:12px;font-weight:800;color:#f5c221">👑 ${sorted.length}× ${batch.eggName} chocados!${shinyCount > 0 ? ` • <span style="color:#6ef5a4">★ ${shinyCount} Shiny!</span>` : ""}</div>`;
+
+          const bList = document.createElement("div");
+          bList.style.display = "flex";
+          bList.style.flexDirection = "column";
+          bList.style.gap = "4px";
+          bList.style.maxHeight = "180px";
+          bList.style.overflowY = "auto";
+          for (const m of sorted) {
+            const sp = m.getSpecies(gameDb);
+            const pct = m.getIvPerfectionPercentage();
+            const r = document.createElement("div");
+            r.style.display = "flex";
+            r.style.alignItems = "center";
+            r.style.gap = "8px";
+            r.style.padding = "4px 6px";
+            r.style.borderRadius = "6px";
+            r.style.background = m.isShiny ? "rgba(245, 194, 33, 0.16)" : "rgba(255,255,255,0.04)";
+            r.append(createPmdPortrait(m.dexId, m.isShiny, 30, { trimPadding: true, maxUpscale: 1.8 }));
+            const inf = document.createElement("div");
+            inf.style.flex = "1";
+            inf.style.minWidth = "0";
+            inf.innerHTML = `<div style="font-size:12px;font-weight:700;color:${m.isShiny ? "#f5c221" : "#fff"}">${m.isShiny ? "★ " : ""}${sp.name}</div><div style="font-size:10.5px;color:#cbd5e1">${m.nature} • IV <span style="color:${getIvColorHex(pct)}">${pct.toFixed(1)}%</span></div>`;
+            const stBtn = document.createElement("button");
+            stBtn.type = "button";
+            stBtn.className = "btn btn-card";
+            stBtn.style.padding = "3px 7px";
+            stBtn.style.fontSize = "10.5px";
+            stBtn.textContent = "📊 Status";
+            stBtn.addEventListener("click", () => {
+              close();
+              openStatusModal(m, true, false, onRosterChanged, "ivs");
+            });
+            r.append(inf, stBtn);
+            bList.append(r);
+          }
+          bPanel.append(bList);
+          detailsScroll.append(bPanel);
+        } else if (lastHatched) {
           const hatchedState = lastHatched;
           const { pokemon: hMon, eggName, poolDexIds, animate } = hatchedState;
           if (animate) {
@@ -476,6 +533,7 @@ export function openInventoryModal(
             hatchBtn.addEventListener("click", () => {
               const res = eggSystem.hatchEgg(eggDef.id);
               if (!res) return;
+              lastBatchHatched = null;
               lastHatched = { pokemon: res.pokemon, eggName: eggDef.name, poolDexIds: [...eggDef.hatchPoolDexIds], animate: true };
               onRosterChanged();
               if (playerData.getItemQty(eggDef.id) <= 0) {
@@ -507,6 +565,36 @@ export function openInventoryModal(
                 render();
               });
               actionsRow.append(fuseBtn);
+            }
+
+            if (selQty >= 2) {
+              const vip = playerData.isVipActive();
+              const batchBtn = document.createElement("button");
+              batchBtn.type = "button";
+              batchBtn.className = `btn ${vip ? "btn-primary" : "btn-secondary"}`;
+              batchBtn.style.flex = "1";
+              batchBtn.disabled = !vip;
+              batchBtn.title = vip
+                ? `Chocar todos os ${selQty} ovos de uma vez`
+                : "Exclusivo VIP: choque todos os ovos em lote";
+              batchBtn.textContent = vip ? `👑 Abrir Todos (${selQty})` : `👑 Abrir Todos (VIP)`;
+              if (vip) {
+                batchBtn.addEventListener("click", () => {
+                  const mons: PokemonInstance[] = [];
+                  while (playerData.getItemQty(eggDef.id) > 0) {
+                    const res = eggSystem.hatchEgg(eggDef.id);
+                    if (!res) break;
+                    mons.push(res.pokemon);
+                  }
+                  if (mons.length === 0) return;
+                  lastHatched = null;
+                  lastBatchHatched = { eggName: eggDef.name, mons };
+                  onRosterChanged();
+                  selectedItemId = null;
+                  render();
+                });
+              }
+              actionsRow.append(batchBtn);
             }
 
             details.append(actionsRow);

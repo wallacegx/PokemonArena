@@ -48,6 +48,17 @@ export interface RetrySquadEntry {
   y: number;
 }
 
+export interface AutoRepeatTargetRule {
+  dexId: number;
+  ballId: string;
+}
+
+export interface AutoRepeatConfig {
+  enabled: boolean;
+  rules: AutoRepeatTargetRule[];
+  fallbackBallId: string;
+}
+
 interface SavePayload {
   money: number;
   items: Record<string, number>;
@@ -65,6 +76,8 @@ interface SavePayload {
   heldItems?: HeldItemInstance[];
   towerDust?: number;
   battleTowerMaxFloor?: number;
+  vipExpiresAt?: number;
+  autoRepeat?: AutoRepeatConfig;
 }
 
 type Listener = () => void;
@@ -81,6 +94,12 @@ export class PlayerDataStore {
   public heldItems: HeldItemInstance[] = [];
   public towerDust = 0;
   public battleTowerMaxFloor = 1;
+  public vipExpiresAt = 0;
+  public autoRepeat: AutoRepeatConfig = {
+    enabled: false,
+    rules: [],
+    fallbackBallId: "SKIP",
+  };
 
   public pokedexSeen = new Set<number>();
   public pokedexCaptured = new Set<number>();
@@ -138,6 +157,8 @@ export class PlayerDataStore {
     this.heldItems = [];
     this.towerDust = 0;
     this.battleTowerMaxFloor = 1;
+    this.vipExpiresAt = 0;
+    this.autoRepeat = { enabled: false, rules: [], fallbackBallId: "SKIP" };
     this.pokedexSeen.clear();
     this.pokedexCaptured.clear();
     this.pokedexSeenShiny.clear();
@@ -181,6 +202,12 @@ export class PlayerDataStore {
       : [];
     this.towerDust = Math.max(0, Math.floor(Number(p.towerDust) || 0));
     this.battleTowerMaxFloor = Math.max(1, Math.min(100, Number(p.battleTowerMaxFloor) || 1));
+    this.vipExpiresAt = Math.max(0, Number(p.vipExpiresAt) || 0);
+    this.autoRepeat = {
+      enabled: Boolean(p.autoRepeat?.enabled),
+      rules: Array.isArray(p.autoRepeat?.rules) ? p.autoRepeat.rules : [],
+      fallbackBallId: p.autoRepeat?.fallbackBallId || "SKIP",
+    };
     this.pokedexSeen = new Set(p.pokedexSeen ?? []);
     this.pokedexCaptured = new Set(p.pokedexCaptured ?? []);
     this.pokedexSeenShiny = new Set(p.pokedexSeenShiny ?? []);
@@ -208,6 +235,8 @@ export class PlayerDataStore {
       heldItems: this.heldItems,
       towerDust: this.towerDust,
       battleTowerMaxFloor: this.battleTowerMaxFloor,
+      vipExpiresAt: this.vipExpiresAt,
+      autoRepeat: this.autoRepeat,
     };
     localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
   }
@@ -250,6 +279,28 @@ export class PlayerDataStore {
 
   public isBattleTowerUnlocked(): boolean {
     return !this.isInTutorial;
+  }
+
+  public isVipActive(now = Date.now()): boolean {
+    return this.vipExpiresAt > now;
+  }
+
+  public getVipDaysRemaining(now = Date.now()): number {
+    if (this.vipExpiresAt <= now) return 0;
+    return Math.max(1, Math.ceil((this.vipExpiresAt - now) / 86_400_000));
+  }
+
+  // TODO: Replace client test activation with server-validated VIP expiration (Neon/webhook)
+  public activateVipDays(days = 30): void {
+    const base = Math.max(Date.now(), this.vipExpiresAt);
+    this.vipExpiresAt = base + Math.max(1, days) * 86_400_000;
+    this.notify();
+  }
+
+  public clearVipForTest(): void {
+    this.vipExpiresAt = 0;
+    this.autoRepeat.enabled = false;
+    this.notify();
   }
 
   public unlockBattleTowerFloor(floor: number): void {

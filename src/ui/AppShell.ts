@@ -5,14 +5,14 @@ import type { TowerRunSummary } from "../core/BattleTowerManager";
 import { gameDb } from "../core/GameDatabase";
 import { getIvColorHex, isRainbowIv } from "../core/IvColors";
 import { playerData } from "../core/PlayerData";
-import type { PokemonInstance } from "../core/PokemonInstance";
+import { PokemonInstance } from "../core/PokemonInstance";
 import { ALL_TYPES, TYPE_COLORS } from "../core/TypeChart";
 import {
   formatHeldItemSummary,
   getHeldItemRarity,
   getHeldItemTemplate,
 } from "../data/heldItems";
-import { isDaytime } from "../core/CaptureManager";
+import { attemptCapture, isDaytime, resolveBallMultiplier } from "../core/CaptureManager";
 import { findMapStage, isNoCaptureBattle } from "../data/kantoMaps";
 import { ArenaScene, type BattleResultSummary } from "../phaser/ArenaScene";
 import { GRID_HEIGHT, GRID_WIDTH, TILE_SIZE } from "../phaser/ArenaUnit";
@@ -31,6 +31,7 @@ import { openPokedexModal } from "./modals/PokedexModal";
 import { openPostBattleModal } from "./modals/PostBattleModal";
 import { openShopModal } from "./modals/ShopModal";
 import { openStatusModal } from "./modals/StatusModal";
+import { openAutoRepeatModal, openVipModal } from "./modals/VipModal";
 import { createPmdPortrait } from "./spriteThumb";
 
 const MULTIPLO_MONEY = 8.0; // 4x over previous 2.0
@@ -47,7 +48,9 @@ export class AppShell {
   private shellEl!: HTMLElement;
   private arenaScene!: ArenaScene;
   private speedIndex = 0;
-  private readonly speedOptions = [1, 2, 4];
+  private getSpeedOptions(): number[] {
+    return playerData.isVipActive() ? [1, 2, 4, 5] : [1, 2, 4];
+  }
 
   private goldTextEl!: HTMLElement;
   private capTextEl!: HTMLButtonElement;
@@ -70,6 +73,10 @@ export class AppShell {
   private speedBtn!: HTMLButtonElement;
   private fusionBtn!: HTMLButtonElement;
   private towerBtn!: HTMLButtonElement;
+  private vipBtn!: HTMLButtonElement;
+  private autoRepeatBtn!: HTMLButtonElement;
+  private autoRepeatTimer: number | null = null;
+  private autoToastEl!: HTMLElement;
   private activeFusion: FusionOverlayController | null = null;
   private isArenaDragging = false;
   private dragGhostEl: HTMLElement | null = null;
@@ -241,6 +248,15 @@ export class AppShell {
       "🔄"
     );
 
+    this.vipBtn = this.makeTabBtn(
+      "",
+      "VIP",
+      () => {
+        openVipModal(() => this.refreshHeaderStats());
+      },
+      "👑"
+    );
+
     navTabs.append(
       invBtn,
       heldItemsBtn,
@@ -248,6 +264,7 @@ export class AppShell {
       shopBtn,
       dexBtn,
       this.fusionBtn,
+      this.vipBtn,
       editorBtn,
       resetBtn
     );
@@ -320,13 +337,18 @@ export class AppShell {
     this.weatherBadgeEl.className = "battle-weather-badge";
     this.weatherBadgeEl.style.display = "none";
 
+    this.autoToastEl = document.createElement("div");
+    this.autoToastEl.style.cssText =
+      "position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:20;padding:4px 10px;border-radius:999px;background:rgba(14,18,29,0.92);border:1px solid #f5c221;color:#f5c221;font-size:11px;font-weight:700;display:none;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;";
+
     arenaWrapper.append(
       phaserMount,
       hudOverlay,
       hudLeft,
       this.allyCounterEl,
       this.timerBadgeEl,
-      this.weatherBadgeEl
+      this.weatherBadgeEl,
+      this.autoToastEl
     );
 
     // Right Sidebar
@@ -470,15 +492,35 @@ export class AppShell {
     this.startBtn.disabled = true;
     this.startBtn.addEventListener("click", () => this.onStartBattleClicked());
 
-    startRow.append(this.retryBtn, this.prepFocusBtn, this.startBtn);
+    this.autoRepeatBtn = document.createElement("button");
+    this.autoRepeatBtn.type = "button";
+    this.autoRepeatBtn.className = "btn btn-secondary";
+    this.autoRepeatBtn.textContent = "🔁 Auto";
+    this.autoRepeatBtn.style.display = "none";
+    this.autoRepeatBtn.addEventListener("click", () => {
+      if (this.arenaScene.isBattleActive() && playerData.autoRepeat.enabled) {
+        playerData.autoRepeat.enabled = false;
+        if (this.autoRepeatTimer !== null) {
+          window.clearTimeout(this.autoRepeatTimer);
+          this.autoRepeatTimer = null;
+        }
+        playerData.notify();
+        this.refreshHeaderStats();
+        return;
+      }
+      openAutoRepeatModal(() => this.refreshHeaderStats());
+    });
+
+    startRow.append(this.retryBtn, this.prepFocusBtn, this.autoRepeatBtn, this.startBtn);
 
     this.speedBtn = document.createElement("button");
     this.speedBtn.className = "btn btn-accent";
     this.speedBtn.textContent = "⚡ Speed: 1x";
     this.speedBtn.style.display = "none";
     this.speedBtn.addEventListener("click", () => {
-      this.speedIndex = (this.speedIndex + 1) % this.speedOptions.length;
-      const mult = this.speedOptions[this.speedIndex];
+      const opts = this.getSpeedOptions();
+      this.speedIndex = (this.speedIndex + 1) % opts.length;
+      const mult = opts[this.speedIndex];
       this.speedBtn.textContent = `⚡ Speed: ${mult}x`;
       this.arenaScene.setSpeedMultiplier(mult);
     });
@@ -689,6 +731,27 @@ export class AppShell {
     if (this.mapsBtn && (!this.arenaScene || !this.arenaScene.isBattleActive())) {
       this.mapsBtn.disabled = playerData.isInTutorial;
     }
+    const vip = playerData.isVipActive();
+    if (this.vipBtn) {
+      this.vipBtn.style.borderColor = vip ? "#f5c221" : "";
+      this.vipBtn.style.color = vip ? "#f5c221" : "";
+    }
+    const opts = this.getSpeedOptions();
+    if (this.speedIndex >= opts.length) {
+      this.speedIndex = opts.length - 1;
+    }
+    if (this.autoRepeatBtn) {
+      const canAuto = vip && !playerData.isInTutorial && !this.arenaScene?.isInBattleTower();
+      this.autoRepeatBtn.style.display = canAuto ? "inline-flex" : "none";
+      const running = canAuto && playerData.autoRepeat.enabled;
+      this.autoRepeatBtn.className = `btn ${running ? "btn-accent" : "btn-card"}`;
+      this.autoRepeatBtn.textContent =
+        running && this.arenaScene?.isBattleActive()
+          ? "⏹️ Parar Auto"
+          : running
+            ? "🔁 Auto: ON"
+            : "🔁 Auto";
+    }
   }
 
   private updateAllyCounter(count: number, maxAllies: number): void {
@@ -734,10 +797,12 @@ export class AppShell {
     this.retryBtn.style.display = "none";
     this.prepFocusBtn.style.display = "none";
     this.mapsBtn.disabled = true;
+    const opts = this.getSpeedOptions();
+    if (this.speedIndex >= opts.length) this.speedIndex = opts.length - 1;
     this.speedBtn.style.display = "inline-flex";
-    this.speedBtn.textContent = `⚡ Speed: ${this.speedOptions[this.speedIndex]}x`;
+    this.speedBtn.textContent = `⚡ Speed: ${opts[this.speedIndex]}x`;
     this.timerBadgeEl.textContent = "⏳ Preparando...";
-    this.arenaScene.setSpeedMultiplier(this.speedOptions[this.speedIndex]);
+    this.arenaScene.setSpeedMultiplier(opts[this.speedIndex]);
     this.setBattleActiveLayout(true);
     void this.arenaScene.startBattle();
   }
@@ -888,6 +953,33 @@ export class AppShell {
 
       playerData.notify();
 
+      if (
+        playerData.isVipActive() &&
+        playerData.autoRepeat.enabled &&
+        !isTutorialCapture &&
+        !this.arenaScene.isInBattleTower()
+      ) {
+        const capInfo = !isNoCaptureBattle(summary.mapStage)
+          ? this.runAutoRepeatCapture(summary)
+          : "";
+        this.renderRoster();
+        this.refreshHeaderStats();
+        this.showAutoToast(
+          `🔁 Auto: +${goldDelta} G${droppedItems.length > 0 ? ` • +${droppedItems.length} drop(s)` : ""}${capInfo ? ` • ${capInfo}` : ""}`
+        );
+        if (this.autoRepeatTimer !== null) window.clearTimeout(this.autoRepeatTimer);
+        this.autoRepeatTimer = window.setTimeout(async () => {
+          this.autoRepeatTimer = null;
+          if (!playerData.autoRepeat.enabled || !playerData.isVipActive()) return;
+          await this.arenaScene.loadStage(summary.mapStage.id, summary.difficulty.difficulty);
+          this.applyRetrySquad();
+          if (this.arenaScene.getAllyCount() > 0 && playerData.autoRepeat.enabled) {
+            this.onStartBattleClicked();
+          }
+        }, 450);
+        return;
+      }
+
       openPostBattleModal(
         summary,
         goldDelta,
@@ -910,6 +1002,11 @@ export class AppShell {
         droppedItems
       );
     } else {
+      if (playerData.autoRepeat.enabled) {
+        playerData.autoRepeat.enabled = false;
+        playerData.notify();
+        this.refreshHeaderStats();
+      }
       const loss = Math.min(playerData.money, Math.floor(playerData.money * 0.1));
       if (loss > 0) {
         playerData.spendMoney(loss);
@@ -919,6 +1016,73 @@ export class AppShell {
         void this.arenaScene.loadStage(summary.mapStage.id, summary.difficulty.difficulty);
       });
     }
+  }
+
+  private showAutoToast(msg: string): void {
+    if (!this.autoToastEl) return;
+    this.autoToastEl.textContent = msg;
+    this.autoToastEl.style.display = "block";
+    window.setTimeout(() => {
+      if (this.autoToastEl && this.autoToastEl.textContent === msg) {
+        this.autoToastEl.style.display = "none";
+      }
+    }, 3200);
+  }
+
+  private runAutoRepeatCapture(summary: BattleResultSummary): string {
+    const catchable = summary.enemiesForCapture;
+    if (catchable.length === 0) return "";
+    const cfg = playerData.autoRepeat;
+    let chosenEnemy: PokemonInstance | null = null;
+    let chosenBall = "SKIP";
+
+    for (const rule of cfg.rules) {
+      if (rule.ballId === "SKIP") continue;
+      if (playerData.getItemQty(rule.ballId) <= 0) continue;
+      const match = catchable.find((e) => e.dexId === rule.dexId);
+      if (match) {
+        chosenEnemy = match;
+        chosenBall = rule.ballId;
+        break;
+      }
+    }
+
+    if (!chosenEnemy && cfg.fallbackBallId && cfg.fallbackBallId !== "SKIP") {
+      if (playerData.getItemQty(cfg.fallbackBallId) > 0) {
+        chosenEnemy = catchable[0];
+        chosenBall = cfg.fallbackBallId;
+      }
+    }
+
+    if (!chosenEnemy || chosenBall === "SKIP") return "";
+
+    playerData.removeItem(chosenBall, 1);
+    const sp = chosenEnemy.getSpecies(gameDb);
+    const alreadyCaught = playerData.pokedexCaptured.has(chosenEnemy.dexId);
+    const { multiplier } = resolveBallMultiplier(chosenBall, {
+      battleSeconds: summary.durationSeconds,
+      weightKg: sp.weight_kg ?? 0,
+      alreadyCaught,
+    });
+    const res = attemptCapture(
+      gameDb.getCatchRate(chosenEnemy.dexId),
+      chosenEnemy.currentLevel,
+      summary.durationSeconds,
+      multiplier,
+      false
+    );
+    if (res.caught) {
+      const mon = PokemonInstance.create(gameDb, chosenEnemy.dexId, chosenEnemy.currentLevel, {
+        isAlly: true,
+        gen: chosenEnemy.gen,
+        isShiny: chosenEnemy.isShiny,
+        nature: chosenEnemy.nature,
+        moveSlug: chosenEnemy.basicMoveSlug,
+      });
+      playerData.addPokemonToRoster(mon);
+      return `Capturou ${mon.isShiny ? "★ " : ""}${sp.name}!`;
+    }
+    return `${sp.name} escapou`;
   }
 
   private async openDevTestsModal(): Promise<void> {
