@@ -662,9 +662,7 @@ export function openInventoryModal(
           content.append(soon);
 
           const fGrid = document.createElement("div");
-          fGrid.style.display = "grid";
-          fGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(150px, 1fr))";
-          fGrid.style.gap = "8px";
+          fGrid.className = "badges-grid";
           const names = FUTURE_REGION_BADGES[badgeRegionGen] ?? [];
           const baseNum = (badgeRegionGen - 1) * 8 + 1;
           names.forEach((bName, i) => {
@@ -710,9 +708,7 @@ export function openInventoryModal(
         content.append(capBanner);
 
         const grid = document.createElement("div");
-        grid.style.display = "grid";
-        grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(175px, 1fr))";
-        grid.style.gap = "10px";
+        grid.className = "badges-grid";
 
         for (const badge of KANTO_BADGES) {
           const unlocked = playerData.isBadgeUnlocked(badge.index);
