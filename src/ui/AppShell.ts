@@ -624,6 +624,15 @@ export class AppShell {
       scene: [this.arenaScene],
     });
 
+    window.addEventListener("pokemon-arena:navigate-stage", (ev) => {
+      const detail = (ev as CustomEvent<{ mapId?: string; difficulty?: number }>).detail;
+      if (!detail?.mapId || this.arenaScene.isBattleActive() || playerData.isInTutorial) return;
+      playerData.currentMapId = detail.mapId;
+      playerData.currentDifficulty = detail.difficulty ?? 1;
+      playerData.notify();
+      void this.arenaScene.loadStage(detail.mapId, detail.difficulty ?? 1);
+    });
+
     const resizeObs = new ResizeObserver(() => requestAnimationFrame(syncOverlayBounds));
     resizeObs.observe(arenaWrapper);
     window.addEventListener("resize", syncOverlayBounds);

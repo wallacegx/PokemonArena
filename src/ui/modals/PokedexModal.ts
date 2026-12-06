@@ -3,6 +3,7 @@ import { gameDb, GENERATIONS, MAX_DEX_ID } from "../../core/GameDatabase";
 import { getIvColorHex } from "../../core/IvColors";
 import { playerData } from "../../core/PlayerData";
 import { ITEMS_CATALOG } from "../../data/items";
+import { getKantoMaps } from "../../data/kantoMaps";
 import { createPmdPortrait } from "../spriteThumb";
 import { openModalOverlay, renderTypeBadges } from "./modalUtils";
 
@@ -292,7 +293,7 @@ export function openPokedexModal(initialDexId?: number): void {
         const tabs = document.createElement("div");
         tabs.className = "tab-strip";
         const tabDefs: Array<[DexTab, string]> = [
-          ["status", "Status"],
+          ["status", "📊 Stats & Drops"],
           ["evolutions", "Evoluções"],
           ["eggs", "🥚 Ovos & Família"],
           ["locations", "Locais"],
@@ -351,6 +352,53 @@ export function openPokedexModal(initialDexId?: number): void {
             `;
             tabBody.append(r);
           }
+
+          const dropsWrap = document.createElement("div");
+          dropsWrap.style.marginTop = "6px";
+          dropsWrap.style.display = "flex";
+          dropsWrap.style.flexDirection = "column";
+          dropsWrap.style.gap = "6px";
+          tabBody.append(dropsWrap);
+
+          const refGen = activeGen === "all" ? eggMeta?.speciesGen ?? 1 : activeGen;
+          const drops = eggSystem.getDropsForSpecies(selectedDex, refGen);
+          const dropsTitle = document.createElement("div");
+          dropsTitle.style.fontSize = "12px";
+          dropsTitle.style.fontWeight = "800";
+          dropsTitle.style.color = "#f5c221";
+          dropsTitle.textContent = `🎁 O que ${mon.name} Dropa (Gen ${refGen})`;
+          dropsWrap.append(dropsTitle);
+
+          const dropsList = document.createElement("div");
+          dropsList.style.display = "flex";
+          dropsList.style.flexDirection = "column";
+          dropsList.style.gap = "5px";
+
+          for (const d of drops) {
+            const def = ITEMS_CATALOG[d.itemId];
+            if (!def) continue;
+            const row = document.createElement("div");
+            row.className = "dex-drop-row";
+            row.style.borderColor = def.color;
+
+            const iconHtml = def.icon
+              ? `<img src="${def.icon}" alt="${def.name}" />`
+              : `<span style="width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);color:${def.color};font-size:10px;font-weight:900">${def.shortLabel}</span>`;
+
+            const minPct = (d.baseChance * 100).toFixed(d.baseChance < 0.01 ? 1 : 0);
+            const maxPct = (d.baseChance * 400).toFixed(d.baseChance * 4 < 0.01 ? 1 : 1);
+
+            row.innerHTML = `
+              ${iconHtml}
+              <div style="flex:1;min-width:0">
+                <div style="color:#fff;font-weight:700">${def.name}</div>
+                <div style="font-size:10.5px;color:#9aa7c2">${def.category === "EGG" ? "Sobe raridade ao dropar (20–25%)" : "Item Evolutivo"}</div>
+              </div>
+              <span style="color:#6ef5a4;font-weight:800;white-space:nowrap">${minPct}% → ${maxPct}%</span>
+            `;
+            dropsList.append(row);
+          }
+          dropsWrap.append(dropsList);
         } else if (activeTab === "evolutions") {
           const evos = gameDb.getEvolutionTargets(selectedDex);
           if (evos.length === 0) {
@@ -415,46 +463,7 @@ export function openPokedexModal(initialDexId?: number): void {
             tabBody.append(infoCard);
           }
 
-          // 2. Drops of this Pokemon
-          const refGen = activeGen === "all" ? eggMeta?.speciesGen ?? 1 : activeGen;
-          const drops = eggSystem.getDropsForSpecies(selectedDex, refGen);
-          const dropsTitle = document.createElement("div");
-          dropsTitle.style.fontSize = "12px";
-          dropsTitle.style.fontWeight = "800";
-          dropsTitle.style.color = "#f5c221";
-          dropsTitle.textContent = `🎁 O que ${mon.name} Dropa (Gen ${refGen})`;
-          tabBody.append(dropsTitle);
 
-          const dropsList = document.createElement("div");
-          dropsList.style.display = "flex";
-          dropsList.style.flexDirection = "column";
-          dropsList.style.gap = "5px";
-
-          for (const d of drops) {
-            const def = ITEMS_CATALOG[d.itemId];
-            if (!def) continue;
-            const row = document.createElement("div");
-            row.className = "dex-drop-row";
-            row.style.borderColor = def.color;
-
-            const iconHtml = def.icon
-              ? `<img src="${def.icon}" alt="${def.name}" />`
-              : `<span style="width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.08);color:${def.color};font-size:10px;font-weight:900">${def.shortLabel}</span>`;
-
-            const minPct = (d.baseChance * 100).toFixed(d.baseChance < 0.01 ? 1 : 0);
-            const maxPct = (d.baseChance * 400).toFixed(d.baseChance * 4 < 0.01 ? 1 : 1);
-
-            row.innerHTML = `
-              ${iconHtml}
-              <div style="flex:1;min-width:0">
-                <div style="color:#fff;font-weight:700">${def.name}</div>
-                <div style="font-size:10.5px;color:#9aa7c2">${def.category === "EGG" ? "Sobe raridade ao dropar (20–25%)" : "Item Evolutivo"}</div>
-              </div>
-              <span style="color:#6ef5a4;font-weight:800;white-space:nowrap">${minPct}% → ${maxPct}%</span>
-            `;
-            dropsList.append(row);
-          }
-          tabBody.append(dropsList);
 
           // 3. Full Evolutionary Family
           const chainMembers = gameDb.getEvolutionChainMembers(selectedDex);
@@ -576,19 +585,45 @@ export function openPokedexModal(initialDexId?: number): void {
             none.textContent = "Obtido via Ovos, Evolução, Tutorial ou Batalhas Especiais.";
             tabBody.append(none);
           } else {
+            const allMaps = getKantoMaps();
             for (const loc of locs) {
+              const mapDef = allMaps.find((m) => m.id === loc.mapId);
+              const unlocked = mapDef ? playerData.isMapUnlocked(mapDef.requirementStageKey) : false;
+
               const row = document.createElement("div");
               row.className = "sub-panel";
               row.style.display = "flex";
               row.style.justifyContent = "space-between";
+              row.style.alignItems = "center";
+              row.style.gap = "8px";
               row.style.fontSize = "12px";
-              row.innerHTML = `
-                <div>
-                  <div style="color:#fff">${loc.mapName}</div>
-                  <div style="font-size:11px;color:#9aa7c2">Dif. ${loc.diffLabel} • Lv.${loc.lvlMin}–${loc.lvlMax}</div>
-                </div>
-                <div style="color:#2ebf6b">${loc.chancePct.toFixed(1)}%</div>
+
+              const info = document.createElement("div");
+              info.innerHTML = `
+                <div style="color:#fff">${loc.mapName}</div>
+                <div style="font-size:11px;color:#9aa7c2">Dif. ${loc.diffLabel} • Lv.${loc.lvlMin}–${loc.lvlMax} • <span style="color:#2ebf6b">${loc.chancePct.toFixed(1)}%</span></div>
               `;
+
+              const goBtn = document.createElement("button");
+              goBtn.type = "button";
+              goBtn.className = `btn ${unlocked ? "btn-primary" : "btn-secondary"}`;
+              goBtn.style.fontSize = "11px";
+              goBtn.style.padding = "4px 9px";
+              goBtn.style.flexShrink = "0";
+              goBtn.disabled = !unlocked;
+              goBtn.textContent = unlocked ? "Ir para ➔" : "🔒 Bloqueado";
+              if (unlocked) {
+                goBtn.addEventListener("click", () => {
+                  close();
+                  window.dispatchEvent(
+                    new CustomEvent("pokemon-arena:navigate-stage", {
+                      detail: { mapId: loc.mapId, difficulty: loc.difficulty },
+                    })
+                  );
+                });
+              }
+
+              row.append(info, goBtn);
               tabBody.append(row);
             }
           }
