@@ -290,7 +290,7 @@ export function openInventoryModal(
               const slot = document.createElement("div");
               slot.className = "inv-roulette-slot";
               slot.append(
-                createPmdPortrait(slotDex, isWin ? hMon.isShiny : false, 36, {
+                createPmdPortrait(slotDex, hMon.isShiny, 36, {
                   trimPadding: true,
                   maxUpscale: 2.0,
                 })
