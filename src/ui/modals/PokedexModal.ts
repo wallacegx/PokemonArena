@@ -270,13 +270,23 @@ export function openPokedexModal(initialDexId?: number): void {
 
         leftHead.append(portrait, titleWrap);
 
+        const hasShiny =
+          playerData.pokedexSeenShiny.has(selectedDex) ||
+          playerData.pokedexCapturedShiny.has(selectedDex);
+        const canToggleShiny = seen && hasShiny;
+        if (!canToggleShiny && showShiny) showShiny = false;
+
         const shinyBtn = document.createElement("button");
         shinyBtn.className = `btn ${showShiny ? "btn-accent" : "btn-card"}`;
         shinyBtn.style.padding = "6px 8px";
-        shinyBtn.title = "Alternar forma Shiny";
-        shinyBtn.disabled = !seen;
+        shinyBtn.disabled = !canToggleShiny;
+        shinyBtn.title = canToggleShiny
+          ? "Alternar forma Shiny"
+          : "Aviste ou capture a versão Shiny para liberar";
+        if (!canToggleShiny) shinyBtn.style.opacity = "0.35";
         shinyBtn.innerHTML = `<img src="./assets/ui/shiny.png" style="width:18px;height:18px" alt="Shiny" />`;
         shinyBtn.addEventListener("click", () => {
+          if (!canToggleShiny) return;
           showShiny = !showShiny;
           renderDetails();
         });
@@ -702,6 +712,22 @@ export function openPokedexModal(initialDexId?: number): void {
           card.style.gap = "3px";
           card.style.borderColor = isSelected ? "#f5c221" : caught ? "#2ebf6b" : "#283044";
           card.style.borderWidth = isSelected ? "2px" : "1px";
+
+          const seenShiny = playerData.pokedexSeenShiny.has(dex) || caughtShiny;
+          if (seenShiny) {
+            const shinyIcon = document.createElement("img");
+            shinyIcon.src = "./assets/ui/shiny.png";
+            shinyIcon.alt = caughtShiny ? "Shiny capturado" : "Shiny avistado";
+            shinyIcon.title = caughtShiny ? "Shiny capturado" : "Shiny avistado";
+            shinyIcon.style.position = "absolute";
+            shinyIcon.style.top = "3px";
+            shinyIcon.style.left = "3px";
+            shinyIcon.style.width = "13px";
+            shinyIcon.style.height = "13px";
+            shinyIcon.style.imageRendering = "pixelated";
+            if (!caughtShiny) shinyIcon.style.opacity = "0.45";
+            card.append(shinyIcon);
+          }
 
           if (caught) {
             const ball = document.createElement("img");
