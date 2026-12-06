@@ -2694,7 +2694,8 @@ body,
   }
 
   .gold-pill,
-  .cap-pill {
+  .cap-pill,
+  .day-night-pill {
     width: 100%;
     padding: 4px 3px;
     font-size: 9.5px;
@@ -2736,7 +2737,8 @@ body,
     }
 
     .gold-pill,
-    .cap-pill {
+    .cap-pill,
+    .day-night-pill {
       flex-direction: row;
       gap: 4px;
       font-size: 10px;
@@ -3872,4 +3874,28 @@ body,
 .map-region-lv-bonus {
   color: #fde047;
   font-weight: 800;
+}
+
+.held-fusion-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-height: 520px) and (orientation: landscape), (max-width: 960px) {
+  .held-items-grid {
+    min-height: 170px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .held-fusion-row {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .held-fusion-row > :last-child {
+    grid-column: 1 / -1;
+    flex-direction: row !important;
+    justify-content: flex-end;
+  }
 }

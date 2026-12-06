@@ -185,6 +185,7 @@ export function openHeldItemsModal(onChanged?: () => void): void {
     fusionPanel.style.padding = "10px";
 
     const grid = document.createElement("div");
+    grid.className = "held-items-grid";
     grid.style.display = "grid";
     grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(215px, 1fr))";
     grid.style.alignContent = "start";
@@ -253,10 +254,7 @@ export function openHeldItemsModal(onChanged?: () => void): void {
         "Fusão de Held Items (+N + +N → +(N+1), máximo +26 • Sem custo de Gold)";
 
       const fRow = document.createElement("div");
-      fRow.style.display = "grid";
-      fRow.style.gridTemplateColumns = "1fr auto 1fr auto";
-      fRow.style.alignItems = "center";
-      fRow.style.gap = "8px";
+      fRow.className = "held-fusion-row";
 
       const renderSlotBox = (item: HeldItemInstance | undefined, label: string, onClear: () => void) => {
         const box = document.createElement("div");
@@ -471,6 +469,7 @@ export function openHeldItemsModal(onChanged?: () => void): void {
         searchInput.style.fontSize = "12px";
 
         const fGrid = document.createElement("div");
+        fGrid.className = "held-items-grid";
         fGrid.style.display = "grid";
         fGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(215px, 1fr))";
         fGrid.style.alignContent = "start";
