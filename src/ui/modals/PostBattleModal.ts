@@ -709,8 +709,7 @@ export function openPostBattleModal(
 
       // Statistics Tab (3-panel Squad comparison matching TelaDeCaptura.gd)
       const splitStats = document.createElement("div");
-      splitStats.style.display = "grid";
-      splitStats.style.gridTemplateColumns = "1fr 1.6fr 1fr";
+      splitStats.className = "pb-stats-split";
       splitStats.style.gap = "10px";
 
       let selectedAllyStat: UnitBattleStats | null = summary.alliesStats[0] ?? null;

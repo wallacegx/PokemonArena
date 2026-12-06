@@ -602,7 +602,8 @@ export function openHeldItemPickerForPokemon(
     list.style.display = "grid";
     list.style.gridTemplateColumns = "repeat(auto-fill, minmax(210px, 1fr))";
     list.style.gap = "8px";
-    list.style.maxHeight = "340px";
+    list.style.flex = "1";
+    list.style.minHeight = "160px";
     list.style.overflowY = "auto";
 
     const available = [...playerData.heldItems].sort(

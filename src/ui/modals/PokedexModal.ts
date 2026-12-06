@@ -88,15 +88,10 @@ export function openPokedexModal(initialDexId?: number): void {
       body.append(activeGroupBanner);
 
       const split = document.createElement("div");
-      split.style.display = "grid";
-      split.style.gridTemplateColumns = "1.15fr 1fr";
-      split.style.gap = "12px";
-      split.style.minHeight = "0";
-      split.style.flex = "1";
+      split.className = "pokedex-split";
 
       const gridPanel = document.createElement("div");
-      gridPanel.className = "sub-panel";
-      gridPanel.style.maxHeight = "64vh";
+      gridPanel.className = "sub-panel pokedex-pane";
       gridPanel.style.overflowY = "auto";
 
       const grid = document.createElement("div");
@@ -106,8 +101,7 @@ export function openPokedexModal(initialDexId?: number): void {
       gridPanel.append(grid);
 
       const detailsPanel = document.createElement("div");
-      detailsPanel.className = "sub-panel";
-      detailsPanel.style.maxHeight = "64vh";
+      detailsPanel.className = "sub-panel pokedex-pane";
       detailsPanel.style.overflowY = "auto";
       detailsPanel.style.display = "flex";
       detailsPanel.style.flexDirection = "column";

@@ -17,6 +17,8 @@ export function openShopModal(): void {
     footer.style.display = "flex";
     footer.style.justifyContent = "space-between";
     footer.style.alignItems = "center";
+    footer.style.flexWrap = "wrap";
+    footer.style.gap = "8px";
 
     const totalLbl = document.createElement("div");
     totalLbl.style.color = "#f5c221";
@@ -41,11 +43,14 @@ export function openShopModal(): void {
         row.style.alignItems = "center";
         row.style.justifyContent = "space-between";
         row.style.gap = "10px";
+        row.style.flexWrap = "wrap";
 
         const left = document.createElement("div");
         left.style.display = "flex";
         left.style.alignItems = "center";
         left.style.gap = "10px";
+        left.style.flex = "1";
+        left.style.minWidth = "190px";
 
         const badge = document.createElement("div");
         badge.style.width = "34px";

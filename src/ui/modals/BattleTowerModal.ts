@@ -34,6 +34,7 @@ export function openBattleTowerFloorSelector(onSelectFloor: (floor: number) => v
     quickRow.style.justifyContent = "space-between";
     quickRow.style.alignItems = "center";
     quickRow.style.gap = "8px";
+    quickRow.style.flexWrap = "wrap";
 
     const highestBtn = document.createElement("button");
     highestBtn.className = "btn btn-accent";
@@ -54,7 +55,8 @@ export function openBattleTowerFloorSelector(onSelectFloor: (floor: number) => v
     grid.style.display = "grid";
     grid.style.gridTemplateColumns = "repeat(auto-fill, minmax(96px, 1fr))";
     grid.style.gap = "6px";
-    grid.style.maxHeight = "340px";
+    grid.style.flex = "1";
+    grid.style.minHeight = "150px";
     grid.style.overflowY = "auto";
     grid.style.paddingRight = "4px";
 
@@ -124,7 +126,8 @@ export function openBattleTowerResultModal(
     dropsGrid.style.display = "grid";
     dropsGrid.style.gridTemplateColumns = "repeat(auto-fill, minmax(210px, 1fr))";
     dropsGrid.style.gap = "8px";
-    dropsGrid.style.maxHeight = "280px";
+    dropsGrid.style.flex = "1";
+    dropsGrid.style.minHeight = "140px";
     dropsGrid.style.overflowY = "auto";
 
     if (summary.droppedItems.length === 0) {

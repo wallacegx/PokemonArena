@@ -3167,6 +3167,8 @@ body,
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 
 .fusion-compare-grid {
@@ -3897,5 +3899,41 @@ body,
     grid-column: 1 / -1;
     flex-direction: row !important;
     justify-content: flex-end;
+  }
+}
+
+.pokedex-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+  min-height: 0;
+  flex: 1;
+}
+
+.pokedex-pane {
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+.pb-stats-split {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .pokedex-split {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  .pokedex-pane {
+    min-height: 190px;
+    max-height: 44vh;
+  }
+
+  .pb-stats-split {
+    grid-template-columns: 1fr;
   }
 }
