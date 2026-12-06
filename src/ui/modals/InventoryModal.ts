@@ -562,7 +562,7 @@ export function openInventoryModal(
               const allMaps = getKantoMaps();
               for (const loc of dropLocs) {
                 const mapDef = allMaps.find((m) => m.id === loc.mapId);
-                const unlocked = mapDef ? playerData.isMapUnlocked(mapDef.requirementStageKey) : false;
+                const unlocked = mapDef ? playerData.isStageDifficultyUnlocked(mapDef, loc.difficulty) : false;
 
                 const row = document.createElement("div");
                 row.className = "sub-panel";

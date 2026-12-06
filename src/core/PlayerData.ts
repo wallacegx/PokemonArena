@@ -1,4 +1,4 @@
-import { stageKey } from "../data/kantoMaps";
+import { stageKey, type MapStageDef } from "../data/kantoMaps";
 import {
   MAX_HELD_ITEM_LEVEL,
   MAX_HELD_ITEM_SLOTS,
@@ -231,6 +231,21 @@ export class PlayerDataStore {
   public isMapUnlocked(requirementKey?: string): boolean {
     if (!requirementKey) return true;
     return Boolean(this.mapCleared[requirementKey]);
+  }
+
+  public isStageDifficultyUnlocked(map: MapStageDef, difficulty: number): boolean {
+    if (!this.isMapUnlocked(map.requirementStageKey)) return false;
+    const idx = map.difficulties.findIndex((d) => d.difficulty === difficulty);
+    if (idx < 0) return false;
+    if (idx === 0) return true;
+    if (this.mapCleared[stageKey(map.id, difficulty)]) return true;
+    let highestCompleted = 0;
+    for (const d of map.difficulties) {
+      if (this.mapCleared[stageKey(map.id, d.difficulty)]) {
+        highestCompleted = Math.max(highestCompleted, d.difficulty);
+      }
+    }
+    return difficulty <= highestCompleted + 1;
   }
 
   public isBattleTowerUnlocked(): boolean {

@@ -592,7 +592,7 @@ export function openPokedexModal(initialDexId?: number): void {
             const allMaps = getKantoMaps();
             for (const loc of locs) {
               const mapDef = allMaps.find((m) => m.id === loc.mapId);
-              const unlocked = mapDef ? playerData.isMapUnlocked(mapDef.requirementStageKey) : false;
+              const unlocked = mapDef ? playerData.isStageDifficultyUnlocked(mapDef, loc.difficulty) : false;
 
               const row = document.createElement("div");
               row.className = "sub-panel";

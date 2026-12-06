@@ -13,7 +13,7 @@ import {
   getHeldItemTemplate,
 } from "../data/heldItems";
 import { isDaytime } from "../core/CaptureManager";
-import { isNoCaptureBattle } from "../data/kantoMaps";
+import { findMapStage, isNoCaptureBattle } from "../data/kantoMaps";
 import { ArenaScene, type BattleResultSummary } from "../phaser/ArenaScene";
 import { GRID_HEIGHT, GRID_WIDTH, TILE_SIZE } from "../phaser/ArenaUnit";
 import {
@@ -627,10 +627,13 @@ export class AppShell {
     window.addEventListener("pokemon-arena:navigate-stage", (ev) => {
       const detail = (ev as CustomEvent<{ mapId?: string; difficulty?: number }>).detail;
       if (!detail?.mapId || this.arenaScene.isBattleActive() || playerData.isInTutorial) return;
+      const targetDiff = detail.difficulty ?? 1;
+      const found = findMapStage(detail.mapId, targetDiff);
+      if (!found || !playerData.isStageDifficultyUnlocked(found.map, targetDiff)) return;
       playerData.currentMapId = detail.mapId;
-      playerData.currentDifficulty = detail.difficulty ?? 1;
+      playerData.currentDifficulty = targetDiff;
       playerData.notify();
-      void this.arenaScene.loadStage(detail.mapId, detail.difficulty ?? 1);
+      void this.arenaScene.loadStage(detail.mapId, targetDiff);
     });
 
     const resizeObs = new ResizeObserver(() => requestAnimationFrame(syncOverlayBounds));
